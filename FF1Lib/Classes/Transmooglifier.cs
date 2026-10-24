@@ -1418,6 +1418,8 @@ namespace FF1Lib
 				description += "Wood Adept\n";
 			if (rom.ClassData[(Classes)classIndex].ToggleBlursings.Contains(BonusMalusAction.Throw))
 				description += "Can Throw\n";
+			if (rom.ClassData[(Classes)classIndex].ToggleBlursings.Contains(BonusMalusAction.Dragoon))
+				description += "Dragoon\n";
 
 			if (Lockpicker)
 				description += "Lockpicking\n";
