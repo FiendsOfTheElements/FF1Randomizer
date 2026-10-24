@@ -130,6 +130,7 @@ namespace FF1Lib
 		RibbonCurse,
 		DualWieldKnife,
 		Throw,
+		Dragoon,
 	}
 
 	public partial class GameClasses

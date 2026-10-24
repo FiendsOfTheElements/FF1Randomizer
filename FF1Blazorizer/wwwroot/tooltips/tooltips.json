@@ -2799,5 +2799,10 @@
 		"Id": "throwDropDown",
 		"title": "Throw",
 		"description": "Off: Vanilla behavior\nBlursing: Adds a Throw blursing.\nNinja only: Always add the Throw command to the Ninja."
+	},
+	{
+		"Id": "dragoonCheckBox",
+		"title": "Dragoon",
+		"description": "Adds a Dragoon blursing. This gives the character the JUMP command in battle."
 	}
 ]

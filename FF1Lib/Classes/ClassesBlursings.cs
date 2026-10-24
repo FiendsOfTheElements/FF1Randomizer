@@ -452,12 +452,17 @@ namespace FF1Lib
 							_classes[i].ToggleBlursings.Add(BonusMalusAction.Throw);
 							_classes[i + 6].ToggleBlursings.Add(BonusMalusAction.Throw);
 							break;
+						case BonusMalusAction.Dragoon:
+							_classes[i].ToggleBlursings.Add(BonusMalusAction.Dragoon);
+							_classes[i + 6].ToggleBlursings.Add(BonusMalusAction.Dragoon);
+							break;
 					}
 				}
 			}
 
 			return descriptionList;
 		}
+
 		private List<BonusMalus> StartWithKeyItems(Flags flags, MT19337 rng, List<string> olditemnames)
 		{
 			List<BonusMalus> kiBlursings = new()

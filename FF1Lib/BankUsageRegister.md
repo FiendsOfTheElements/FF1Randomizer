@@ -1,4 +1,4 @@
-; Bank Usage - Last Update 2026-10-24
+; Bank Usage - Last Update 2026-12-18
 ; Whenever a feature adds code to the rom, this table must be updated.
 ; Doesn't include the new features placed at the freed space at 0B and 0E. This is already a mess and no feature should be written there if possible.
 ; NOTE This list was done retroactively, so some ranges might be missing.
@@ -24,11 +24,21 @@ Memory Layout
 6856-686A Math Buffer
 6800-7FFF Data/Rest of the SRAM chip
 6DC0-6DDF Throw scratch
+6DE0-6DE7 Jump status (0 ground, 1 airborne, 2 ready to land) and saved target
+6DE8-6DEC Jump label copy
+6DED      Jump scratch
+6DEE      Jump retarget tries
+6DEF      Jump landing this swing
 6E00-6E03 Tmp GP value in stats tracker
 6E04      Lockpicking Status
 6E10-6E4F Tracker Icon Buffer
-6E50-6E64 Throw menu and far-call RAM copy
-6E65-6E6D Throw bank-switch tail RAM copy
+6E50-6E64 Throw/Jump far-call RAM copy
+6E65-6E8D Jump enemy-target skip stub
+6E8E-6EB5 Jump hides airborne character sprites
+6EB6-6EBE Throw/Jump bank-switch tail RAM copy
+6EC0-6ED4 Jump spell-cast skip stub
+6ED5-6EEC Jump sprite far-call stub
+6EF0-6EFB Jump turn-gate trampoline
 6FF0-6FF1 PRNG battlestep state
 6FF2-6FFE Walking encounter counter digits and sprite mapping
 8000-BFFF low bank (program banks loaded here)
@@ -66,14 +76,25 @@ ROM: 0C000-09FFF
 ROM: 10000-13FFF
 04   8000-889C    Throw combat code
 04   889D-88FF    Unused
-04   8900-8913    Throw menu dispatcher
+04   8900-8913    Throw/Jump menu dispatcher
 04   8914-897F    Unused
 04   8980-898B    Throw class permission
 04   898C-8997    Throw unarmed classes
 04   8998-89AA    Throw cursor, label position, and autoretarget flag
 04   89AB-89FF    Unused
-04   8A00-8B3F    Throw weapon stats
-04   8B40-BFFF    Unused
+04   8A00-8B3F    Throw/Jump weapon stats
+04   8B40-9229    Jump combat code
+04   922A-93FF    Unused
+04   9400-940B    Jump class permission
+04   940C-941B    Jump cursor snapshot
+04   941C-941F    Jump label position and flags
+04   9420-9443    Jump target-skip stub image
+04   9450-9464    Jump valid-target stub image
+04   9465-9469    Jump waiting-slot X/Y
+04   9470-9497    Jump hide-sprite stub image
+04   94A0-94B7    Jump sprite far-call stub image
+04   94B8-94C3    Jump turn-gate trampoline image
+04   94C4-BFFF    Unused
 
 ROM: 14000-17FFF
 05   8000-FFFF    Unused
@@ -118,19 +139,22 @@ ROM: 30000-33FFF
 0C   93D4-93D6    Allow strike first and surprise
 0C   942C-9439    Set RNG
 0C   9455-9458    Modify Battle Logic Loop
-0C   94B8-94C1    Throw command menu trampoline
+0C   9477-9482    Jump skips the command menu while airborne
+0C   94B8-94C1    Throw/Jump command menu trampoline
 0C   94F0-94F4    Throw fight command clears X and jumps to ADC1
 0C   95EC-9660    Write Drink Box Menu
 0C   96E7-96F0    Castable Item Targeting
+0C   9724-972D    Jump clears airborne status at battle start
 0C   97C7-97CA    Set RNG
 0C   97CA-97D4    Controller Patch
 0C   9910-991C    Better Battle Sprite
-0C   9A2C-9A35    Throw command cursor trampoline
-0C   9A37-9A39    Throw enters the command menu
+0C   9A2C-9A35    Throw/Jump command cursor trampoline
+0C   9A37-9A39    Throw/Jump enters the command menu
 0C   9C9E-9CE5    Battle Magic Menu Wrapping
-0C   9CE6-9CEF    Throw appends its label before the command box flush
-0C   9E70-9E7B    Throw walk trampoline
+0C   9CE6-9CEF    Throw/Jump appends its label before the command box flush
+0C   9E70-9E7B    Throw/Jump walk trampoline
 0C   9FE7-9FF7    ExtConsumables Write Cursor Position
+0C   A1BF-A1C1    Jump takeoff/skip gate
 0C   A03C-????    Palette per class in battle (redundant, but needed)
 0C   A250-A275    Enable Auto Retargeting
 0C   A26A-A26B    Increase Regen
@@ -144,7 +168,7 @@ ROM: 30000-33FFF
 0C   A447-A448    Maximum Player Sleep Bound
 0C   A451-A465    fix player sleep subroutine
 0C   A4C2-A4C8    Enable Auto Retargeting
-0C   A4BA-A4C5    Throw attack trampoline
+0C   A4BA-A4C5    Throw/Jump attack trampoline
 0C   A73C-A74B    Remove Excess 0 capping in defender mobile block
 0C   A821-A836    Replaced inefficent minimum base damage check
 0C   A85A-A89D    Added sleep removal; start of hits
@@ -170,9 +194,11 @@ ROM: 30000-33FFF
 0C   B1E4-B1E5    Maximum Enemy Sleep Bound
 0C   B1EA-B1EB    Fixes math buffer bank for subtraction
 0C   B1EE-B201    fix the enemy sleep buffer
+0C   B356-B358    Jump skips airborne players as enemy targets
 OC   B363-B378    Replaced MagicPtr Lookup With Call To GetPointerToMagicData Function
 0C   B3BA-B3EF    Shift Player_DoMagic Up And Fix Mute
 0C   B3CD-B3D8    Enable Auto Retargeting
+0C   B5B0-B5B2    Jump skips spells on airborne players at cast time
 0C   B43D-B440    Modify Battle PlMag Target One Player
 0C   B453-B45B    Skip None Spells
 0C   B7A0-B7A3    Fix BtlMag_SavePlayerDefenderStats magdef offset and use IB stat bank
