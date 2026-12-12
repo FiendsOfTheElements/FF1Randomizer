@@ -167,6 +167,30 @@ public partial class FF1Rom : NesRom
 		}
 	}
 
+	public byte GetByteFromBank(int bank, int address, bool extended = true)
+	{
+		int lastbank = extended ? 0x1F : 0x0F;
+
+		if (bank == lastbank)
+		{
+			if ((address - 0xC000) >= 0x4000)
+			{
+				throw new Exception("Data is too large to fit within one bank.");
+			}
+			int offset = (bank * 0x4000) + (address - 0xC000);
+			return this.Data[offset];
+		}
+		else
+		{
+			if ((address - 0x8000) >= 0x4000)
+			{
+				throw new Exception("Data is too large to fit within one bank.");
+			}
+			int offset = (bank * 0x4000) + (address - 0x8000);
+			return this.Data[offset];
+		}
+	}
+
 	public Blob CreateLongJumpTableEntry(byte bank, ushort addr)
 	{
 		List<byte> tmp = new List<byte> { 0x20, 0xC8, 0xD7 }; // JSR $D7C8, beginning of each table entry
@@ -366,6 +390,12 @@ public partial class FF1Rom : NesRom
 		// Write Flagstring + Version for reference
 		var urlpart = (FFRVersion.Branch == "master") ? FFRVersion.Version.Replace('.','-') : "beta-" + FFRVersion.Sha.PadRight(7).Substring(0, 7);
 		PutInBank(0x1E, 0xBE00, Encoding.ASCII.GetBytes($"FFRInfo|Seed: {seed}|OW Seed: {owseed}|Res. Pack Hash: {((resourcepackhash == "00") ? "none" : resourcepackhash)}|Flags: {Flags.EncodeFlagsText(umodifiedflags)}|Version: {urlpart}"));
+
+		// Write mode identifier byte
+		if (flags.ShardHunt == true)
+		{
+			PutInBank(0x1E, 0xBDFE, 0x53); // S for Shard Hunt
+		}
 	}
 
 	public string SpoilBlursings()

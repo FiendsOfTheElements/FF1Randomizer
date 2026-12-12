@@ -5,6 +5,7 @@
 ;
 ; ~ = No upper range is enforced in the code, data could potentially overlap other used ranges.
 ; ! = Potential bug, to correct
+; (range) Important data moved, leaving this range free.
 
 
 Bank Address Math
@@ -22,6 +23,10 @@ Memory Layout
 6400-67FF SRAM
 6856-686A Math Buffer
 6800-7FFF Data/Rest of the SRAM chip
+6E00-6E03 Tmp GP value in stats tracker
+6E04      Lockpicking Status
+6E10-6E4F Tracker Icon Buffer
+6FF0-6FF1 PRNG battlestep state
 8000-BFFF low bank (program banks loaded here)
 C000-FFFF always bank 1F
 
@@ -178,10 +183,14 @@ ROM: 34000-37FFF
 0D   BA69-BA6A    Story Text Address + 1
 
 ROM: 38000-3BFFF
+0E   (8580-8D69)  Menu text data, moved to bank 12
+0E   8500-85FF    DrawMenuString Pointers (includes room for new ones)
+0E   8600-8616    New DrawMenuString routine
+0E   8620-8789    Character stat menu strings (not moved to bank 12)
 0E   8DE4-8E10    Fix character stat rendering
 OE   9079-90D9    Restore npc manip routines
 0E   9273-92A3    Restore map object
-0E   94E0-94F0    Moved Magic Menu Finalize Ouput
+0E   94E0-94F0    Moved Magic Menu Finalize Output
 0E   96B0-96F8    Item Jump Table
 0E   9C54-9C7D    Exit Boss
 0E   A360-A3AA    Magic Shop Menu QoS
@@ -198,8 +207,7 @@ ROM: 3C000-3FFFF
 0F   8D00-8D53    Autosort
 0F   9100-91AC    Progressive Scaling
 0F   B000-B300    Expanded Teleporter tables
-0F   F100-F200    Encounter RNG Table
-0F   FCF1-FDF1    Battle RNG Table
+
 
 ROM: 40000-43FFF
 10   8000-BFFF    Dialogues (whole bank is reserved)
@@ -207,7 +215,7 @@ ROM: 40000-43FFF
 ROM: 44000-47FFF
 11   8000-81A0    NPC Objects talk table
 11  ~8200-85C6    [NO MAX SET] Talk Routines
-11   8EA0-9000    Monster In A Box
+11   8E80-9000    Monster In A Box
 11   901B-906D    Talk to object upgraded
 11   902B-9915    Moving NPC talk routines
 11   95C8-95D4    Random promotions [modify DoClassChanges, which was moved with NPC Talk Routines]
@@ -228,7 +236,7 @@ ROM: 44000-47FFF
 11   B600-B700    Incentive Chests Item Fanfare LUT
 11   B700-B831    Shop Upgrade routines
 11   B900-B922    Open chests in order
-11   B937-B9FF    Chests appear opened
+11   B940-B9FF    Chests appear opened
 11   BA00-BEE0    NPC Objects data
 
 ROM: 48000-4BFFF
@@ -237,6 +245,7 @@ ROM: 48000-4BFFF
 12   8F61-8F81    Shard Icon
 12   8E00-9000    Font Tileset
 12   9000-9038    New Icons routines
+12   ~9100-98F0   [NO MAX SET] Moved menu text from bank 0E 8580
 
 ROM: 4C000-4FFFF
 13
@@ -276,6 +285,8 @@ ROM: 6C000-6FFFF
 1B   9830-987B    Gain MP on MP Up
 1B   9900-9A11    SetRng
 1B   A000-A0DB    AirBoat
+1B   A100-A700    In-Game Tracker
+1B   AEC0-AF79    New Shard Display
 1B   AF80-AF94    BB Absorb bugfix
 1B   B800-B8C3    Start Game/Start Battle Blursings routines
 
@@ -304,7 +315,7 @@ ROM: 74000-77FFF
 ROM: 78000-7BFFF
 1E   8000-85B0    Moving routines from bank 0E to 1E (PartyGen and menu stuff)
 1E   806B-8070    Battlestep to SRAM Jump
-1E   85B0-85C1    Parry Permissions table
+1E   85B0-85C1    Party Permissions table
 1E   8680-86A7    New Icons routine
 1E   86E0-B9F1    Encounter Table True PRNG
 1E   8800-8933    Class Info Window

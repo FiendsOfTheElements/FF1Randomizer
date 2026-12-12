@@ -372,6 +372,8 @@ Talk_BlackOrb:
     LDA talkarray+1       ; and print [1]
     RTS
 NotAllLit:
+  LDY #OBJID_BLACKORB
+  JSR SetGameEventFlag
   LDA talkarray+2         ; otherwise, (not all orbs lit), print [2]
   RTS
 
@@ -881,13 +883,13 @@ End_As6:
 has_canoe            = unsram + $12 ; 
 
 Talk_Canoe:
-  LDA has_canoe              ; see if the player has the Oxyale
+  LDA has_canoe              ; see if the player has the Mark
   BNE HaveCanoe              ; if they don't...
     LDA talkarray+1           ; ...print [1]
     RTS
 HaveCanoe:      
   LDY talkarray+6             ; otherwise (they do)
-  JSR HideMapObject           ; hide the sub engineer object (this object)
+  JSR HideMapObject           ; hide this map object
   LDA talkarray+2             ; and print [2]
   RTS
 
@@ -895,13 +897,13 @@ HaveCanoe:
   NOP
   
 Talk_Floater:
-  LDA item_floater            ; see if the player has the Oxyale
+  LDA item_floater            ; see if the player has the Sigil
   BNE HaveFloater             ; if they don't...
     LDA talkarray+1           ; ...print [1]
     RTS
 HaveFloater:      
   LDY talkarray+6             ; otherwise (they do)
-  JSR HideMapObject           ; hide the sub engineer object (this object)
+  JSR HideMapObject           ; hide this map object
   LDA talkarray+2             ; and print [2]
   RTS
 
@@ -944,6 +946,8 @@ dlgsfx 				= $7D
 tmp 				= $70
 
 Talk_BlackOrb:
+        LDY #OBJID_BLACKORB
+        JSR SetGameEventFlag
         CLC
         LDA orb_fire
         ADC orb_water
@@ -951,13 +955,12 @@ Talk_BlackOrb:
         ADC orb_earth
         CMP #ORBS_GOAL
         BCC NotEnoughLit
-        LDY #OBJID_BLACKORB
+        ;LDY #OBJID_BLACKORB  Y still has black orb objid
         JSR HideThisMapObject
         INC dlgsfx
         INC dlgsfx
         LDA tmp+1
         RTS
-
     NotEnoughLit:
         LDA tmp+2
         RTS

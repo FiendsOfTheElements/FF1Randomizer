@@ -252,9 +252,6 @@
 		"Id": "newMusicStreamSafeCheckBox",
 		"title": "Stream Safe Music",
 		"description": "Exclude new music that may not be safe for streaming. This is enabled automatically if 'Tournament Safe Rom' is on."
-
-
-
 	},
 	{
 		"Id": "negativeHarmonyCheckBox",
@@ -298,6 +295,12 @@
 		"description": "Changes your menu screen color from the default blue to a selection of other colors.\n This may also be changed in game by pressing Select at the New Game/Continue screen"
 	},
 	{
+		"Id": "orbLetterOverlaysCheckBox",
+		"title": "Overlay Orb Letters",
+		"screenshot": "orbLetterOverlaysCheckBox.png",
+		"description": "Writes letters over any lit orbs in the main main menu to indicate which one is which. The letters are (F)ire, (W)ater, (A)ir, and (E)arth."
+	},
+	{
 		"Id": "accessibleSpellNamesCheckBox",
 		"title": "Accessible Spell Names",
 		"screenshot": "accessibleSpellNamesCheckBox.png",
@@ -320,6 +323,12 @@
 		"title": "Magic Shop Menus Match Equipment Shops Menu",
 		"screenshot": "MagicShopMenuChangeCheckBox.png",
 		"description": "Changes the magic shop menu order to match the equipment shops.\nSelect Spell > Pay > Choose Character."
+	},
+	{
+		"Id": "legacyShardDisplayCheckBox",
+		"title": "Legacy Shard Display",
+		"screenshot": "legacyShardDisplayCheckBox.gif",
+		"description": "Replaces the new shard display, which provides a counter, with the original shard display, which uses orblets to show shards required and collected."
 	},
 	{
 		"Id": "renounceAutosortCheckBox",
@@ -444,7 +453,7 @@
 		"Id": "shardCountDropDown",
 		"title": "Shard Goal",
 		"screenshot": "shardCountDropDown.png",
-		"description": "Sets the number of SHARDs the player needs to collect in order to restore the Black Orb and travel into the past to the Temple of Fiends Revisited. Can be set to a fixed amount (i.e., exactly 16 Shards) or a range (i.e., 16-24 Shards).\nThere will always be exactly 32 Shards in the treasure pool regardless of this setting (so 44 total Shards available including fiend fight rewards)."
+		"description": "Sets the number of SHARDs the player needs to collect in order to restore the Black Orb and travel into the past to the Temple of Fiends Revisited. Can be set to a fixed amount (i.e., exactly 16 Shards) or a range (i.e., 16-24 Shards).\nThere will always be exactly 32 Shards in the treasure pool regardless of this setting (so 44 total Shards available including fiend fight rewards).\nNote: in the tooltip picture, the display shows 23 of 28 required Shards collected. This total includes 2 for the lit Fire orb and 4 for the lit Water orb."
 	},
 	{
 		"Id": "lichRevengeCheckBox",
@@ -1171,6 +1180,11 @@
 		"screenshot": "FreeTail.png",
 		"description": "The rat's TAIL, required for promotion, is in your inventory when the game begins. You may want to wash the bag after use."
 	},
+	{
+		"Id": "FreeRod",
+		"title": "Free Rod",
+		"description": "Starts the game with the ROD already in the party's inventory."
+	},
 
 	{
 		"Id": "NoTailCheckBox",
@@ -1370,7 +1384,7 @@
 		"Id": "spellNameMadness",
 		"title": "Spell Name Obfuscation",
 		"screenshot": "spellNameMadness.png",
-		"description": "Hides the actual spell names for all spells:\n\nMixed Up: Shuffles spell names.\n\nMadness: Creates random codewords."
+		"description": "Hides the actual spell names for all spells:\n\nMixed Up: Shuffles spell names.\n\nMadness: Creates random codewords.\n\nFUCK ICE: Renames all spells to AICE."
 	},
 
 	{
@@ -2178,6 +2192,30 @@
 	},
 
 	{
+		"Id": "trackerCheckBox",
+		"title": "In-Game Tracker",
+		"screenshot": "trackerCheckBox.gif",
+		"description": "The In-Game Tracker gives the player information about the current game state, including (but not limited to):\n• Possession of key items\n• Accomplishment of fetch-quest requirements\n• Talking to various item-giving NPCs.\n\nThe tracker takes the form of icons and checkboxes displayed at the top of the item screen, and a few icons in various places on the main menu screen.\nSee the following link at the Final Fantasy Randomizer wiki for a comprehensive guide to using the Tracker, including a full list of the icons and a detailed discussion of how the Tracker interacts with other flags.\nhttps://wiki.finalfantasyrandomizer.com/e/en/FFRGuide/Appendix_D/InGameTracker\nRead the tooltips below for extra settings."
+	},
+	{
+		"Id": "showRemindersCheckBox",
+		"title": "Show RemindersCheckBox",
+		"screenshot": "showRemindersCheckBox.png",
+		"description": "When enabled, display reminders for \"Hint Givers In Towns,\" \"Set RNG,\" and \"Save Game When Game Over\" in the main menu screen when any of those is enabled.\nThe reminders are displayed as HINT, SRNG, and SOGO (as in \"save on game over\"), respectively.\nThis is affected by the No Tri-state Spoilers flag, below."
+	},
+	{
+		"Id": "showGoModeCheckBox",
+		"title": "Show Go Mode and Black Orb Requirements",
+		"screenshot": "showGoModeCheckBox.gif",
+		"description": "When enabled, display an icon in the Orb box when the player has achieved the Go Mode game state.\nIn general, \"Go Mode\" means the player has attained all the knowledge and requirements necessary to enter the Temple of Fiends and reach CHAOS\n• All required orbs lit / shards collected. Note: If a random number of orbs or a specific subset of orbs is required, and Black Orb Spoilers is on, an icon displaying the Black Orb requirements is displayed after the player has talked to the Black Orb.\n• KEY (or thief lockpicking) has been acquired in order to unlock doors in Temple of Fiends\n• LUTE is in the inventory.\nThere are many variations on these basic requirements. See the wiki URL in the main Tracker tooltip for a comprehensive guide.\nNote: display of Go Mode is affected by the No Tri-state Spoilers flag, below."
+	},
+	{
+		"Id": "noTristateSpoilersCheckBox",
+		"title": "No Tri-state Spoilers",
+		"description": "When enabled, the Tracker will not provide information that lets the player know how any given tri-stated flag rolled for the present seed.\n For instance, suppose \"Free Canal\" is in tri-state, and the free canal has been granted in the present seed. The CANAL icon will not appear in the tracker until the canal has actually appeared on screen in the overworld.\nSee the wiki URL in the main Tracker tooltip for a comprehensive guide."
+	},
+
+	{
 		"Id": "noPartyShuffleCheckBox",
 		"title": "No Party Shuffle",
 		"screenshot": "noPartyShuffleCheckBox.png",
@@ -2496,7 +2534,7 @@
 		"Id": "OrbsRequiredModeDropDown",
 		"title": "Total Orbs Required",
 		"screenshot": "orbsRequiredDropDown.png",
-		"description": "Changes the total number of ORBS needed to enter the Temple of Fiends Revisited.\n[grid][r]{i}Option|{i}Explained[r]{l}4|{l}(Vanilla Behavior) All 4 ORBS are required[r]{l}Any 3|{l}Any combination of 3 ORBS are accepted[r]{l}Any 2|{l}Any combination of 2 ORBS are accepted[r]{l}Any 1|{l}Any single ORB is accepted[r]{l}Specific 3|{l}3 Randomly selected ORBS are required[r]{l}Specific 2|{l}2 Randomly selected ORBS are required[r]{l}Specific 1|{l}1 Randomly selected ORB is required[r]{l}0|{l}No ORBS are required\n\n\"Total Orbs Required: Random\" will pick a number 1 - 3.\n\nGoing above the minimum ORB requirement will still grant access to ToFR.\nThis option is ignored if Shard Hunt or Deep Dungeon is enabled."
+		"description": "Changes the total number of ORBS needed to enter the Temple of Fiends Revisited.\n[grid][r]{i}Option|{i}Explained[r]{l}4|{l}(Vanilla Behavior) All 4 ORBS are required[r]{l}Any 3|{l}Any combination of 3 ORBS are accepted[r]{l}Any 2|{l}Any combination of 2 ORBS are accepted[r]{l}Any 1|{l}Any single ORB is accepted[r]{l}Specific 3|{l}3 Randomly selected ORBS are required[r]{l}Specific 2|{l}2 Randomly selected ORBS are required[r]{l}Specific 1|{l}1 Randomly selected ORB is required[r]{l}0|{l}No ORBS are required\n\n\"Total Orbs Required: Random\" will pick a number 1-3 or 0-4 depending on the dropdown selection. If \"Any (0-4)\" or \"Specific (0-4)\" is selected, the randomizer weights the random orb requirement as follows:\n0 Orbs: 1/16 chance\n1 Orb:  4/16 chance\n2 Orbs: 6/16 chance\n3 Orbs: 4/16 chance\n4 Orbs: 1/16 chance\n\nGoing above the minimum ORB requirement will still grant access to ToFR.\nThis option is ignored if Shard Hunt or Deep Dungeon is enabled."
 	},
 	{
 		"Id": "orbsRequiredSpoilersCheckbox",
@@ -2771,7 +2809,7 @@
 	{
 		"Id": "mapDerpCheckBox",
 		"title": "Map Derp",
-		"screenshot": "mapDerp.png",
+		"screenshot": "mapDerp.gif",
 		"description": "Derp."
 	},
 	{
