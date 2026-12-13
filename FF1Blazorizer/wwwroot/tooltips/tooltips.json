@@ -142,34 +142,28 @@
 		"screenshot": "funEnemySpritesDropDown.gif",
 		"description": "Replaces enemy sprites with funny versions.\nThe regular enemy sprites (excepting WarMECH; see Robot Chicken) are split into teams. You can choose a team, have FFR choose a random one for you, or you can choose all of the teams. The original old-recipe Team STEAK sprite is included for purists.\nNOTE 1: if Tournament Safe ROM is selected and you have selected all sprite teams and all sprites, the randomizer will either select one team at random for you, or it will select one sprite from each team.\nNOTE 2: See the Fun Enemy Names tooltip for more information on fun enemy names associated with these sprites.\nTeam Steak: An FFR original; a selection of delicious, dangerous foods.\nTeam FFR: Final Fantasy Randomizer community memes, including Dani's radioactive spiders, Oslodo's Canadian wolves, and more.\nTeam Steamboat: Enemies turned into characters from the classic PUBLIC-DOMAIN toons Steamboat Willie and The Skeleton Dance (Minnie, Pete, the Cow, the Goat, the Parrot, and the Dancing Skeleton).\nTeam Dumpster Fire: FFR's resident metal band Dumpster Fire.\nTeam Glam: Beautified enemies with deadly charms.\nTeam Brillig: Creatures from Lewis Carroll's poem Jabberwocky, modeled on Sir John Tenniel's illustrations ca. 1870 (Slithy Toves, Mimsy Borogoves, Mome Raths, Jubjub Bird, Frumious Bandersnatch, and of course the Manxome Foe, the Jabberwock itself).\nTeam Meme: Final Fantasy enemies mashed up with various internet memes, including Trollface, LOLface, Are You a Wizard, Success Kid, and Baby Shark\nTeam Sports: These enemies give 110% and leave it all on the field.\nTeam Mystaque: Wait, is that \"mistake\" or \"mystique?\" \"My steak?\" Whatever it is, these enemies scream KILL ME!\n Team Toxic: Poison, disease, vice, and invective.\nIn addition, there are two bonus teams:\nTeam Party: Replaces sprites for the formations known in FFR as Steak and Wyngs, Seafood Party Platter, and Twilight Fan Club.\nTeam Grind: Sprites for enemies you're likely to grind on depending on your flag settings. If you're going to spend time with them, they may as well be fun!"
 	},
-
 	{
 		"Id": "funEnemySpritesModeCheckBox",
 		"title": "One Sprite per Selected Team",
 		"description": "Chooses 1 fun enemy sprite per team selected in the Fun Enemy Sprites Dropdown. If all teams were selected, the randomizer will replace one random sprite from each team."
 	},
-
 	{
 		"Id": "funEnemySpritesExtrasCheckBox",
 		"title": "NPCs and Dialogues",
 		"description": "Companion NPC sprites and/or dialogues are added for the following fun enemy sprites:\nGARLAND: Garlic NPC sprite and ToF dialog.\nPIRATE: Steamboat Mikke NPC sprite replaces Bikke, a steamboat replaces the canoe, and Bikke's dialog mentions parrots.\nGas D: if Fight Bahamut and fun enemy names are on, his dialogue reflects his fun enemy name.\nVAMPIRE: The Vampire's dialogue reflects his sprite (even though no mirror can reflect the Vampire).\nSee the animated gif in the Fun Enemy Sprites tooltip for the NPC sprites."
 	},
-
 	{
 		"Id": "funEnemyNamesDropDown",
 		"title": "Fun Enemy Names",
 		"screenshot": "funEnemyNamesCheckBox.png",
 		"description": "Changes enemy names in the generated seed. Most of the name changes in this setting are the result of various community memes over the years and may not make sense to newer players.\nThere are two settings.\nSprite Names Only: only replaces the names of enemies whose sprites are replaced in Fun Enemy Sprites.\nAll: uses all of the fun enemy names, plus the fun names of the enemies whose sprites are replaced."
 	},
-
 	{
 		"Id": "funFiendSpritesCheckBox",
 		"title": "Fun Fiend Sprites",
 		"screenshot": "funFiendSpritesCheckBox.gif",
 		"description": "Replaces the sprites for LICH, KARY, KRAKEN, TIAMAT, and CHAOS with fun versions, and also updates their names if Fun Enemy Names is on.\nNOTE: this setting is disabled when either the Tournament Safe ROM flag or the Alternate Fiends flag is set."
-
 	},
-
 	{
 		"Id": "robotChickenCheckBox",
 		"title": "Robot Chicken",
@@ -442,7 +436,6 @@
 		"screenshot": "chaosFloorEncounters.gif",
 		"description": "Allows enemy encounters to appear on the Chaos floor in the Temple of Fiends Revisited. The list is exclusive to this floor, not simply pulled from another zone, and includes:\n- 12/64 - 3-4 Worms\n- 12/64 - 3-7 Sorcerers\n- 12/64 - 2-4 RockGOLs\n- 12/64 1-2 Evilmen and 1-2 Nighmares\n- 06/64 1-3 WzVamps and 1-2 ZomDs\n- 06/64 1 Phantom\n- 03/65 1 GasD\n- 01/64 2-3 Mages and 1 Fighter"
 	},
-
 	{
 		"Id": "shardHuntCheckBox",
 		"title": "Shard Hunt",
@@ -467,9 +460,6 @@
 		"screenshot": "LichRevenge.png",
 		"description": "Lich is having their revenge, unleashing a zombie apocalypse upon the world!\n- All NPCs are zombies\n- Key NPCs will attack you when giving you their item\n- Buffed undead enemies\n- Lich is the End Boss"
 	},
-
-
-
 	{
 		"Id": "clampMinimumPriceScaleLable",
 		"title": "Price Scaling",
@@ -512,7 +502,6 @@
 		"screenshot": "applyExpBoostToGoldCheckBox.png",
 		"description": "Applies the flat gold boost from \"Exp. & Gold Boost\" to enemy rewards even though the multiplier will not be.\nThis, ideally, makes early gold grinds more satisfying."
 	},
-
 	{
 		"Id": "separateEnemyHPScalingCheckBox",
 		"title": "Separate Enemy HP Scaling",
@@ -549,7 +538,6 @@
 		"screenshot": null,
 		"description": "Sets the odds of seeing random encounters. A 1.00x multiplier is the same chance of encounters as vanilla (which is 8 random encounters out of 256 steps in most dungeons, for example).\n\"Most dungeons\" covers the majority of dungeon areas, but there are some areas which have higher encounter rates: The \"Bridge of Destiny\" (the final floor of Sky Fortress where you fight Tiamat-1) has triple the rate, and the fiend floors in ToFR are 13-50% higher."
 	},
-
 	{
 		"Id": "XPGoldBoostTooltip",
 		"title": "Exp/Gold Boost",
@@ -562,7 +550,6 @@
 		"screenshot": "progressiveScaleModeDropDown.png",
 		"description": "Increases Exp and Gold gains from enemies (including the flat bonus provided by the 2nd Exp/Gold Boost Slider) based on the number of Key Items collected, including any that were free to start and any that have already been turned in. (Does not, however, include incentivized equipment items.) The bonus is additive, so if it's set to 10% and you have 6 Key Items, your total bonus is 60% (x1.6) more from every enemy defeated.\nWhen Shards are being used, the boost is applied per Shard - so \"50% per 8 Shards\" gives you a 6.25% boost for each Shard you have."
 	},
-
 	{
 		"Id": "nonesGainXPcheckBox",
 		"title": "Nones Gain XP",
@@ -575,7 +562,6 @@
 		"screenshot": "deadsGainXPcheckBox.png",
 		"description": "When enabled, dead characters will count as live characters for XP calculation and gain their share of XP."
 	},
-
 	{
 		"Id": "expChestConversion",
 		"title": "Experience Chest Conversion",
@@ -588,8 +574,6 @@
 		"screenshot": "expChestReward.gif",
 		"description": "Sets the minimum and maximum amounts of EXP that an EXP Chest can grant when opened."
 	},
-
-
 	{
 		"Id": "IncentivesTooltip",
 		"title": "Incentivized Items & Locations Explanation",
@@ -680,21 +664,18 @@
 		"screenshot": "cardiaIncentive.png",
 		"description": "Vanilla: Incentivizes top-right chest in the left-most room of the forest island of the Cardia Islands. The AIRSHIP is required to access, unless combined with the 'Bahamut Cardia Dock' and 'Dragon's Hoard' flags.\nRandom: This item can appear in any of the chests among all of the Cardia Islands."
 	},
-
 	{
 		"Id": "incentivePlacementType",
 		"title": "Incentive Placement Types",
 		"screenshot": "incentivizeRandomChestInLocationCheckBox.gif",
 		"description": "Vanilla: Sets the incentive chest to be the default chest (pictured in each tooltip) for a given location.\nRandom: Chooses a random chest from all chests at the selected location to act as an incentive chest.\nSome locations will also have additional options, explained in their tooltips."
 	},
-
 	{
 		"Id": "LooseExcludePlacedDungeonsCheckBox",
 		"title": "No Loose Items in Incentivized Dungeons",
 		"screenshot": "LooseExcludePlacedDungeons.png",
 		"description": "If a dungeon is incentivized, additional loose items and/or unincentivized key items won't be placed inside of it.\nThis means that once you find the incentivized item, you can opt to leave the incentive area knowing that any remaining loose items will be somewhere else.\nNote: Waterfall and other locations such as Matoya's Cave are NOT incentivized even if the NPCS there are (via \"Main NPCs\"), so loose items may still appear in those locations with this checked."
 	},
-
 	{
 		"Id": "incentivizeMainItemsCheckBox",
 		"title": "Main Progression Items",
@@ -737,7 +718,6 @@
 		"screenshot": "incentivizeRibbonCheckBox.png",
 		"description": "Adds ONE (1) Ribbon to the incentive pool to be distributed in the selected incentive locations. Other Ribbons may be found in normal chests."
 	},
-
 	{
 		"Id": "hintsVillage",
 		"title": "Hint Givers in Towns",
@@ -756,9 +736,6 @@
 		"screenshot": "hintsUselessCheckBox.png",
 		"description": "Half of the hint-giving NPCs will give useless hints instead."
 	},
-
-
-
 	{
 		"Id": "entrancesCheckBox",
 		"title": "Shuffle Entrances",
@@ -813,7 +790,6 @@
 		"screenshot": "deepTownsCheckBox.gif",
 		"description": "Towns are generally found at the top entrances of the world. When this flag is enabled, towns (other than Coneria, unless \"Include Coneria\" is enabled) may be hidden behind dungeon floors, such that Earth B1's staircase may lead to Elfland."
 	},
-
 	{
 		"Id": "skyCastle4FMazeModeDropDown",
 		"title": "Sky Castle 4F",
@@ -844,7 +820,6 @@
 		"screenshot": "hallOfDragons.png",
 		"description": "Adds encounters to Bahamut B1 hallway normally leading to Bahamut's room. All encounters will be various forms of dragons."
 	},
-
 	{
 		"Id": "flipDungeonsCheckBox",
 		"title": "Flip Dungeons Horizontally",
@@ -857,7 +832,6 @@
 		"screenshot": "flipDungeons.png",
 		"description": "At random, dungeon floors are flipped vertically. Maps are modified to ensure full accessibility to rooms."
 	},
-
 	{
 		"Id": "mapOpenProgressionCheckBox",
 		"title": "Early Open Progression",
@@ -936,7 +910,6 @@
 		"screenshot": "gaiaMountainPass.png",
 		"description": "Adds a mountain pass to Gaia, making it accessible without the AIRSHIP if either \"Bridge to Lefein\" or \"Lefein River Dock\" is enabled."
 	},
-
 	{
 		"Id": "earlyKingCheckBox",
 		"title": "Early King Item",
@@ -961,7 +934,6 @@
 		"screenshot": "earlyOrdealsCheckBox.png",
 		"description": "The party may complete the Castle of Ordeals without the CROWN."
 	},
-
 	{
 		"Id": "zozoMelmondCheckBox",
 		"title": "Zozo Melmond",
@@ -1088,7 +1060,6 @@
 		"screenshot": "shuffleObjectiveNPCsCheckBox.png",
 		"description": "Shuffles the locations of Dr. Unne, the Elven Doctor, and Bahamut.\nNote that the Prince will still be napping in Elfland once you deliver the HERB to the Elven Doctor and you will still need to talk to the Prince after.\nAlso, the small pool of shuffled NPCs means the NPCs may retain their normal location."
 	},
-
 	{
 		"Id": "tcFormationPoolDropDown",
 		"title": "Trapped Chests Formations",
@@ -1137,7 +1108,6 @@
 		"screenshot": "TCmarkedChests.png",
 		"description": "Puts an X on chests to warn that they're trapped."
 	},
-
 	{
 		"Id": "freeShipCheckBox",
 		"title": "Free Ship",
@@ -1185,7 +1155,6 @@
 		"title": "Free Rod",
 		"description": "Starts the game with the ROD already in the party's inventory."
 	},
-
 	{
 		"Id": "NoTailCheckBox",
 		"title": "Remove Tail",
@@ -1234,9 +1203,6 @@
 		"screenshot": "masaGuardianCheckBox.gif",
 		"description": "Any chest containing a Masamune is protected by a forced WarMech encounter."
 	},
-
-
-
 	{
 		"Id": "shopsCheckBox",
 		"title": "Shop Shuffle",
@@ -1273,7 +1239,6 @@
 		"screenshot": "magicShopLocationPairsCheckBox.gif",
 		"description": "When shuffling the locations of magic shops, they are moved in pairs so spells of a certain level are found together (i.e., both Level 6 Magic shops could move to Pravoka, or both Level 2 and both Level 7 could move to Elfland)."
 	},
-
 	{
 		"Id": "legendaryShopsGroup",
 		"title": "Legendary Shops",
@@ -1310,7 +1275,6 @@
 		"screenshot": null,
 		"description": "Always sells either Cabins or Houses, and also sells two additional non-Shelter items (Heals, Pures, or Softs). It will never be selling the Shop Key Item.\nIf New Consumables are active (Gear & Items tab) and \"Legendary Shops\" is selected, then the shop will sell Cabins or Houses, 1-2 new consumables, and 0-1 other non-Shelter items."
 	},
-
 	{
 		"Id": "magicLevelsCheckBox",
 		"title": "Magic Levels",
@@ -1335,7 +1299,6 @@
 		"screenshot": "magicPermissionsCheckBox.png",
 		"description": "Forces spells to keep the class permissions from the unrandomized game, no matter what slot they are in or level of magic they are currently listed at. Thus, with \"Keep Permissions\" on, even if NUKE shows up at level one, your Black Mage wouldn't be able to learn the spell until after promotion (as the spell was promotion locked, at Level 8, in the vanilla game)."
 	},
-
 	{
 		"Id": "cureHealBuffCheckBox",
 		"title": "Improve Curative Spells",
@@ -1360,7 +1323,6 @@
 		"screenshot": "magicAutohitThresholdDropDown.gif",
 		"description": "Changes the threshold at which BLND, STUN, and XXXX are effective, both against enemies and the heroes.\nThe value, as selected in the dropdown, will always be a multiple of 300, or unlimited, but you can set it to randomly select, before the ROM is generated, which option will be used in the game."
 	},
-
 	{
 		"Id": "generateNewSpellbook",
 		"title": "Generate New Spellbooks (Spellcrafter)",
@@ -1379,14 +1341,12 @@
 		"screenshot": "spellcrafterMixSpells.png",
 		"description": "Mixes the randomly generated spells created by Spellcrafter. Spells that would typically be considered White Magic may be classed as Black Magic and vice-versa, allowing those casters a greater variety of spells, potentially."
 	},
-
 	{
 		"Id": "spellNameMadness",
 		"title": "Spell Name Obfuscation",
 		"screenshot": "spellNameMadness.png",
 		"description": "Hides the actual spell names for all spells:\n\nMixed Up: Shuffles spell names.\n\nMadness: Creates random codewords.\n\nFUCK ICE: Renames all spells to AICE."
 	},
-
 	{
 		"Id": "shopReductionTable",
 		"title": "Shop Reduction",
@@ -1447,7 +1407,6 @@
 		"screenshot": null,
 		"description": "Will only shuffle the four fiends in the overworld."
 	},
-
 	{
 		"Id": "enemyScriptsCheckBox",
 		"title": "Enemy Scripts",
@@ -1586,7 +1545,6 @@
 		"screenshot": "buffedBahamutCheckBox.png",
 		"description": "Increases the stats of Bahamut, roughly to the equivalent of Tiamat. Buffed Bahamut will often be given skills, increased critical hit rate, and/or increased number of hits.\nAlso grants a larger XP yield, roughly half that of WarMECH.\n(Buffed Bahamut's skills, if present, will stay in place regardless of other Script Shuffle settings.)"
 	},
-
 	{
 		"Id": "spoilerBatsDropDown",
 		"title": "Temple of Fiends Bats Text",
@@ -1599,7 +1557,6 @@
 		"screenshot": "spoilerBatsEarly.gif",
 		"description": "Spoiler information can be obtained from the Sky Warrior bats at any time, without needing to light the four Orbs first."
 	},
-
 	{
 		"Id": "randomizeFormationEnemizer",
 		"title": "Generate New Formations (Enemizer)",
@@ -1612,8 +1569,6 @@
 		"screenshot": "randomizeEnemizer.png",
 		"description": "When enabled, this flag will generate an entirely new set of enemies to populate the entire world. Although the basic sprites will remain the same (as the game has to use the original assets), and they will (generally) retain something of their original names, these will be new enemies with all their appropriate stats scaled to the zone you're exploring. \nAs an example, you could leave Coneria and find level 1 MECHs waiting for you in the forest, G.CRABs lurking on the ocean, or BEASTs out on the plains.\nCheck the Enemizer FAQ on the Wiki (under Randomizer Documentation) for more detailed information."
 	},
-
-
 	{
 		"Id": "allowedStartingClassesTooltip",
 		"title": "Allowed Starting Classes",
@@ -1662,7 +1617,6 @@
 		"screenshot": null,
 		"description": "Select the possible classes available to recruit. Applies to both Tavern Recruitement and NPC Recruits."
 	},
-
 	{
 		"Id": "classAsNpcFiendsCheckBox",
 		"title": "Recruits Gated by Fiends",
@@ -1693,9 +1647,6 @@
 		"screenshot": "classAsNpcPromoCheckBox.png",
 		"description": "All recruits will instead be from promoted classes. (Without this flag, they will always be unpromoted.)"
 	},
-
-
-
 	{
 		"Id": "doubleBBCritCheckBox",
 		"title": "Halve BB Crit Rate",
@@ -1741,7 +1692,7 @@
 	{
 		"Id": "sleepClassDropDown",
 		"title": "Sleep Mode",
-		"description": "Configures strength of the sleep spell."
+		"description": "Configures the strength of the sleep spell.\n\nFixed Value - 8 bit: Sets the range of the RNG values used to determine if the unit can wake up on their turn.\nUnit Max HP <= RNG Lower Bound = Unit never wakes up.\nRNG Lower Bound < Unit Max HP <= RNG Upper Bound = chance of waking up.\nUnit Max HP > RNG Upper Bound = Sleep is a 1 turn stun.\n\nWake on Hit: Anytime a sleeping unit is hit by a melee attack they wake up."
 	},
 	{
 		"Id": "FogAbsorb",
@@ -1938,7 +1889,6 @@
 		"screenshot": "startingEquipmentStarterPack.png",
 		"description": "Adds four random shop-purchasable body armors and four random common tier weapons into the party's starting inventory.\n\nOne Armor will be added from a pool of armor that a fighter can wear, one armor from the red mage pool, then the last two (2) armors will be equippable by mages. Armor selection is weighted and will tend more towards cheaper armors."
 	},
-
 	{
 		"Id": "startingEquipmentNoDuplicates",
 		"title": "Starting Equipment - No Legendary Duplicates",
@@ -1951,7 +1901,6 @@
 		"screenshot": "startingEquipmentRemoveFromPool.png",
 		"description": "For every rare or legendary starting equipment received an identical item potentially found in a chest will be replaced with something worse.\nExample: Starting the game with a Zeus Gauntlet means a Zeus Gauntlet chest in the world is altered to contain a Silver Gauntlet."
 	},
-
 	{
 		"Id": "RandomWeaponBonus",
 		"title": "Random Weapon Bonus",
@@ -1970,7 +1919,6 @@
 		"screenshot": "RandomArmorBonus.png",
 		"description": "Gives each armor a random numerical modification from a selected range. This will increase or decrease (if negative) its Absorb by 1 per point (2 points for body armor) and reduce (or increase if the modification is a negative number) its Weight penalty by 1 per point (2 points for body armor)."
 	},
-
 	{
 		"Id": "doubleWeaponCritCheckBox",
 		"title": "Double Weapon Crit Rate",
@@ -1983,7 +1931,6 @@
 		"screenshot": "increaseWepBonusesCheckBox.png",
 		"description": "Increases elemental and \"type\" bonuses to weapons, improving the damage bonus from +4 (vanilla behavior) to +X (based on the slider)."
 	},
-
 	{
 		"Id": "startingItemsDropDown",
 		"title": "Starting Inventory",
@@ -2020,7 +1967,6 @@
 		"screenshot": "etherizerCheckBox.png",
 		"description": "Tents, Cabins, and Houses become ethers. Instead of restoring HP and saving on the overworld, they restore MP and can be used anywhere.\nEthers (ETHR) restore a charge for L1-L2. Dry Ethers (DRY) restore a charge for L1-L4. X Ethers (XETH) restore a charge for L1-L8.\nIncompatible with the \"House MP Restoration\" bug fix flag."
 	},
-
 	{
 		"Id": "enableExtConsumables",
 		"title": "New Consumables",
@@ -2057,7 +2003,6 @@
 		"screenshot": "newConsumables.png",
 		"description": "The new Consumables can appear in legendary item shop. The legendary item shop will have 1-2 random new consumables.\nRequires the Legendary Item Shop flag to be set, in the Shops & Magic Tab."
 	},
-
 	{
 		"Id": "guaranteedDefenseItem",
 		"title": "Guaranteed Defense Item",
@@ -2088,7 +2033,6 @@
 		"screenshot": "magisizeWeapons.png",
 		"description": "ALL weapons can cast spells based on the Item Magic Pool, instead of only equipment that normally casts spells."
 	},
-
 	{
 		"Id": "weaponizerCheckBox",
 		"title": "Use Weaponizer",
@@ -2107,9 +2051,6 @@
 		"screenshot": "weaponizerNaming.png",
 		"description": "Weaponizer does not name weapons for their bonuses vs monster types or elemental weaknesses, only quality or spell casting."
 	},
-
-
-
 	{
 		"Id": "houseMPRestorationCheckBox",
 		"title": "House MP Restoration",
@@ -2152,7 +2093,6 @@
 		"screenshot": "improveTurnOrderRandomizationCheckBox.png",
 		"description": "Improves the balance of turn randomization. Unchecked, the turn order is weighted in favor of the enemies. Enabled, turn order is more balanced."
 	},
-
 	{
 		"Id": "rngCheckBox",
 		"title": "RNG Tables",
@@ -2165,7 +2105,6 @@
 		"screenshot": "fixMissingBattleRngEntry.gif",
 		"description": "The vanilla Battle RNG table has two 0x00s out of 256 hex values. If checked, this flag replaces one of them with 0x95, the missing hex value. In essence, this takes some spells and effects and reduces the likelihood of them occuring (so the famous 3 in 256 chance to critical hit with spells becomes a 2 in 256 chance)."
 	},
-
 	{
 		"Id": "disableTentSaving",
 		"title": "Disable Tent/Cabin/House Saving on Overworld",
@@ -2190,7 +2129,6 @@
 		"screenshot": "saveGameDWModeCheckBox.png",
 		"description": "Always respawn at Coneria (the Ship and Airship will wait for you there if you have them). Gold is halved."
 	},
-
 	{
 		"Id": "trackerCheckBox",
 		"title": "In-Game Tracker",
@@ -2214,7 +2152,6 @@
 		"title": "No Tri-state Spoilers",
 		"description": "When enabled, the Tracker will not provide information that lets the player know how any given tri-stated flag rolled for the present seed.\n For instance, suppose \"Free Canal\" is in tri-state, and the free canal has been granted in the present seed. The CANAL icon will not appear in the tracker until the canal has actually appeared on screen in the overworld.\nSee the wiki URL in the main Tracker tooltip for a comprehensive guide."
 	},
-
 	{
 		"Id": "noPartyShuffleCheckBox",
 		"title": "No Party Shuffle",
@@ -2317,9 +2254,6 @@
 		"screenshot": "incentiveChestItemsFanfareCheckBox.png",
 		"description": "Gear in treasure chests that is marked as incentivized will play the fanfare that is usually played when you obtain a Key Item. In the event a ribbon or katana is incentivized, the fanfare will only play for the one item that was incentivized."
 	},
-
-
-
 	{
 		"Id": "sanityCheckerV2",
 		"title": "Sanity Checker V2",
@@ -2433,7 +2367,6 @@
 		"screenshot": "MaximumLevelDoubleSilder.png",
 		"description": "Allows you to lower the maximum level, increasing the challenge of the given flagset.\nIf a range is selected, a random number is choosen from the range. With a range, there is no way to know what the actual cap is until you reach it.\nIf starting levels are higher than the maximum level, players will start at that level but will be unable to gain levels.\nFor beginners it is not recommended to go below level 20."
 	},
-
 	{
 		"Id": "deepdungeon",
 		"title": "Deep Dungeon",
@@ -2547,7 +2480,6 @@
 		"title": "Prevent Consecutive NUKE or NUCLEAR",
 		"description": "When shuffling spell and skill scripts, prevent consecutive casts of NUKE or NUCLEAR without at least one other spell or skill in between.  Also prevents having the starting spell and skill slots filled by both NUKE and NUCLEAR at the same time. (Because one is a spell and one is a skill, it's still rarely possible for NUKE to be activated immediately after NUCLEAR - or vice-versa - later in the fight.)"
 	},
-
 	{
 		"Id": "beginnerPresetToolTipBox",
 		"title": "Beginner Preset",
