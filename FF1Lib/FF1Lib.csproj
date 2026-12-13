@@ -80,7 +80,7 @@
 	<EmbeddedResource Include="imagedata\fun\fun_enemy\*.png" />
 
 	<EmbeddedResource Include="imagedata\bosses\*.png" />
-	  
+
     <EmbeddedResource Include="maps\vfmaps.zip" />
   </ItemGroup>
 
