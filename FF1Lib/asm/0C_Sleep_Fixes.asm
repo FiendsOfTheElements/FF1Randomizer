@@ -17,12 +17,13 @@ Basic Sleep can be from 0-256 now
 [$B1E1 :: 0x331E1]
   LDA #$00                          ; Starting value for RNG
   LDX #$50                          ; Ending value for RNG
- 
+
 [$B1E9 :: 0x331E9]
-  LDA #$00                          ; Index for math buffer 
+  LDA #$00                          ; Index for math buffer
   JSR MathBuf_Sub                   ; mathbuf -= random
-                                    ; Removed unneeded load
-  BEQ @EnemySleep                   ; Changed branch to check zero flag set by MathBuf_Sub
+  JSR MathBuf_NZ                    ; checks if MathBuf_Sub result was 0
+
+  BEQ @EnemySleep                   ; Changed branch to check zero flag set by MathBuf_NZ
                                     ; Branches to sleep if zero flag is set
   LDA #~AIL_SLEEP
   JSR ApplyEnemyAilmentMask
@@ -30,9 +31,6 @@ Basic Sleep can be from 0-256 now
   BNE @PrintAndEnd
 @EnemySleep
   LDA #ALTBTLMSG_SLEEPING
-  NOP
-  NOP
-  NOP
 @PrintAndEnd:
   JMP ShowAltBattleMessage_ClearAllBoxes
 
@@ -76,10 +74,7 @@ Basic Sleep can be from 0-256 now
   NOP                               ;
   NOP                               ;
   NOP                               ;
-  NOP                               ;
-  NOP                               ;
-  NOP                               ;
-  NOP                               ; Removed unneeded clipping and extra comparison
+  NOP                               ; Removed unneeded clipping
   NOP                               ;
   NOP                               ;
   NOP                               ;
@@ -90,7 +85,8 @@ Basic Sleep can be from 0-256 now
   NOP                               ;
   NOP                               ;
   NOP                               ;
-  BNE @PlayerWake                   ; Checks zero flag set by MathBuf_Sub
+  JSR MathBuf_NZ                    ; Checks if MathBuf_Sub output a zero value
+  BNE @PlayerWake                   ; Checks zero flag set by MathBuf_NZ
                                     ; Branches to wake if zero flag is not set
   LDA #BTLMSG_SLEEPING
   JMP DrawBtlMsg_ClearCombatBoxes
@@ -202,7 +198,7 @@ Sleep Removed At Start Of Hit
   LDA battle_hitsconnected                  ; hits connected
   BEQ @NextHitIteration                     ; start next hit if missed (bugged, but not taken due to prior fix)
   LDA #$64                                  ;
-  STA math_ailmentchance                    ; load and store base ailment chance 
+  STA math_ailmentchance                    ; load and store base ailment chance
   LDA btl_defender_elemresist               ; load defender elemental resist
   AND btl_attacker_element                  ; compare resist to attacker element
   BEQ $A883
