@@ -275,6 +275,7 @@ public partial class FF1Rom : NesRom
 		extConsumables.AddNormalShopEntries();
 		new ShopKiller(Maps, ShopData, rng, flags, this).KillShops();
 		new LegendaryShops(rng, flags, Maps, ShopData, TileSetsData, this).PlaceShops();
+		extConsumables.ReplaceRepurposedWeapons();
 
 		await this.Progress("Building Placement Logic");
 
