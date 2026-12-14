@@ -66,17 +66,18 @@ public partial class FF1Rom : NesRom
 
 	public delegate Task ProgressMessage(int step, int max, string message);
 
-	public delegate Task ReportProgress(string message="", int addMax=0);
+	public delegate Task ReportProgress(string message = "", int addMax = 0);
 
 	int currentStep = 0;
 	int maxSteps = 0;
 	public ProgressMessage ProgressCallback;
 
-	public async Task Progress(string message="", int addMax=0)
+	public async Task Progress(string message = "", int addMax = 0)
 	{
 		maxSteps += addMax;
 		currentStep += 1;
-		if (ProgressCallback != null) {
+		if (ProgressCallback != null)
+		{
 			await ProgressCallback(currentStep, maxSteps, message);
 		}
 	}
@@ -110,7 +111,7 @@ public partial class FF1Rom : NesRom
 		// resource pack goes after map derp; Later could make this more efficient.
 		await this.LoadFunTiles(preferences, new MT19337(funRng.Next()));
 		ResourcePackSettings = new();
-		await this.LoadResourcePackPreROM(flags.ResourcePack, flags, preferences,ResourcePackSettings);
+		await this.LoadResourcePackPreROM(flags.ResourcePack, flags, preferences, ResourcePackSettings);
 
 
 		// Load Initial Data
@@ -143,8 +144,8 @@ public partial class FF1Rom : NesRom
 
 		// Expand ROM, move data around
 		GlobalHacks();
-		
-		
+
+
 
 		// Fun Stuff -- running early so that changes here don't overwrite more important flag stuff below
 		ChangeLute(preferences.ChangeLute, Dialogues, new MT19337(funRng.Next()));
@@ -191,7 +192,7 @@ public partial class FF1Rom : NesRom
 			await this.Progress("Generating Deep Dungeon's Floors...", 2);
 
 			DeepDungeon.Generate(rng, Overworld, EncounterRates, ZoneFormations, Dialogues);
-			DeepDungeonFloorIndicator(flags,preferences);
+			DeepDungeonFloorIndicator(flags, preferences);
 			warmMechFloor = (MapIndex)DeepDungeon.WarMechFloor;
 
 			await this.Progress("Generating Deep Dungeon's Floors... Done!");
@@ -212,10 +213,10 @@ public partial class FF1Rom : NesRom
 		UpdateToFR(Maps, Teleporters, TileSetsData, flags, rng);
 		Overworld.Update(Teleporters);
 		Teleporters.ShuffleEntrancesAndFloors(Overworld.OverworldMap, rng, flags);
-		
+
 		EncounterRates.ScaleEncounterRate(flags);
 
-		// Tile Sets 
+		// Tile Sets
 		TileSetsData.Update(flags, rng);
 		TileSetsData.UpdateTrapTiles(this, ZoneFormations, flags, rng);
 		await DamageTilesHack(flags, Overworld);
@@ -236,7 +237,7 @@ public partial class FF1Rom : NesRom
 		SpellBalanceHacks(flags, rng);
 		TranceHasStatusElement(flags.TranceHasStatusElement);
 		ShuffleMagicLevels(EnemyScripts, rng, (bool)flags.MagicLevels, (bool)flags.MagicPermissions, (bool)flags.MagicLevelsTiered, (bool)flags.MagicLevelsMixed);
-		
+
 		var extConsumables = new ExtConsumables(ShopData, this, flags, rng);
 		extConsumables.LoadSpells();
 
@@ -245,7 +246,7 @@ public partial class FF1Rom : NesRom
 		// Create items
 		Etherizer(flags.Etherizer, ItemsText);
 
-		
+
 
 		Weaponizer(flags, rng);
 		ArmorCrafter(flags, rng);
@@ -276,6 +277,7 @@ public partial class FF1Rom : NesRom
 		new ShopKiller(Maps, ShopData, rng, flags, this).KillShops();
 		new LegendaryShops(rng, flags, Maps, ShopData, TileSetsData, this).PlaceShops();
 		extConsumables.ReplaceRepurposedWeapons();
+		if (flags.MixedShops == true) ShopData.MixShopInventories(rng);
 
 		await this.Progress("Building Placement Logic");
 
@@ -416,7 +418,7 @@ public partial class FF1Rom : NesRom
 
 		RollCredits(rng);
 
-		InGameTracker(flags,unmodifiedFlags,preferences);
+		InGameTracker(flags, unmodifiedFlags, preferences);
 		StatsTrackingHacks(flags, preferences);
 		if ((bool)flags.IsShipFree || flags.Archipelago) Overworld.SetShipLocation(255);
 		if (flags.TournamentSafe || preferences.CropScreen) ActivateCropScreen();
@@ -424,6 +426,7 @@ public partial class FF1Rom : NesRom
 		// Quality of Life Stuff
 		ShopUpgrade(flags, Dialogues, preferences);
 		QualityOfLifeHacks(flags, preferences);
+		if (flags.MixedShops == true) EnableMixedShops(flags);
 		UseVariablePaletteForCursorAndStone(preferences.ThirdBattlePalette || flags.ResourcePack != null);
 		EnableModernBattlefield(preferences.ModernBattlefield);
 		DynamicWindowColor(preferences.MenuColor);
@@ -436,10 +439,10 @@ public partial class FF1Rom : NesRom
 		// Custom Sprites
 		if (preferences.SpriteSheet != null)
 		{
-		    using (var stream = new MemoryStream(Convert.FromBase64String(preferences.SpriteSheet)))
-		    {
+			using (var stream = new MemoryStream(Convert.FromBase64String(preferences.SpriteSheet)))
+			{
 				await SetCustomPlayerSprites(stream, preferences.ThirdBattlePalette, preferences.MapmanSlot);
-		    }
+			}
 		}
 
 		// Archipelago
@@ -469,7 +472,7 @@ public partial class FF1Rom : NesRom
 		TileSetsData.Write();
 		ZoneFormations.Write(this);
 		StartingItems.Write();
-		RngTables.Write(this,flags);
+		RngTables.Write(this, flags);
 		Teleporters.Write();
 		Overworld.Write();
 		ArmorPermissions.Write(this);

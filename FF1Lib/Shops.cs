@@ -21,6 +21,34 @@ namespace FF1Lib
 			ShuffleShopType(ShopType.Armor, rng, randomizeWeaponsAndArmor, excludeItemsFromRandomShops, wealth);
 			ShuffleShopType(ShopType.Item, rng);
 		}
+		public void MixShopInventories(MT19337 rng)
+		{
+			// Swap existing slots so the shop table never grows. Leave the Bottle
+			// placeholder for item placement, and keep guaranteed cures local.
+			var slots = new List<(Shop shop, int index)>();
+			foreach (var shop in Shops.Where(s => s.Entries != null && !s.Removed && ShopPrototypes.ContainsKey(s.Index)))
+			{
+				for (int i = 0; i < shop.Entries.Count; i++)
+				{
+					var item = shop.Entries[i];
+					if (item == Item.Bottle) continue;
+					if (shop.Index == (int)ShopType.Item + coneriaEntranceShopIndex &&
+						flags.ImmediatePureAndSoftRequired == true && item is Item.Pure or Item.Soft) continue;
+					slots.Add((shop, i));
+				}
+			}
+
+			slots.Shuffle(rng);
+			foreach (var (shop, index) in slots)
+			{
+				var candidates = slots.Where(s => !s.shop.Entries.Contains(shop.Entries[index]) &&
+					!shop.Entries.Contains(s.shop.Entries[s.index])).ToList();
+				if (candidates.Count == 0) continue;
+				var (other, slot) = candidates.PickRandom(rng);
+				(shop.Entries[index], other.Entries[slot]) = (other.Entries[slot], shop.Entries[index]);
+			}
+		}
+
 		public void ShuffleMagicShops(bool enable, MT19337 rng)
 		{
 			if (!enable)

@@ -64,7 +64,7 @@ namespace FF1Lib
 			{
 				UninterruptedMusic();
 			}
-			if (preferences.MagicShopMenuChange)
+			if (preferences.MagicShopMenuChange && flags.MixedShops != true)
 			{
 				MagicShopsMatchEquipShops();
 			}
