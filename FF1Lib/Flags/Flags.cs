@@ -187,6 +187,7 @@ namespace FF1Lib
 		public bool TournamentSafe { get; set; } = false;
 		public bool BlindSeed { get; set; } = false;
 		public bool? Shops { get; set; } = false;
+		public bool? MixedShops { get; set; } = false;
 		public bool? Treasures { get; set; } = false;
 		public bool? ChestsKeyItems { get; set; } = false;
 		public bool? NPCItems { get; set; } = false;

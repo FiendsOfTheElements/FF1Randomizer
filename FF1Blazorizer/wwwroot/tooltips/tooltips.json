@@ -1207,7 +1207,12 @@
 		"Id": "shopsCheckBox",
 		"title": "Shop Shuffle",
 		"screenshot": "shopsCheckBox.png",
-		"description": "Shuffles the contents of Weapon, Armor, and Item shops, changing which shops have what items for sale. PURE and SOFT potions will be available in the Coneria Item Shop under most flagsets (any flags that make it likely you'll face these statuses early, such as Randomized Status Attacks).\n Note that this only shuffles the contents of each shop among like shops around the world -- weapons for weapons, armor for armor, and items among other items. You won't, for instance, find HEAL pots in a Weapon shop or a Silver Bracelet in an Item shop."
+		"description": "Shuffles the contents of Weapon, Armor, and Item shops, changing which shops have what items for sale. PURE and SOFT potions will be available in the Coneria Item Shop under most flagsets (any flags that make it likely you'll face these statuses early, such as Randomized Status Attacks).\nNote that this only shuffles the contents of each shop among like shops around the world -- weapons for weapons, armor for armor, and items among other items. You won't, for instance, find HEAL pots in a Weapon shop or a Silver Bracelet in an Item shop."
+	},
+	{
+		"Id": "mixedShopsCheckBox",
+		"title": "Chaos Shops",
+		"description": "Mixes weapons, armor, spells and items across ordinary shops after other shop shuffles. The quest item stays in its assigned shop. Legendary shops keep their special stock. Forced Pure and Soft stay in Coneria. Only weapon shops buy weapons and only armor shops buy armor."
 	},
 	{
 		"Id": "randomWaresCheckBox",
