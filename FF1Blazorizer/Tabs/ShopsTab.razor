@@ -11,7 +11,7 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@Flags.Shops" Id="randomWaresCheckBox" @bind-Value="Flags.RandomWares">Random Weapons and Armor</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@((Flags.Shops ?? true) && (Flags.RandomWares ?? true))" Id="randomWaresIncludesCheckBox" @bind-Value="Flags.RandomWaresIncludesSpecialGear">Include Caster &amp; Elite Gear</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="magicShopsCheckBox" @bind-Value="Flags.MagicShops">Magic Shops</TriStateCheckBox>
-			<TriStateCheckBox UpdateAction="@UpdateAction" Id="mixedShopsCheckBox" @bind-Value="Flags.MixedShops">Chaos Shops</TriStateCheckBox>
+			<TriStateCheckBox UpdateAction="@UpdateAction" Id="mixedShopsCheckBox" IsEnabled="@Flags.MixedShopsEnabled" @bind-Value="Flags.MixedShops">Chaos Shops</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="magicShopLocsCheckBox" @bind-Value="Flags.MagicShopLocs">Magic Shop Locations</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@Flags.MagicShopLocs" Id="magicShopLocationPairsCheckBox" @bind-Value="Flags.MagicShopLocationPairs">Paired Shuffle</TriStateCheckBox>
 

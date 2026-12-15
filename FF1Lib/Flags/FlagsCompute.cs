@@ -48,6 +48,10 @@ namespace FF1Lib
 		public bool IncentivizeFetchNPCsEnabled => (Treasures ?? true) && (NPCFetchItems ?? true);
 		public bool? MapCanalBridge => ((NPCItems) | (NPCFetchItems) | MapOpenProgression | MapOpenProgressionExtended) & (!DesertOfDeath);
 		public bool DisableOWMapModifications => GameMode == GameModes.Standard && OwMapExchange != OwMapExchanges.None;
+		// A random prerequisite can still resolve to true. Recheck after resolving the flags.
+		public bool MixedShopsEnabled => ((Shops & MagicLevels) | (Shops & MagicShops) | (MagicLevels & MagicShops)) != false;
+		public bool MixedShopsActive => MixedShops == true && MixedShopsEnabled;
+		public bool MixedShopPurchases => MixedShopsActive && Shops == true;
 		public bool LefeinSuperStoreEnabled => (ShopKillMode_White.Equals(ShopKillMode.None) && ShopKillMode_Black.Equals(ShopKillMode.None));
 		public bool SpoilerBatsDontCheckOrbsEnabled => !SkyWarriorSpoilerBats.Equals(SpoilerBatHints.Vanilla);
 		//public string Encoded => EncodeFlagsText(this);
