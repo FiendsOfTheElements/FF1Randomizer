@@ -277,7 +277,7 @@ public partial class FF1Rom : NesRom
 		new ShopKiller(Maps, ShopData, rng, flags, this).KillShops();
 		new LegendaryShops(rng, flags, Maps, ShopData, TileSetsData, this).PlaceShops();
 		extConsumables.ReplaceRepurposedWeapons();
-		if (flags.MixedShops == true) ShopData.MixShopInventories(rng);
+		ShopData.MixShopInventories(rng);
 
 		await this.Progress("Building Placement Logic");
 
@@ -426,7 +426,7 @@ public partial class FF1Rom : NesRom
 		// Quality of Life Stuff
 		ShopUpgrade(flags, Dialogues, preferences);
 		QualityOfLifeHacks(flags, preferences);
-		if (flags.MixedShops == true) EnableMixedShops(flags);
+		if (flags.MixedShopPurchases) EnableMixedShops(flags);
 		UseVariablePaletteForCursorAndStone(preferences.ThirdBattlePalette || flags.ResourcePack != null);
 		EnableModernBattlefield(preferences.ModernBattlefield);
 		DynamicWindowColor(preferences.MenuColor);
