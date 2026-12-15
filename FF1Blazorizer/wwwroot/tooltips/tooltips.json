@@ -373,6 +373,21 @@
 		"description": "Opt out of the Convenience flag that speeds up characters on maps, both on the overworld and in dungeons. Reverts movement speed back to a near-vanilla, slow speed, although players can still dash if they hold down the B button."
 	},
 	{
+		"Id": "showEncounterCounter",
+		"title": "Walking Encounters and Steps",
+		"description": "Shows encounters:steps below the player on the overworld and standard maps. Both maps share the same counters. Tiles that skip the encounter roll, trap battles and monsters in boxes leave both values unchanged. The display tops out at 999:9999."
+	},
+	{
+		"Id": "resetEncounterCountHard",
+		"title": "Clear Encounter Count on Hard Reset",
+		"description": "Clear the number before the colon on a hard reset. The step count carries over."
+	},
+	{
+		"Id": "resetEncounterCountSoft",
+		"title": "Clear Encounter Count on Soft Reset",
+		"description": "Clear the number before the colon on a soft reset. The step count carries over."
+	},
+	{
 		"Id": "quickJoy2Reset",
 		"title": "Quick Controller 2 Reset",
 		"description": "Instead of holding Up+A and Up+B on controller 2 for a hard reset and a soft reset, only holding A and B, respectively, is required."
