@@ -14,6 +14,12 @@ FF1R generate ~/totally-legal/roms/ff1-usa.nes
 # Use a specific seed...
 FF1R generate ~/ff1.nes --seed deadbeef
 
+# Show the walking encounter counter below mapman on the overworld and standard maps.
+FF1R generate ~/ff1.nes --encounter-counter
+
+# Clear the encounter count on soft resets only.
+FF1R generate ~/ff1.nes --encounter-counter --keep-encounters-on-hard-reset --clear-encounters-on-soft-reset
+
 # ...or specific flags...
 FF1R generate ~/ff1.nes --flags PAC\!P3hP4EBQHJ\!fPAVoYAeAFeV
 
@@ -37,6 +43,16 @@ FF1R presets remove "FFR League S2R6" # Or ffr-league-s2r6
 FF1R generate ~/ff1.nes --preset "FFR League S2R6"
 ```
 
+
+## Walking encounter counter
+
+With `--encounter-counter`, a reading of `12:34` means 12 random walking battles
+and 34 eligible steps since the last one. Both overworld and standard map rolls
+count. Trap tiles and monsters in boxes leave both numbers unchanged.
+
+By default only hard resets clear the encounter count. The two reset switches
+work independently. Steps survive both resets. The NES allows eight sprites
+per scanline, so the display stops at 999 encounters and 9999 steps.
 
 # REQUIREMENTS
 
