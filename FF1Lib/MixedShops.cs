@@ -4,6 +4,51 @@ namespace FF1Lib;
 
 public partial class FF1Rom
 {
+	// TransferTalkRoutines frees this area between the ShopInfo menu code
+	// (ends at $9178) and HideMapObject ($9273). The 20 five-byte rows end at $9264.
+	internal void PreserveLefeinMagic(IEnumerable<Shop> magicShops)
+	{
+		const int width = 5;
+		var rows = new byte[2 * ShopData.ShopSectionSize * width];
+		foreach (var shop in magicShops)
+		{
+			int offset = (shop.Index - (int)ShopType.White) * width;
+			for (int i = 0; i < shop.Entries.Count; i++)
+				rows[offset + i] = (byte)shop.Entries[i];
+		}
+		PutInBank(0x0E, 0x9200, rows);
+
+		// Both entering a shop and choosing Buy call LoadShopInventory.
+		// Shop IDs are one-based. Reuse its existing five-byte copy and terminator.
+		var lookup = Assembler.Assemble(new BA(0x0E, 0x9180), "Lefein magic", $"""
+			LDA cur_map
+			CMP #${(byte)MapIndex.Lefein:X2}
+			BNE @Normal
+			LDA shop_id
+			CMP #21
+			BCC @Normal
+			CMP #41
+			BCS @Normal
+			SEC
+			SBC #21
+			STA tmp
+			ASL A
+			ASL A
+			ADC tmp
+			STA tmp
+			LDA #$92
+			JMP $A7DD
+		@Normal:
+			LDA shop_id
+			ASL A
+			JMP $A7D4
+		""");
+		if (0x9180 + lookup.Length > 0x9200)
+			throw new InvalidOperationException("Lefein shop lookup overlaps its inventory table.");
+		PutInBank(0x0E, 0x9180, lookup);
+		PutInBank(0x0E, 0xA7D1, Blob.FromHex("4C8091"));
+	}
+
 	public void EnableMixedShops(Flags flags)
 	{
 		// Reuse the magic shop's separate purchase loop and list builder. Check each
