@@ -1212,7 +1212,7 @@
 	{
 		"Id": "mixedShopsCheckBox",
 		"title": "Chaos Shops",
-		"description": "Mixes weapons, armor, spells and items across ordinary shops after other shop shuffles. The quest item stays in its assigned shop. Legendary shops keep their special stock. Forced Pure and Soft stay in Coneria. Only weapon shops buy weapons and only armor shops buy armor."
+		"description": "Requires at least two of Shop Shuffle, Shuffle Magic Levels and Magic Shops. With Shop Shuffle and one magic shuffle, each town mixes its own stock and keeps the spell counts from the preceding shuffles. With both magic shuffles alone, only the town's magic shops trade spells. Enable all three to mix stock worldwide. The Lefein Superstore keeps the spell lists from before Chaos Shops. Legendary shops, the quest item and guaranteed PURE and SOFT keep their assigned locations. Only weapon shops buy weapons and only armor shops buy armor."
 	},
 	{
 		"Id": "randomWaresCheckBox",
