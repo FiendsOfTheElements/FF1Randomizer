@@ -223,74 +223,57 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (33, 30), (34, 67), (35, 79), (36, 89), (37, 109) };
+
+			//   56
+			// 0x38 tile in front of doors
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> roofTiles = new() { (11, 9), (6, 9), (7, 3), (3, 3) };
+			//																			Inn
+			List<(int x, int y)> wallTiles = new() { (10, 10), (5, 10), (6, 4), (2, 4), (11, 17) };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(3, 3),
+				(7, 3),
+				(5, 9),
+				(10, 9),
+				(10, 17),
+				(11, 17),
+				(12, 17),
 			};
 
-			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
+			// we can add the item shop and the clinic and a few more potential locations if coneria hasn't been attacked by vampire
 			if (!blightedConeriaTown)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
+				shopTiles.Add((32, 119)); // Item Shop
+				shopTiles.Add((26, 99)); // Clinic
 
 				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				// maps[(int)MapIndex.ConeriaTown][0x08, 0x1A] = 0x1B;
+				roofTiles.Add((24, 3));
+				wallTiles.Add((23, 4));
 
 				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((27, 9));
+				wallTiles.Add((26, 10));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(24, 3),
+					(27, 9),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.ConeriaTown][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.ConeriaTown][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.ConeriaTown].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
-			}
-
-			foreach (var coord in highWallTiles)
-			{
-				// maps[(int)MapIndex.ConeriaTown].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.ConeriaTown].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			// then place the shops
@@ -313,8 +296,8 @@ namespace FF1Lib
 			List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
 
 			// prep coordinates
-			List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
+			List<(int x, int y)> roofTiles = new() { (0x1F, 0x12), (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10) };
+			List<(int x, int y)> wallTiles = new() { (0x1E, 0x13), (0x0E, 0x13), (0x20, 0x05), (0x22, 0x11) };
 			List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
 
 			List<(int x, int y)> validLocations = new()
@@ -396,10 +379,10 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (33, 38), (34, 69), (35, 81), (36, 91), (35, 84), (36, 94), (37, 111) };
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
+			List<(int x, int y)> roofTiles = new() { (35, 28), (, 0x04), (0x23, 0x10), (0x1F, 0x12) };
 			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
 			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
 
