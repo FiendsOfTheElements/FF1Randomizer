@@ -51,7 +51,7 @@ and 34 eligible steps since the last one. Both overworld and standard map rolls
 count. Trap tiles and monsters in boxes leave both numbers unchanged.
 
 By default only hard resets clear the encounter count. The two reset switches
-work independently. Steps survive both resets. The NES allows eight sprites
+work independently. Hard resets clear steps. Soft resets preserve them. The NES allows eight sprites
 per scanline, so the display stops at 999 encounters and 9999 steps.
 
 # REQUIREMENTS
