@@ -21,7 +21,7 @@ public partial class FF1Rom
 		}
 
 		// ExtendedGameStart runs once per reset. Return the original comparison for
-		// Init.asm's own hard-reset logic. Only first use initializes the step digits.
+		// Init.asm's own hard-reset logic. Hard resets always clear steps.
 		PutInBank(bank, 0x801B, Blob.FromHex("2000A2EA"));
 		Install(0xA200, 0xA240, $"""
 			LDA $6FFA
@@ -41,6 +41,7 @@ public partial class FF1Rom
 			LDA #$4D
 			CMP $F9
 			BEQ SoftResetCounter
+			JSR $A280
 			JMP {(preferences.ResetEncounterCountOnHardReset ? "ClearCount" : "ResetDone")}
 		SoftResetCounter:
 			JMP {(preferences.ResetEncounterCountOnSoftReset ? "ClearCount" : "ResetDone")}

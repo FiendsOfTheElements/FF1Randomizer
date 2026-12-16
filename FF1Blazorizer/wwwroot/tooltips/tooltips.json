@@ -380,12 +380,12 @@
 	{
 		"Id": "resetEncounterCountHard",
 		"title": "Clear Encounter Count on Hard Reset",
-		"description": "Clear the number before the colon on a hard reset. The step count carries over."
+		"description": "Clear the encounter counter on a hard reset. Hard resets always clear steps."
 	},
 	{
 		"Id": "resetEncounterCountSoft",
 		"title": "Clear Encounter Count on Soft Reset",
-		"description": "Clear the number before the colon on a soft reset. The step count carries over."
+		"description": "Clear the encounter counter on a soft reset. The step count carries over."
 	},
 	{
 		"Id": "quickJoy2Reset",
