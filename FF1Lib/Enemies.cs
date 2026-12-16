@@ -17,6 +17,8 @@ namespace FF1Lib
 		ShuffleRarityTiered,
 		[Description("Shuffle Across Zones")]
 		InterZone,
+		[Description("Shuffle Zones")]
+		ShuffleZones,
 		[Description("Totally Random")]
 		Randomize
 	}
