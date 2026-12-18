@@ -29,6 +29,9 @@ namespace FF1Lib
 				return;
 			}
 
+			/* Assembled for RAM $6E50: Throw_CopyMenu copies this routine from ROM ($04:8900)
+			 * into RAM at $6E50 and jumps there after swapping back to bank 0C, since bank 04
+			 * is no longer mapped once the submenu runs. */
 			byte[] menu = Assembler.Assemble(new BA(0x0C, 0x6E50), "ThrowMenu", MenuSource);
 			if (menu.Length == 0 || menu.Length >= 128)
 			{
@@ -147,6 +150,15 @@ namespace FF1Lib
 			return false;
 		}
 
+		/* Standard PHA cross-bank JMP sequence into bank 04 via SwapPRG_L ($FE03),
+		 * which swaps to bank A and executes RTS into (dest - 1) + 1:
+		 *   [PHA]             ; only when saveA is true (callee pops A)
+		 *   LDA #>(dest - 1)
+		 *   PHA
+		 *   LDA #<(dest - 1)
+		 *   PHA
+		 *   LDA #$04
+		 *   JMP SwapPRG_L     ; $FE03 */
 		static byte[] PhaTrampoline(int dest, bool saveA)
 		{
 			byte hi = (byte)((dest - 1) >> 8);
