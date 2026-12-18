@@ -25,7 +25,8 @@ namespace FF1Lib
 
 		/* Throw is encoded as a Fight command ($04) with bit 7 of the effect byte set
 		 * and the weapon slot in the low bits. Battle_DoPlayerTurn is already rewritten
-		 * by consumables and the RNG hack, so a new command bit cannot be added there. */
+		 * by consumables and the RNG hack, so a new command bit cannot be added there.
+		 * Disassembly for the raw-hex bank 0C/1B/1F hooks below is in FF1Lib/asm/0C_Throw.asm. */
 		public void EnableThrow(Flags flags)
 		{
 			if (flags.Throw == ThrowMode.Off)
