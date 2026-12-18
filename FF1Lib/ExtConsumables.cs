@@ -100,8 +100,6 @@ namespace FF1Lib
 			{
 				CreateHighPotionSpell();
 			}
-
-			ClearShops();
 		}
 
 		private void ChangeItemJumpTable()
@@ -524,7 +522,8 @@ namespace FF1Lib
 			rom.Put(MagicOffset + 0x40 * MagicSize, spell.compressData());
 		}
 
-		private void ClearShops()
+		// Resolve repurposed weapon IDs while shop types still identify their stock.
+		public void ReplaceRepurposedWeapons()
 		{
 			if (flags.ExtConsumableSet == ExtConsumableSet.None) return;
 

@@ -874,34 +874,35 @@ namespace FF1Lib.Procgen
 			p, p.OwUp, p.OwRight, p.OwDown, p.OwLeft
 		    };
 		    foreach (var adj in adjCoors) {
-			if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.MARSH) {
-			    adjMarsh = true;
-			}
-			if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.DESERT) {
-			    adjDesert = true;
-			}
-			if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.RIVER) {
-			    adjRiver = true;
-			}
-			if (OverworldTiles.Entrances.Contains(this.Tilemap[adj.Y, adj.X])) {
-			    adjEntrance = true;
-			}
+				if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.MARSH) {
+					adjMarsh = true;
+				}
+				if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.DESERT) {
+					adjDesert = true;
+				}
+				if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.RIVER) {
+					adjRiver = true;
+				}
+				if (OverworldTiles.Entrances.Contains(this.Tilemap[adj.Y, adj.X])) {
+					adjEntrance = true;
+				}
 		    }
-		    foreach (var adj in adjCoors) {
-			if (this.Tilemap[adj.Y, adj.X] == OverworldTiles.LAND ||
-			    this.Tilemap[adj.Y, adj.X] == OverworldTiles.GRASS)
+
+			if (this.Tilemap[p.Y, p.X] == OverworldTiles.LAND ||
+			    this.Tilemap[p.Y, p.X] == OverworldTiles.GRASS)
 			{
 			    if (adjMarsh) {
-				this.Tilemap[adj.Y, adj.X] = OverworldTiles.MARSH;
+				this.Tilemap[p.Y, p.X] = OverworldTiles.MARSH;
 			    } else if (adjDesert) {
-				this.Tilemap[adj.Y, adj.X] = OverworldTiles.DESERT;
+				this.Tilemap[p.Y, p.X] = OverworldTiles.DESERT;
 			    } else if (adjRiver && !adjEntrance) {
-				this.Tilemap[adj.Y, adj.X] = OverworldTiles.RIVER;
+				// Console.WriteLine($"center point is [{p.X},{p.Y}]. Changing point [{p.X},{p.Y}] to RIVER");
+				this.Tilemap[p.Y, p.X] = OverworldTiles.RIVER;
 			    } else {
-				this.Tilemap[adj.Y, adj.X] = OverworldTiles.MARSH;
+				this.Tilemap[p.Y, p.X] = OverworldTiles.MARSH;
 			    }
 			}
-		    }
+
 		}
 	    }
 	    return await this.NextStep();
