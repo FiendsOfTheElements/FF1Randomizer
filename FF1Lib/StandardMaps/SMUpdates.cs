@@ -277,12 +277,12 @@ namespace FF1Lib
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.ConeriaTown][coord.y, coord.x] = shop.sign;
-				maps[(int)MapIndex.ConeriaTown][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.ConeriaTown][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.ConeriaTown][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShufflePravoka(bool shufflepravokashops, bool blightedPravoka, MT19337 rng)
@@ -363,12 +363,12 @@ namespace FF1Lib
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Pravoka][coord.y, coord.x] = shop.sign;
-				maps[(int)MapIndex.Pravoka][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// 	var coord = validLocations.SpliceRandom(rng);
+			// 	maps[(int)MapIndex.Pravoka][coord.y, coord.x] = shop.sign;
+			// 	maps[(int)MapIndex.Pravoka][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleElfland(bool shuffleelflandshops, bool blightedElfland, MT19337 rng)
@@ -382,80 +382,62 @@ namespace FF1Lib
 			List<(byte sign, byte door)> shopTiles = new() { (33, 38), (34, 69), (35, 81), (36, 91), (35, 84), (36, 94), (37, 111) };
 
 			// prep coordinates
-			List<(int x, int y)> roofTiles = new() { (35, 28), (, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> roofTiles = new() { (35, 28), (12, 26), (28, 13), (28, 18), (13, 3), (2, 3), (36, 19) };
+			List<(int x, int y)> wallTiles = new() { (34, 29), (11, 27), (27, 14), (27, 19), (12, 4), (1, 4), (35, 20) };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(2, 3),
+				(13, 3),
+				(28, 13),
+				(28, 18),
+				(12, 26),
+				(35, 28),
+				(36, 19),
+				(37, 19),
+				(38, 19),
+				(39, 19),
 			};
 
 			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
 			if (!blightedElfland)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
+				shopTiles.Add((32, 121)); // Item Shop
+				shopTiles.Add((26, 100)); // Clinic
 
 				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				maps[(int)MapIndex.Elfland][0x08, 0x1A] = 0x1B;
+				roofTiles.Add((22, 22));
+				maps[(int)MapIndex.Elfland][24, 22] = 29;
 
 				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((16, 15));
+				wallTiles.Add((15, 16));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(16, 15),
+					(22, 23),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.Elfland][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.Elfland][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.Elfland].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
-			}
-
-			foreach (var coord in highWallTiles)
-			{
-				maps[(int)MapIndex.Elfland].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.Elfland].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Elfland][coord.y, coord.x] = shop.sign;
-				maps[(int)MapIndex.Elfland][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.Elfland][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.Elfland][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleMelmond(bool shufflemelmondshops, bool blightedMelmond, MT19337 rng)
@@ -466,83 +448,56 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (33, 45), (34, 70), (35, 82), (36, 92), (37, 112) };
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> roofTiles = new() { (20, 10), (15, 2), (15, 18), (20, 23), (9, 12) };
+			List<(int x, int y)> wallTiles = new() { (19, 11), (14, 3), (14, 19), (19, 24), (8, 13) };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(15, 2),
+				(20, 10),
+				(8, 12),
+				(9, 12),
+				(10, 12),
+				(15, 18),
+				(20, 23),
 			};
 
-			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
+			// we can add the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
 			if (!blightedMelmond)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
+				shopTiles.Add((0x1A, 0x65)); //Clinic
 
 				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				// maps[(int)MapIndex.Melmond][0x08, 0x1A] = 0x1B;
-
-				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((27, 10));
+				wallTiles.Add((26, 11));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(27, 10),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.Melmond][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.Melmond][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.Melmond].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
-			}
-
-			foreach (var coord in highWallTiles)
-			{
-				// maps[(int)MapIndex.Melmond].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.Melmond].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				// maps[(int)MapIndex.Melmond][coord.y, coord.x] = shop.sign;
-				// maps[(int)MapIndex.Melmond][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// 	var coord = validLocations.SpliceRandom(rng);
+			// 	maps[(int)MapIndex.Melmond][coord.y, coord.x] = shop.sign;
+			// 	maps[(int)MapIndex.Melmond][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleCresentLake(bool shufflecresentlakeshops, bool blightedCresentLake, MT19337 rng)
