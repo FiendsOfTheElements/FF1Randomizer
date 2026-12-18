@@ -108,7 +108,14 @@ namespace FF1Lib
 			EnableLefeinShops((bool)flags.LefeinShops);
 			EnableMelmondClinic((bool)flags.MelmondClinic);
 			RandomVampireAttack((bool)flags.RandomVampAttack, (bool)flags.LefeinShops, (bool)flags.RandomVampAttackIncludesConeria, rng);
+			ShuffleConeria(true, AttackedTown == MapIndex.ConeriaTown, rng);
 			ShufflePravoka((bool)flags.ShufflePravokaShops, AttackedTown == MapIndex.Pravoka, rng);
+			ShuffleCresentLake(true, AttackedTown == MapIndex.CrescentLake, rng);
+			ShuffleElfland(true, AttackedTown == MapIndex.Elfland, rng);
+			ShuffleGaia(true, AttackedTown == MapIndex.Gaia, rng);
+			ShuffleLefein(true, AttackedTown == MapIndex.Lefein, rng);
+			ShuffleMelmond(true, AttackedTown == MapIndex.Melmond, rng);
+			ShuffleOnrac(true, AttackedTown == MapIndex.Onrac, rng);
 			EnableLefeinShortcut((bool)flags.LefeinShortcut);
 			EnableGaiaShortcut((bool)flags.GaiaShortcut);
 			MoveGaiaItemShop((bool)flags.MoveGaiaItemShop && (bool)flags.GaiaShortcut, rng);
@@ -250,13 +257,13 @@ namespace FF1Lib
 				shopTiles.Add((32, 119)); // Item Shop
 				shopTiles.Add((26, 99)); // Clinic
 
-				// Clinic
-				roofTiles.Add((24, 3));
-				wallTiles.Add((23, 4));
-
 				// Item Shop
 				roofTiles.Add((27, 9));
 				wallTiles.Add((26, 10));
+
+				// Clinic
+				roofTiles.Add((24, 3));
+				wallTiles.Add((23, 4));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
@@ -328,13 +335,13 @@ namespace FF1Lib
 				shopTiles.Add((0x20, 0x78)); // Item Shop
 				shopTiles.Add((0x1A, 0x68)); // Clinic
 
-				// Clinic
-				highWallTiles.Add((0x1A, 0x09));
-				maps[(int)MapIndex.Pravoka][0x08, 0x1A] = 0x1B;
-
 				// Item Shop
 				roofTiles.Add((0x05, 0x016));
 				wallTiles.Add((0x04, 0x17));
+
+				// Clinic
+				highWallTiles.Add((0x1A, 0x09));
+				maps[(int)MapIndex.Pravoka][0x08, 0x1A] = 0x1B;
 
 				validLocations.AddRange(new List<(int x, int y)> {
 					(0x04, 0x1B),
@@ -405,13 +412,13 @@ namespace FF1Lib
 				shopTiles.Add((32, 121)); // Item Shop
 				shopTiles.Add((26, 100)); // Clinic
 
-				// Clinic
-				roofTiles.Add((22, 22));
-				maps[(int)MapIndex.Elfland][24, 22] = 29;
-
 				// Item Shop
 				roofTiles.Add((16, 15));
 				wallTiles.Add((15, 16));
+
+				// Clinic
+				roofTiles.Add((22, 22));
+				maps[(int)MapIndex.Elfland][24, 22] = 29;
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
@@ -508,83 +515,61 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (33, 54), (34, 73), (35, 83), (36, 93), (37, 113) };
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> roofTiles = new() { (4, 4), (5, 11), (13, 3), (17, 3), (11, 18) };
+			List<(int x, int y)> wallTiles = new() { (3, 5), (4, 12), (12, 4), (16, 4), (10, 19) };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(4, 4),
+				(13, 3),
+				(17, 3),
+				(5, 11),
+				(10, 18),
+				(11, 18),
 			};
 
 			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
 			if (!blightedCresentLake)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
-
-				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				// maps[(int)MapIndex.CrescentLake][0x08, 0x1A] = 0x1B;
+				shopTiles.Add((0x20, 122)); // Item Shop
+				shopTiles.Add((0x1A, 101)); // Clinic
 
 				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((4, 17));
+				wallTiles.Add((3, 18));
+
+				// Clinic
+				roofTiles.Add((15, 12));
+				wallTiles.Add((14, 13));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					 (4, 17),
+					 (15, 12),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.CrescentLake][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.CrescentLake][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.CrescentLake].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
-			}
-
-			foreach (var coord in highWallTiles)
-			{
-				// maps[(int)MapIndex.CrescentLake].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.CrescentLake].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				// maps[(int)MapIndex.CrescentLake][coord.y, coord.x] = shop.sign;
-				// maps[(int)MapIndex.CrescentLake][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.CrescentLake][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.CrescentLake][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleOnrac(bool shuffleonracshops, bool blightedOnrac, MT19337 rng)
@@ -595,83 +580,70 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (0x23, 87), (0x24, 97), (0x25, 115) };
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> wallTiles = new() { (5, 19), (5, 20), (18, 20), (20, 20), (24, 20), (26, 20) };
+			List<(int x, int y)> roofTiles = new() { };
+			List<(int x, int y)> highWallTiles = new() { (20, 19), (26, 19) };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(3, 21),
+				(6, 19),
+				(9, 21),
+				(19, 19),
+				(20, 19),
+				(21, 19),
+				(25, 19),
+				(26, 19),
+				(27, 19),
 			};
 
 			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
 			if (!blightedOnrac)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
-
-				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				maps[(int)MapIndex.Onrac][0x08, 0x1A] = 0x1B;
+				shopTiles.Add((0x20, 124)); // Item Shop
+				shopTiles.Add((0x1A, 103)); // Clinic
 
 				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((6, 5));
+				wallTiles.Add((5, 6));
+
+				// Clinic
+				highWallTiles.Add((17, 5));
+				wallTiles.Add((16, 7));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(6, 5),
+					(17, 5),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.Onrac][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.Onrac][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.Onrac].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
+				maps[(int)MapIndex.Onrac].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			foreach (var coord in highWallTiles)
 			{
-				// maps[(int)MapIndex.Onrac].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.Onrac].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				// maps[(int)MapIndex.Onrac][coord.y, coord.x] = shop.sign;
-				// maps[(int)MapIndex.Onrac][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.Onrac][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.Onrac][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleGaia(bool shufflegaiashops, bool blightedGaia, MT19337 rng)
@@ -682,83 +654,83 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
+			List<(byte sign, byte door)> shopTiles = new() { (33, 62), (34, 74), (35, 85), (36, 95), (35, 86), (36, 96), (37, 114) };
 
 			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(int x, int y)> roofTiles = new() { (19, 51), (25, 51), (47, 51), (56, 51), (37, 39), (39, 39) };
+			List<(int x, int y)> wallTiles = new() { (18, 52), (21, 52), (24, 52), (46, 52), (55, 52), (36, 40), (38, 40) };
+			List<(int x, int y)> highWallTiles = new() { };
 
 			List<(int x, int y)> validLocations = new()
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
+				(19, 51),
+				(20, 51),
+				(21, 51),
+				(22, 51),
+				(23, 51),
+				(24, 51),
+				(25, 51),
+				(31, 51),
+				(32, 51),
+				(33, 51),
+				(34, 51),
+				(35, 51),
+				(47, 51),
+				(48, 51),
+				(55, 51),
+				(56, 51),
+				(37, 39),
+				(38, 39),
+				(39, 39),
 			};
 
 			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
 			if (!blightedGaia)
 			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
-
-				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				// maps[(int)MapIndex.Gaia][0x08, 0x1A] = 0x1B;
+				shopTiles.Add((32, 123)); // Item Shop
+				shopTiles.Add((26, 102)); // Clinic
 
 				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				roofTiles.Add((11, 34));
+				wallTiles.Add((11, 35));
+
+				// Clinic
+				highWallTiles.Add((22, 15));
+				wallTiles.Add((20, 17));
+				wallTiles.Add((22, 17));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(12, 34),
+					(21, 16),
+					(22, 16),
+					(23, 16),
 				});
 			}
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.Gaia][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.Gaia][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.Gaia].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
+				maps[(int)MapIndex.Gaia].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
 			foreach (var coord in highWallTiles)
 			{
-				// maps[(int)MapIndex.Gaia].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+				maps[(int)MapIndex.Gaia].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
 			}
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				// maps[(int)MapIndex.Gaia][coord.y, coord.x] = shop.sign;
-				// maps[(int)MapIndex.Gaia][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.Gaia][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.Gaia][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void ShuffleLefein(bool shufflelefeinshops, bool blightedLefein, MT19337 rng)
@@ -769,83 +741,100 @@ namespace FF1Lib
 			}
 
 			// weapon, armor, white, black, inn
-			// List<(byte sign, byte door)> shopTiles = new() { (0x21, 0x1F), (0x22, 0x44), (0x23, 0x50), (0x24, 0x5A), (0x25, 0x6E) };
-
-			// prep coordinates
-			// List<(int x, int y)> roofTiles = new() { (0x0F, 0x12), (0x21, 0x04), (0x23, 0x10), (0x1F, 0x12) };
-			// List<(int x, int y)> wallTiles = new() { (0x22, 0x11), (0x1E, 0x13), (0x20, 0x05), (0x0E, 0x13) };
-			// List<(int x, int y)> highWallTiles = new() { (0x13, 0x03) };
+			List<(byte sign, byte door)> shopTiles = new() { };
+			List<(int x, int y)> roofTiles = new() { };
+			List<(int x, int y)> wallTiles = new() { };
 
 			List<(int x, int y)> validLocations = new()
+				{
+					(5, 5),
+					(9, 5),
+					(10, 5),
+					(11, 5),
+					(12, 5),
+					(13, 5),
+					(17, 5),
+					(21, 5),
+					(25, 5),
+					(29, 5),
+					(33, 5),
+				};
+
+			if (!(bool)flags.LefeinSuperStore)
 			{
-				// (0x03, 0x12),
-				// (0x04, 0x0C),
-				// (0x05, 0x04),
-				// (0x08, 0x12),
-				// (0x09, 0x0B),
-				// (0x0C, 0x06),
-				// (0x0C, 0x0D),
-				// (0x13, 0x03),
-				// (0x19, 0x19),
-				// (0x1B, 0x04),
-				// (0x1B, 0x0E),
-				// (0x1C, 0x15),
-				// (0x1F, 0x12),
-				// (0x1F, 0x1B),
-				// (0x21, 0x04),
-				// (0x21, 0x0E),
-				// (0x22, 0x16),
-				// (0x23, 0x10),
-			};
+				shopTiles.Add((35, 88));
+				shopTiles.Add((36, 98));
 
-			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
-			if (!blightedLefein)
-			{
-				// shopTiles.Add((0x20, 0x78)); // Item Shop
-				// shopTiles.Add((0x1A, 0x68)); // Clinic
+				// prep coordinates
+				roofTiles.Add((53, 2));
+				roofTiles.Add((54, 2));
+				roofTiles.Add((55, 2));
+				roofTiles.Add((56, 2));
 
-				// Clinic
-				// highWallTiles.Add((0x1A, 0x09));
-				// maps[(int)MapIndex.Lefein][0x08, 0x1A] = 0x1B;
-
-				// Item Shop
-				// roofTiles.Add((0x05, 0x016));
-				// wallTiles.Add((0x04, 0x17));
+				wallTiles.Add((53, 3));
+				wallTiles.Add((54, 3));
 
 				validLocations.AddRange(new List<(int x, int y)>
 				{
-					// (0x04, 0x1B),
-					// (0x05, 0x16),
-					// (0x0C, 0x19),
-					// (0x19, 0x12),
-					// (0x1A, 0x09),
-					// (0x20, 0x09),
+					(54, 2),
+					(55, 2),
 				});
 			}
+
+			if ((bool)flags.LefeinShops)
+			{
+
+			}
+
+
+			// we can add the item shop and the clinic and a few more potential locations if pravoka hasn't been attacked by vampire
+			// if (!blightedLefein)
+			// {
+			// shopTiles.Add((0x1A, 0x65)); // Clinic
+			// shopTiles.Add((0x25, 0x71)); // Inn
+
+			// Clinic
+			// highWallTiles.Add((0x1A, 0x09));
+			// maps[(int)MapIndex.Lefein][0x08, 0x1A] = 0x1B;
+
+			// Item Shop
+			// roofTiles.Add((0x05, 0x016));
+			// wallTiles.Add((0x04, 0x17));
+
+			// validLocations.AddRange(new List<(int x, int y)>
+			// {
+			// (0x04, 0x1B),
+			// (0x05, 0x16),
+			// (0x0C, 0x19),
+			// (0x19, 0x12),
+			// (0x1A, 0x09),
+			// (0x20, 0x09),
+			// });
+			// }
 
 			// wipe the map first
 			foreach (var coord in roofTiles)
 			{
-				// maps[(int)MapIndex.Lefein][coord.y, coord.x] = 0x18;
+				maps[(int)MapIndex.Lefein][coord.y, coord.x] = 0x18;
 			}
 
 			foreach (var coord in wallTiles)
 			{
-				// maps[(int)MapIndex.Lefein].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
+				maps[(int)MapIndex.Lefein].Put(coord, new List<Blob> { Blob.FromHex("1D1D1D") }.ToArray());
 			}
 
-			foreach (var coord in highWallTiles)
-			{
-				// maps[(int)MapIndex.Lefein].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
-			}
+			// foreach (var coord in highWallTiles)
+			// {
+			// maps[(int)MapIndex.Lefein].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
+			// }
 
 			// then place the shops
-			foreach (var shop in shopTiles)
-			{
-				var coord = validLocations.SpliceRandom(rng);
-				// maps[(int)MapIndex.Lefein][coord.y, coord.x] = shop.sign;
-				// maps[(int)MapIndex.Lefein][coord.y + 1, coord.x] = shop.door;
-			}
+			// foreach (var shop in shopTiles)
+			// {
+			// var coord = validLocations.SpliceRandom(rng);
+			// maps[(int)MapIndex.Lefein][coord.y, coord.x] = shop.sign;
+			// maps[(int)MapIndex.Lefein][coord.y + 1, coord.x] = shop.door;
+			// }
 		}
 
 		private void EnableLefeinShortcut(bool lefeinshortcut)
