@@ -159,7 +159,7 @@ namespace FF1Lib
 			{
 				// Inter-zone shuffle
 				// Get all encounters from zones not surrounding starting area
-				List<ZoneFormation> newFormations = new List<ZoneFormation>();
+				List<ZoneFormation> newFormationZones = new List<ZoneFormation>();
 				SortedSet<byte> exclusionZones = new SortedSet<byte>();
 				exclusionZones.UnionWith(StartingZones);
 
@@ -177,19 +177,66 @@ namespace FF1Lib
 					}
 					else
 					{
-						newFormations.Add(zone);
+						newFormationZones.Add(zone);
 					}
 				}
-
+				// flatten the remaining formations into one list and shuffle
+				List<byte> newFormations = newFormationZones.SelectMany(f => f.Formations).ToList();
 				newFormations.Shuffle(rng);
+
+				// reassemble formation zones with new chunk size.
+				foreach (var (chunk,i) in newFormations.Chunk(ZoneFormationsSize).Select((chunk,i) => (chunk,i)))
+				{
+					var f = newFormationZones[i];
+					f.Formations = chunk.ToList();
+					newFormationZones[i] = f;		
+				}
+
+
 				// after shuffling, put original starting zones in so only one write is required
 				foreach (byte i in exclusionZones)
 				{
 					//var startZone = ;
-					newFormations.Insert(i, formations[i]);
+					newFormationZones.Insert(i, formations[i]);
 				}
 
-				formations = newFormations.Select((f, i) => new ZoneFormation() { Index = i, Formations = new(f.Formations) }).ToList();
+				formations = newFormationZones.Select((f, i) => new ZoneFormation() { Index = i, Formations = new(f.Formations) }).ToList();
+
+			}
+			if (shuffleMode == FormationShuffleMode.ShuffleZones)
+			{
+				
+				List<ZoneFormation> newFormationZones = new List<ZoneFormation>();
+				SortedSet<byte> exclusionZones = new SortedSet<byte>();
+				exclusionZones.UnionWith(StartingZones);
+
+				for (byte i = 0; i < ZoneCount; i++)
+				{
+					if (StartingZones.Contains(i))
+					{
+						continue;
+					}
+					var zone = formations[i];
+					if (zone.Formations.Sum(f => f) == 0)
+					{
+						//some unused overworld zones are zero filled so we catch them here to not pollute the formations list
+						exclusionZones.Add(i);
+					}
+					else
+					{
+						newFormationZones.Add(zone);
+					}
+				}
+
+				newFormationZones.Shuffle(rng);
+				// after shuffling, put original starting zones in so only one write is required
+				foreach (byte i in exclusionZones)
+				{
+					//var startZone = ;
+					newFormationZones.Insert(i, formations[i]);
+				}
+
+				formations = newFormationZones.Select((f, i) => new ZoneFormation() { Index = i, Formations = new(f.Formations) }).ToList();
 			}
 
 			if (shuffleMode == FormationShuffleMode.Randomize)
