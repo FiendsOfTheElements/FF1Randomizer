@@ -1233,6 +1233,11 @@
 		"description": "Shuffles what level spells are available at in each shop. With this checked you will likely find several different levels of magic at each shop regardless of location.\n In essence, this is a flag that will likely make the start of the game harder as, even at Coneria, you could end up with spells from higher levels all mixed together (as shown in the tooltip image). This could potentially block characters from using magic (or even being able to afford it) until much later in the game."
 	},
 	{
+		"Id": "magicShopsPreserveCountsCheckBox",
+		"title": "Preserve Spell Counts",
+		"description": "Shuffles spells while keeping the original number of spells in each white and black magic shop, even with Magic Shop Locations enabled. Level 1–6 shops sell four spells each, level 7 shops sell two each, and level 8 shops sell one each in Lefein and three each in Gaia."
+	},
+	{
 		"Id": "magicShopLocsCheckBox",
 		"title": "Magic Shop Location Shuffle",
 		"screenshot": "magicShopLocsCheckBox.gif",

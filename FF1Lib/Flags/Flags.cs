@@ -211,6 +211,7 @@ namespace FF1Lib
 		public bool? ExitToFR { get; set; } = false;
 		public bool? ChaosFloorEncounters { get; set; } = false;
 		public bool? MagicShops { get; set; } = false;
+		public bool? MagicShopsPreserveCounts { get; set; } = false;
 		public bool? MagicShopLocs { get; set; } = false;
 		public bool? MagicShopLocationPairs { get; set; } = false;
 		public bool? MagicLevels { get; set; } = false;

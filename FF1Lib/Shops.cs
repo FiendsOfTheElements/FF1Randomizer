@@ -87,9 +87,34 @@ namespace FF1Lib
 				return;
 			}
 
+			if (flags.MagicShopsPreserveCounts == true)
+			{
+				ShuffleMagicShopSpells(ShopType.White, rng);
+				ShuffleMagicShopSpells(ShopType.Black, rng);
+				return;
+			}
+
 			// Chaos Shops mixes the stock and counts produced by the standard shuffle.
 			ShuffleShopType(ShopType.White, rng);
 			ShuffleShopType(ShopType.Black, rng);
+		}
+
+		private void ShuffleMagicShopSpells(ShopType type, MT19337 rng)
+		{
+			// Magic Shop Locations may have moved the inventories. Use the original
+			// shop order for both colors: levels 1–6, Gaia 7, Gaia 8, Onrac 7, Lefein 8.
+			int[] counts = [4, 4, 4, 4, 4, 4, 2, 3, 2, 1];
+			var shops = Shops.Where(s => s.Type == type).ToList();
+			var spells = shops.SelectMany(s => s.Entries).ToList();
+			spells.Shuffle(rng);
+
+			int offset = 0;
+			foreach (var shop in shops)
+			{
+				int count = counts[shop.Index - (int)type];
+				shop.Entries = spells.GetRange(offset, count);
+				offset += count;
+			}
 		}
 
 		private void ShuffleSpellSlots(IEnumerable<Shop> shops, MT19337 rng)
