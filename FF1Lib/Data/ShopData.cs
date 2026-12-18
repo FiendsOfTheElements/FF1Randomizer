@@ -26,6 +26,8 @@
 		public string Name { get; private set; }
 
 		public List<Item> Entries { get; set; }
+		
+		public bool Removed { get; set; }
 
 		public ushort Price { get; set; }
 

@@ -1207,7 +1207,12 @@
 		"Id": "shopsCheckBox",
 		"title": "Shop Shuffle",
 		"screenshot": "shopsCheckBox.png",
-		"description": "Shuffles the contents of Weapon, Armor, and Item shops, changing which shops have what items for sale. PURE and SOFT potions will be available in the Coneria Item Shop under most flagsets (any flags that make it likely you'll face these statuses early, such as Randomized Status Attacks).\n Note that this only shuffles the contents of each shop among like shops around the world -- weapons for weapons, armor for armor, and items among other items. You won't, for instance, find HEAL pots in a Weapon shop or a Silver Bracelet in an Item shop."
+		"description": "Shuffles the contents of Weapon, Armor, and Item shops, changing which shops have what items for sale. PURE and SOFT potions will be available in the Coneria Item Shop under most flagsets (any flags that make it likely you'll face these statuses early, such as Randomized Status Attacks).\nNote that this only shuffles the contents of each shop among like shops around the world -- weapons for weapons, armor for armor, and items among other items. You won't, for instance, find HEAL pots in a Weapon shop or a Silver Bracelet in an Item shop."
+	},
+	{
+		"Id": "mixedShopsCheckBox",
+		"title": "Chaos Shops",
+		"description": "Requires at least two of Shop Shuffle, Shuffle Magic Levels and Magic Shops. With Shop Shuffle and one magic shuffle, each town mixes its own stock and keeps the spell counts from the preceding shuffles. With both magic shuffles alone, only the town's magic shops trade spells. Enable all three to mix stock worldwide. The Lefein Superstore keeps the spell lists from before Chaos Shops. Legendary shops, the quest item and guaranteed PURE and SOFT keep their assigned locations. Only weapon shops buy weapons and only armor shops buy armor."
 	},
 	{
 		"Id": "randomWaresCheckBox",
@@ -1226,6 +1231,11 @@
 		"title": "Magic Shop Shuffle",
 		"screenshot": "magicShopsCheckBox.png",
 		"description": "Shuffles what level spells are available at in each shop. With this checked you will likely find several different levels of magic at each shop regardless of location.\n In essence, this is a flag that will likely make the start of the game harder as, even at Coneria, you could end up with spells from higher levels all mixed together (as shown in the tooltip image). This could potentially block characters from using magic (or even being able to afford it) until much later in the game."
+	},
+	{
+		"Id": "magicShopsPreserveCountsCheckBox",
+		"title": "Preserve Spell Counts",
+		"description": "Shuffles spells while keeping the original number of spells in each white and black magic shop, even with Magic Shop Locations enabled. Level 1–6 shops sell four spells each, level 7 shops sell two each, and level 8 shops sell one each in Lefein and three each in Gaia."
 	},
 	{
 		"Id": "magicShopLocsCheckBox",
