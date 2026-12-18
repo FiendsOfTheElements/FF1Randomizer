@@ -65,7 +65,7 @@ namespace FF1Lib
 			foreach (var weapon in weapons)
 			{
 				var casting = "";
-				if(weapon.SpellIndex != 0) casting = "casting: " + magicSpells[weapon.SpellIndex - 1].Name;
+				if (weapon.SpellIndex != 0) casting = "casting: " + magicSpells[weapon.SpellIndex - 1].Name;
 
 				Utilities.WriteSpoilerLine($"{weapon.Name.PadRight(8)}  +{weapon.Damage,2}      +{weapon.Crit,2}%    +{weapon.HitBonus,2}%    {GenerateSpoilerEquipPermission(weaponPermissions[weapon.Id]),17}  {casting}");
 			}
@@ -83,7 +83,7 @@ namespace FF1Lib
 			{
 				var casting = "";
 				if (armor.SpellIndex != 0) casting = "casting: " + magicSpells[armor.SpellIndex - 1].Name;
-				
+
 				Utilities.WriteSpoilerLine($"{armor.Name.PadRight(8)}  {armor.Type.ToString().PadRight(10)}  +{armor.Absorb,2}     -{armor.Weight,3}%   {GenerateSpoilerEquipPermission(armorPermissions[armor.Id]),17}  {casting.PadRight(16)}{GetElementalResist((SpellElement)armor.ElementalResist)}");
 			}
 
@@ -117,7 +117,7 @@ namespace FF1Lib
 
 			foreach (var spell in magicSpells)
 			{
-				Utilities.WriteSpoilerLine($"{spell.Level}.{spell.Slot}  {spell.Name.PadRight(6)}  {spell.targeting.ToString().Substring(0,4).PadRight(7)} {spell.accuracy.ToString().PadRight(3)} {GenerateSpellPermission(rom.SpellPermissions.PermissionsFor((SpellSlots)spell.Index)),17}  {spell.routine.ToString().PadRight(14)} {spell.oobSpellRoutine.ToString().PadRight(5)} {GetElementalResist((SpellElement)spell.elem)}");
+				Utilities.WriteSpoilerLine($"{spell.Level}.{spell.Slot}  {spell.Name.PadRight(6)}  {spell.targeting.ToString().Substring(0, 4).PadRight(7)} {spell.accuracy.ToString().PadRight(3)} {GenerateSpellPermission(rom.SpellPermissions.PermissionsFor((SpellSlots)spell.Index)),17}  {spell.routine.ToString().PadRight(14)} {spell.oobSpellRoutine.ToString().PadRight(5)} {GetElementalResist((SpellElement)spell.elem)}");
 			}
 
 			Utilities.WriteSpoilerLine("");
@@ -131,7 +131,7 @@ namespace FF1Lib
 			{
 				if (usableClasses.Contains((Classes)i))
 					description += " " + rom.InfoClassAbbrev[i * 2];
-				else if (usableClasses.Contains((Classes)i+6))
+				else if (usableClasses.Contains((Classes)i + 6))
 					description += " " + rom.InfoClassAbbrev[i * 2 + 1];
 				else
 					description += "   ";
@@ -159,16 +159,17 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("Name        HP   Str  Agi  Int  Vit  Lck  Mdef Hit    Promotes to");
 			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
 
-			for (int i = 0; i < 6; i++) {
+			for (int i = 0; i < 6; i++)
+			{
 				ClassData c = rom.ClassData[(Classes)i];
-				ClassData p = rom.ClassData[(Classes)i+6];
+				ClassData p = rom.ClassData[(Classes)i + 6];
 
 				int VitForHealthUp = (c.VitGrowth.Where(x => x).Count() + c.VitStarting + 49 - c.VitGrowth.Where(x => x).Count() + c.VitStarting) / 2; // (Lv50 Vit + Lv 1 Vit) / 2 -> Average Vit
 
 
-				Utilities.WriteSpoilerLine($"{rom.ItemsText[0xF0 + i], -12}{c.HpGrowth.Where(x=>x).Count() * 20 + c.HpStarting + 49 * (VitForHealthUp / 4), 4} {c.StrGrowth.Where(x => x).Count() + c.StrStarting + (49-c.StrGrowth.Where(x => x).Count())/4,3}  " +
-					$"{c.AgiGrowth.Where(x => x).Count() + c.AgiStarting+ (49 - c.AgiGrowth.Where(x => x).Count()) / 4,3}  {c.IntGrowth.Where(x => x).Count() + c.IntStarting+ (49 - c.IntGrowth.Where(x => x).Count()) / 4,3}  {c.VitGrowth.Where(x => x).Count() + c.VitStarting+ (49 - c.VitGrowth.Where(x => x).Count()) / 4,3}  {c.LckGrowth.Where(x => x).Count() + c.LckStarting+ (49 - c.LckGrowth.Where(x => x).Count()) / 4,3}  " +
-					$"{c.MDefGrowth * 49 + c.MDefStarting,3}  {c.HitGrowth * 49 + c.HitStarting,3}   {rom.ItemsText[0xF0 + i+6],-14}");
+				Utilities.WriteSpoilerLine($"{rom.ItemsText[0xF0 + i],-12}{c.HpGrowth.Where(x => x).Count() * 20 + c.HpStarting + 49 * (VitForHealthUp / 4),4} {c.StrGrowth.Where(x => x).Count() + c.StrStarting + (49 - c.StrGrowth.Where(x => x).Count()) / 4,3}  " +
+					$"{c.AgiGrowth.Where(x => x).Count() + c.AgiStarting + (49 - c.AgiGrowth.Where(x => x).Count()) / 4,3}  {c.IntGrowth.Where(x => x).Count() + c.IntStarting + (49 - c.IntGrowth.Where(x => x).Count()) / 4,3}  {c.VitGrowth.Where(x => x).Count() + c.VitStarting + (49 - c.VitGrowth.Where(x => x).Count()) / 4,3}  {c.LckGrowth.Where(x => x).Count() + c.LckStarting + (49 - c.LckGrowth.Where(x => x).Count()) / 4,3}  " +
+					$"{c.MDefGrowth * 49 + c.MDefStarting,3}  {c.HitGrowth * 49 + c.HitStarting,3}   {rom.ItemsText[0xF0 + i + 6],-14}");
 			}
 
 			Utilities.WriteSpoilerLine("");
@@ -314,14 +315,8 @@ namespace FF1Lib
 		private void WriteShopSpoiler()
 		{
 
-			Dictionary<string, MagicSpell> Spells = magicSpells.ToDictionary(s => s.Name.ToLowerInvariant());
-			var spls = shopData.Shops.Where(s => s.Type == FF1Lib.ShopType.Black || s.Type == FF1Lib.ShopType.White).SelectMany(s => s.Entries).Distinct().ToList();
-
-			HashSet<int> allspells = new HashSet<int>(spls.Select(s => (int)s));
-
 			Utilities.WriteSpoilerLine("Type      Location        Level   Item");
 			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
-
 
 			foreach (var s in shopData.Shops)
 			{
@@ -331,19 +326,9 @@ namespace FF1Lib
 					var location = s.Location.ToString();
 					if (LegendaryShopIndices.Contains(s.Index)) location = "Legendary";
 
-					if (s.Type != ShopType.Black && s.Type != ShopType.White)
-					{
-						Utilities.WriteSpoilerLine($"{s.Type.ToString().PadRight(10)}{location.ToString().PadRight(16)}-       {GetItemName(e)}");
-					}
-					else
-					{
-						var spell = Spells.FirstOrDefault(s => Convert.ToByte((s.Value.Index + FF1Rom.MagicNamesIndexInItemText)) == Convert.ToByte(e));
-
-						var name = spell.Key;
-						var level = spell.Value.Index / 8 + 1;
-
-						Utilities.WriteSpoilerLine($"{s.Type.ToString().PadRight(10)}{location.ToString().PadRight(16)}{level.ToString().PadRight(8)}{name}");
-					}
+					int spellIndex = (int)e - FF1Rom.MagicNamesIndexInItemText;
+					string level = spellIndex >= 0 && spellIndex < FF1Rom.MagicCount ? (spellIndex / 8 + 1).ToString() : "-";
+					Utilities.WriteSpoilerLine($"{s.Type.ToString().PadRight(10)}{location.PadRight(16)}{level.PadRight(8)}{GetItemName(e)}");
 				}
 			}
 

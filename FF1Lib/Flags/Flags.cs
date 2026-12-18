@@ -187,6 +187,7 @@ namespace FF1Lib
 		public bool TournamentSafe { get; set; } = false;
 		public bool BlindSeed { get; set; } = false;
 		public bool? Shops { get; set; } = false;
+		public bool? MixedShops { get; set; } = false;
 		public bool? Treasures { get; set; } = false;
 		public bool? ChestsKeyItems { get; set; } = false;
 		public bool? NPCItems { get; set; } = false;
@@ -210,6 +211,7 @@ namespace FF1Lib
 		public bool? ExitToFR { get; set; } = false;
 		public bool? ChaosFloorEncounters { get; set; } = false;
 		public bool? MagicShops { get; set; } = false;
+		public bool? MagicShopsPreserveCounts { get; set; } = false;
 		public bool? MagicShopLocs { get; set; } = false;
 		public bool? MagicShopLocationPairs { get; set; } = false;
 		public bool? MagicLevels { get; set; } = false;
