@@ -373,6 +373,22 @@
 		"description": "Opt out of the Convenience flag that speeds up characters on maps, both on the overworld and in dungeons. Reverts movement speed back to a near-vanilla, slow speed, although players can still dash if they hold down the B button."
 	},
 	{
+		"Id": "showEncounterCounter",
+		"title": "Walking Encounters and Steps",
+		"screenshot": "stepCounter.webm",
+		"description": "Shows encounters:steps below the player on the overworld and standard maps. Both maps share the same counters. Tiles that skip the encounter roll, trap battles and monsters in boxes leave both values unchanged. The display tops out at 999:9999."
+	},
+	{
+		"Id": "resetEncounterCountHard",
+		"title": "Clear Encounter Count on Hard Reset",
+		"description": "Clear the encounter counter on a hard reset. Hard resets always clear steps."
+	},
+	{
+		"Id": "resetEncounterCountSoft",
+		"title": "Clear Encounter Count on Soft Reset",
+		"description": "Clear the encounter counter on a soft reset. The step count carries over."
+	},
+	{
 		"Id": "quickJoy2Reset",
 		"title": "Quick Controller 2 Reset",
 		"description": "Instead of holding Up+A and Up+B on controller 2 for a hard reset and a soft reset, only holding A and B, respectively, is required."
@@ -1212,6 +1228,7 @@
 	{
 		"Id": "mixedShopsCheckBox",
 		"title": "Chaos Shops",
+		"screenshot": "chaosShops.png",
 		"description": "Requires at least two of Shop Shuffle, Shuffle Magic Levels and Magic Shops. With Shop Shuffle and one magic shuffle, each town mixes its own stock and keeps the spell counts from the preceding shuffles. With both magic shuffles alone, only the town's magic shops trade spells. Enable all three to mix stock worldwide. The Lefein Superstore keeps the spell lists from before Chaos Shops. Legendary shops, the quest item and guaranteed PURE and SOFT keep their assigned locations. Only weapon shops buy weapons and only armor shops buy armor."
 	},
 	{
