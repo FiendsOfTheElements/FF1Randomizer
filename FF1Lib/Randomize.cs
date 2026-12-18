@@ -469,6 +469,8 @@ public partial class FF1Rom : NesRom
 		itemPlacement.Write();
 
 		Maps.Write();
+		if (preferences.ShowEncounterCounter)
+			InstallEncounterCounter(preferences);
 		TileSetsData.Write();
 		ZoneFormations.Write(this);
 		StartingItems.Write();

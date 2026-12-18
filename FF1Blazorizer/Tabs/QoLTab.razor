@@ -23,6 +23,9 @@
 	<CheckBox UpdateAction="@UpdateAction" Id="shopInfoIconsCheckBox" @bind-Value="Preferences.ShopInfoIcons">Shop Information Icons</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="magicShopMenuCheckBox" @bind-Value="Preferences.MagicShopMenuChange">Magic Shop Menus Match Equipment Shops Menus</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="cropScreen" @bind-Value="Preferences.CropScreen">Crop Friendly</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Id="showEncounterCounter" @bind-Value="Preferences.ShowEncounterCounter">Show Walking Encounters and Steps Below Mapman</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Indent IsEnabled="Preferences.ShowEncounterCounter" Id="resetEncounterCountHard" @bind-Value="Preferences.ResetEncounterCountOnHardReset">Clear Encounter Count on Hard Reset</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Indent IsEnabled="Preferences.ShowEncounterCounter" Id="resetEncounterCountSoft" @bind-Value="Preferences.ResetEncounterCountOnSoftReset">Clear Encounter Count on Soft Reset</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="quickJoy2Reset" @bind-Value="Preferences.QuickJoy2Reset">Quick Controller 2 Reset</CheckBox>
     <div class="checkbox-cell"></div>
     <h5>Remove Unwanted Features:</h5>

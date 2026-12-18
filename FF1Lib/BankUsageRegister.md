@@ -27,6 +27,7 @@ Memory Layout
 6E04      Lockpicking Status
 6E10-6E4F Tracker Icon Buffer
 6FF0-6FF1 PRNG battlestep state
+6FF2-6FFE Walking encounter counter digits and sprite mapping
 8000-BFFF low bank (program banks loaded here)
 C000-FFFF always bank 1F
 
@@ -201,11 +202,13 @@ OE   9079-90D9    Restore npc manip routines
 ROM: 3C000-3FFFF
 ; Freed  (write only after data has been moved to 1F)
 0F   8000-8B35    Stats Tracking code
+0F   801B-801E    Encounter counter reset hook
 0F   9000-93CD    Stats Tracking code
 0F   8AD0-8AE3    Castable Items targeting
 0F   8B40-8C06    Nones code
 0F   8D00-8D53    Autosort
 0F   9100-91AC    Progressive Scaling
+0F   A200-A5AF    Walking encounter counter routines, map rows and glyphs
 0F   B000-B300    Expanded Teleporter tables
 
 
@@ -328,6 +331,7 @@ ROM: 78000-7BFFF
 
 ROM: 7C000-7FFFF
 1F   C000-FFFF    Moving Bank 0F to 1F for MMC3 expansion
+1F   C109-C10B    Overworld counter draw hook
 1F   C112-C113    Remove wave sound
 1F   C1A9-C1AA    Disable Minimap
 1F   C216-C217    AirShip visibility
@@ -340,6 +344,8 @@ ROM: 7C000-7FFFF
 1F   C33C-C344    Damage tiles
 1F   C4DA-C4DB    Damage tiles
 1F   C506-C507    No battle in ship
+1F   C509-C50B    Overworld encounter step hook
+1F   C55E-C561    Random encounter formation hook
 1F   C571-C575    Encounter Table Traversal
 1F   C571-C58B    PRNG Algorithm
 1F   DB09-DB10    Battle Step Seed
@@ -352,11 +358,21 @@ ROM: 7C000-7FFFF
 1F   C861-C869    Damage tiles kill and can be resisted
 1F   C86C-C86D    Damage tile value
 1F   C874-C875    Damage tile value
+1F   CDC7-CDC9    Standard map encounter step hook
 1F   DDD0-DDE0    Build Progressive XP Chests
 1F   E289-E28A    Don't animate ship
 1F   E28E-E290    Don't animate ship
+1F   E40F-E414    Draw map sprites with encounter counter
+1F   E4BF-E4C4    Load overworld object and counter tiles
+1F   E769-E76C    Redirect duplicate map object tiles
+1F   E77A-E77D    Redirect duplicate map object tiles when talking
+1F   E91D-E91F    Load counter tiles on standard maps
+1F   E92B-E92D    Load counter tiles on the overworld
 1F   ECD5-ECD7    Load Price bank switching fix
 1F   EEBF-EEC9    Overwrite UnadjustBBEquipStats
 1F   EEDD-EEE7    Overwrite UnadjustBBEquipStats
 1F   F100-F200    Encounter RNG Table
 1F   FCF1-FDF1    Battle RNG Table
+1F   FDF7-FDFF    Load map object and counter tiles
+1F   FE20-FE2D    Resolve map object tile base
+1F   FF81-FF8C    Encounter counter long jumps
