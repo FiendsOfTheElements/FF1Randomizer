@@ -15,6 +15,14 @@ namespace FF1Lib
 
 	public partial class FF1Rom
 	{
+		/* Bank 0C / 1F addresses read or patched by EnableThrow. */
+		const int TypeBonusAddress = 0xA6F5;
+		const int BattleCursorPositions = 0x9F75;
+		const int CommandFlushWait = 0xF710;
+		const int CommandFlushVanilla = 0xF718;
+		const int CommandBoxMagicY = 0xFA27;
+		const int CommandBoxRunX = 0xFA35;
+
 		/* Throw is encoded as a Fight command ($04) with bit 7 of the effect byte set
 		 * and the weapon slot in the low bits. Battle_DoPlayerTurn is already rewritten
 		 * by consumables and the RNG hack, so a new command bit cannot be added there. */
@@ -40,7 +48,7 @@ namespace FF1Lib
 
 			string mainSource = MainSource
 				.Replace("MENU_LEN", menu.Length.ToString())
-				.Replace("TYPE_BONUS", Data[0x326F5].ToString());
+				.Replace("TYPE_BONUS", GetByteFromBank(0x0C, TypeBonusAddress).ToString());
 			byte[] main = Assembler.Assemble(new BA(0x04, 0x8000), "Throw", mainSource);
 			if (main.Length > 0x900)
 			{
@@ -74,10 +82,11 @@ namespace FF1Lib
 			/* THROW is two tiles longer than RUN, so the last letter lands on the
 			 * command box border. Text is tile-aligned, so move the right column
 			 * one tile (8px) left, and the cursor pixels with it. */
-			Data[0x7FA35] = (byte)(Data[0x7FA35] - 1);
+			byte runX = (byte)(GetByteFromBank(0x1F, CommandBoxRunX) - 1);
+			PutInBank(0x1F, CommandBoxRunX, runX);
 			for (int i = 0; i < 16; i++)
 			{
-				byte curs = Data[0x31F75 + i];
+				byte curs = GetByteFromBank(0x0C, BattleCursorPositions + i);
 				if ((i & 1) == 0 && i >= 8)
 				{
 					curs = (byte)(curs - 8);
@@ -88,16 +97,13 @@ namespace FF1Lib
 			/* Right-column second-row Y is MAGIC's, so the cursor lands on THROW.
 			 * DrawLabel copies this table into btlcurs_positions. Label X/Y are
 			 * RUN's column after the shift and MAGIC's row. Autoretarget flag last. */
-			PutInBank(0x04, 0x8998 + 11, Data[0x31F75 + 3]);
-			PutInBank(0x04, 0x89A8, Data[0x7FA35]);
-			PutInBank(0x04, 0x89A9, Data[0x7FA27]);
+			PutInBank(0x04, 0x8998 + 11, GetByteFromBank(0x0C, BattleCursorPositions + 3));
+			PutInBank(0x04, 0x89A8, runX);
+			PutInBank(0x04, 0x89A9, GetByteFromBank(0x1F, CommandBoxMagicY));
 			PutInBank(0x04, 0x89AA, (byte)(flags.AutoRetargeting ? 1 : 0));
 
 			/* Bank 04 copy of weapon stats for Throw_AttackEntry. */
-			for (int i = 0; i < WeaponCount * WeaponSize; i++)
-			{
-				PutInBank(0x04, 0x8A00 + i, Data[WeaponOffset + i]);
-			}
+			PutInBank(0x04, 0x8A00, Get(WeaponOffset, WeaponCount * WeaponSize));
 
 			/* Command-cursor path: DrawLabel, then enter the command menu at $9D0E. */
 			PutInBank(0x0C, 0x9A2C, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8000, false))));
@@ -106,7 +112,7 @@ namespace FF1Lib
 			/* DrawCommandBox flush goes through Throw_AddCommand so THROW is in that same flush.
 			 * $F710 is the flush when RUN has been replaced with WAIT; otherwise $F718. */
 			PutInBank(0x0C, 0x9CE6, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x800F, false))));
-			int commandFlush = Data[0x7F710] == 0x4C ? 0xF710 : 0xF718;
+			int commandFlush = GetByteFromBank(0x1F, CommandFlushWait) == 0x4C ? CommandFlushWait : CommandFlushVanilla;
 			PutInBank(0x1F, commandFlush, Blob.FromHex("4CE69C"));
 
 			/* A on the command menu, the physical-attack entry, and the walk-forward swing.
