@@ -56,7 +56,7 @@
 		<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="randomVampAttackIncludesConeriaCheckBox" IsEnabled="@(Flags.RandomVampAttack != false)" @bind-Value="Flags.RandomVampAttackIncludesConeria">Include Coneria</TriStateCheckBox>
 		<div class="checkbox-cell"></div>
 		<h4>Shuffle Shop Locations</h4>
-		<p>Local keeps shops in town. Global shares shops and buildings among all Global towns, so each town can gain or lose shops.</p>
+		<p>Local keeps shops in town. Global shares shops and buildings among all Global towns, so each town can gain or lose shops. Random picks No Shuffle, Local Shuffle, or Global Shuffle independently for each town.</p>
 		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleConeriaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleConeriaShops">Coneria</EnumDropDown>
 		<EnumDropDown UpdateAction="@UpdateAction" Id="shufflePravokaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShufflePravokaShops">Pravoka</EnumDropDown>
 		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleElflandShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleElflandShops">Elfland</EnumDropDown>

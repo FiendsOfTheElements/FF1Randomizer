@@ -17,7 +17,8 @@ namespace FF1Lib
 		[Description("Local Shuffle")]
 		Local,
 		[Description("Global Shuffle")]
-		Global
+		Global,
+		Random
 	}
 
 	public enum ProcgenWaterfall
