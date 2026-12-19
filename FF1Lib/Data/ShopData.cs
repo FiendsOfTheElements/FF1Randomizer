@@ -55,6 +55,13 @@
 			Price = price;
 		}
 
+		internal void MoveToTown(MapLocation town)
+		{
+			Name = Name.Replace(Location.ToString(), town.ToString());
+			Location = town;
+			MapIndex = ItemLocations.MapLocationToMapIndex[town];
+		}
+
 		public Shop CloneEmpty()
 		{
 			return new Shop(Index, Type, Location, MapIndex, TileId, Name, new List<Item>());

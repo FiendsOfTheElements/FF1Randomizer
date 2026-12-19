@@ -10,6 +10,16 @@ using static FF1Lib.FF1Rom;
 
 namespace FF1Lib
 {
+	public enum TownShopShuffleMode
+	{
+		[Description("No Shuffle")]
+		None,
+		[Description("Local Shuffle")]
+		Local,
+		[Description("Global Shuffle")]
+		Global
+	}
+
 	public enum ProcgenWaterfall
 	{
 		Off,
@@ -108,14 +118,17 @@ namespace FF1Lib
 			EnableLefeinShops((bool)flags.LefeinShops);
 			EnableMelmondClinic((bool)flags.MelmondClinic);
 			RandomVampireAttack((bool)flags.RandomVampAttack, (bool)flags.LefeinShops, (bool)flags.RandomVampAttackIncludesConeria, rng);
-			ShuffleConeria((bool)flags.ShuffleConeriaShops, AttackedTown == MapIndex.ConeriaTown, rng);
-			ShufflePravoka((bool)flags.ShufflePravokaShops, AttackedTown == MapIndex.Pravoka, rng);
-			ShuffleCrescentLake((bool)flags.ShuffleCrescentLakeShops, AttackedTown == MapIndex.CrescentLake, rng);
-			ShuffleElfland((bool)flags.ShuffleElflandShops, AttackedTown == MapIndex.Elfland, rng);
-			ShuffleGaia((bool)flags.ShuffleGaiaShops, AttackedTown == MapIndex.Gaia, rng);
-			ShuffleLefein((bool)flags.ShuffleLefeinShops, AttackedTown == MapIndex.Lefein, rng);
-			ShuffleMelmond((bool)flags.ShuffleMelmondShops, (bool)flags.MelmondClinic, rng);
-			ShuffleOnrac((bool)flags.ShuffleOnracShops, AttackedTown == MapIndex.Onrac, rng);
+			ShuffledShopLocations.Clear();
+			var shuffle = new TownShopShuffle(this, rng);
+			ShuffleConeria(flags.ShuffleConeriaShops, AttackedTown == MapIndex.ConeriaTown, shuffle);
+			ShufflePravoka(flags.ShufflePravokaShops, AttackedTown == MapIndex.Pravoka, shuffle);
+			ShuffleCrescentLake(flags.ShuffleCrescentLakeShops, AttackedTown == MapIndex.CrescentLake, shuffle);
+			ShuffleElfland(flags.ShuffleElflandShops, AttackedTown == MapIndex.Elfland, shuffle);
+			ShuffleGaia(flags.ShuffleGaiaShops, AttackedTown == MapIndex.Gaia, shuffle);
+			ShuffleLefein(flags.ShuffleLefeinShops, AttackedTown == MapIndex.Lefein, shuffle);
+			ShuffleMelmond(flags.ShuffleMelmondShops, (bool)flags.MelmondClinic, shuffle);
+			ShuffleOnrac(flags.ShuffleOnracShops, AttackedTown == MapIndex.Onrac, shuffle);
+			shuffle.PlaceGlobal();
 			EnableLefeinShortcut((bool)flags.LefeinShortcut);
 			EnableGaiaShortcut((bool)flags.GaiaShortcut);
 			MoveGaiaItemShop((bool)flags.MoveGaiaItemShop && (bool)flags.GaiaShortcut, rng);
@@ -223,9 +236,59 @@ namespace FF1Lib
 			melmond[0x0B, 0x1D] = 0x02; // Corner shadow
 		}
 
-		private void ShuffleConeria(bool shuffleconeriashops, bool blightedConeriaTown, MT19337 rng)
+		internal Dictionary<byte, MapLocation> ShuffledShopLocations { get; } = new();
+
+		private sealed class TownShopShuffle(StandardMaps maps, MT19337 rng)
 		{
-			if (!shuffleconeriashops)
+			private readonly List<(MapLocation town, int x, int y)> globalLocations = [];
+			private readonly List<(byte sign, byte door)> globalShops = [];
+
+			public void AddTown(TownShopShuffleMode mode, MapLocation town, List<(byte sign, byte door)> shops, List<(int x, int y)> locations)
+			{
+				// Entrance shuffle assigns guaranteed cures by the original item shop index.
+				bool keepItemShop = maps.flags.Shops == true && maps.flags.ImmediatePureAndSoftRequired == true;
+				foreach (var shop in shops)
+				{
+					if (mode == TownShopShuffleMode.Local || (keepItemShop && shop.sign == (byte)Tile.TownSignItem))
+					{
+						var (x, y) = locations.SpliceRandom(rng);
+						PlaceShop(town, x, y, shop);
+					}
+					else
+					{
+						globalShops.Add(shop);
+					}
+				}
+
+				if (mode == TownShopShuffleMode.Global)
+				{
+					// Every remaining building is eligible, including previously empty ones.
+					globalLocations.AddRange(locations.Select(pos => (town, pos.x, pos.y)));
+				}
+			}
+
+			public void PlaceGlobal()
+			{
+				foreach (var shop in globalShops)
+				{
+					var (town, x, y) = globalLocations.SpliceRandom(rng);
+					PlaceShop(town, x, y, shop);
+					maps.ShuffledShopLocations[shop.door] = town;
+				}
+			}
+
+			private void PlaceShop(MapLocation town, int x, int y, (byte sign, byte door) shop)
+			{
+				var map = maps[ItemLocations.MapLocationToMapIndex[town]].Map;
+				map[y, x] = shop.sign;
+				map[y + 1, x] = shop.door;
+				map[y + 2, x] = (byte)(town == MapLocation.Elfland ? Tile.TownGrass2 : Tile.TownStonePath2);
+			}
+		}
+
+		private void ShuffleConeria(TownShopShuffleMode mode, bool blightedConeriaTown, TownShopShuffle shuffle)
+		{
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -282,19 +345,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.ConeriaTown].Put(coord, [Blob.FromHex("1D1D1D")]);
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.ConeriaTown][y, x] = sign;
-				maps[(int)MapIndex.ConeriaTown][y + 1, x] = door;
-				maps[(int)MapIndex.ConeriaTown][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Coneria, shopTiles, validLocations);
 		}
 
-		private void ShufflePravoka(bool shufflepravokashops, bool blightedPravoka, MT19337 rng)
+		private void ShufflePravoka(TownShopShuffleMode mode, bool blightedPravoka, TownShopShuffle shuffle)
 		{
-			if (!shufflepravokashops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -325,9 +381,6 @@ namespace FF1Lib
 				(11, 6),
 				(12, 6),
 				(13, 6),
-				(25, 9),
-				(26, 9),
-				(27, 9),
 				(32, 9),
 				(33, 9),
 				(8, 11),
@@ -349,7 +402,6 @@ namespace FF1Lib
 				(11, 20),
 				(12, 20),
 				(28, 21),
-				(5, 22),
 				(33, 22),
 				(34, 22),
 				(11, 25),
@@ -404,19 +456,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.Pravoka].Put(coord, [Blob.FromHex("1D"), Blob.FromHex("16")]);
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Pravoka][y, x] = sign;
-				maps[(int)MapIndex.Pravoka][y + 1, x] = door;
-				maps[(int)MapIndex.Pravoka][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Pravoka, shopTiles, validLocations);
 		}
 
-		private void ShuffleElfland(bool shuffleelflandshops, bool blightedElfland, MT19337 rng)
+		private void ShuffleElfland(TownShopShuffleMode mode, bool blightedElfland, TownShopShuffle shuffle)
 		{
-			if (!shuffleelflandshops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -474,19 +519,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.Elfland].Put(coord, [Blob.FromHex("1D1D1D")]);
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Elfland][y, x] = sign;
-				maps[(int)MapIndex.Elfland][y + 1, x] = door;
-				maps[(int)MapIndex.Elfland][y + 2, x] = 0x39;
-			}
+			shuffle.AddTown(mode, MapLocation.Elfland, shopTiles, validLocations);
 		}
 
-		private void ShuffleMelmond(bool shufflemelmondshops, bool melmondclinic, MT19337 rng)
+		private void ShuffleMelmond(TownShopShuffleMode mode, bool melmondclinic, TownShopShuffle shuffle)
 		{
-			if (!shufflemelmondshops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -533,19 +571,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.Melmond].Put(coord, [Blob.FromHex("1D1D1D")]);
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Melmond][y, x] = sign;
-				maps[(int)MapIndex.Melmond][y + 1, x] = door;
-				maps[(int)MapIndex.Melmond][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Melmond, shopTiles, validLocations);
 		}
 
-		private void ShuffleCrescentLake(bool shufflecrescentlakeshops, bool blightedCrescentLake, MT19337 rng)
+		private void ShuffleCrescentLake(TownShopShuffleMode mode, bool blightedCrescentLake, TownShopShuffle shuffle)
 		{
-			if (!shufflecrescentlakeshops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -599,19 +630,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.CrescentLake].Put(coord, [Blob.FromHex("1D1D1D")]);
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.CrescentLake][y, x] = sign;
-				maps[(int)MapIndex.CrescentLake][y + 1, x] = door;
-				maps[(int)MapIndex.CrescentLake][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.CrescentLake, shopTiles, validLocations);
 		}
 
-		private void ShuffleOnrac(bool shuffleonracshops, bool blightedOnrac, MT19337 rng)
+		private void ShuffleOnrac(TownShopShuffleMode mode, bool blightedOnrac, TownShopShuffle shuffle)
 		{
-			if (!shuffleonracshops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -674,19 +698,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.Onrac][y, x] = 27;
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Onrac][y, x] = sign;
-				maps[(int)MapIndex.Onrac][y + 1, x] = door;
-				maps[(int)MapIndex.Onrac][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Onrac, shopTiles, validLocations);
 		}
 
-		private void ShuffleGaia(bool shufflegaiashops, bool blightedGaia, MT19337 rng)
+		private void ShuffleGaia(TownShopShuffleMode mode, bool blightedGaia, TownShopShuffle shuffle)
 		{
-			if (!shufflegaiashops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -765,19 +782,12 @@ namespace FF1Lib
 				maps[(int)MapIndex.Gaia][y, x] = 27;
 			}
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Gaia][y, x] = sign;
-				maps[(int)MapIndex.Gaia][y + 1, x] = door;
-				maps[(int)MapIndex.Gaia][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Gaia, shopTiles, validLocations);
 		}
 
-		private void ShuffleLefein(bool shufflelefeinshops, bool blightedLefein, MT19337 rng)
+		private void ShuffleLefein(TownShopShuffleMode mode, bool blightedLefein, TownShopShuffle shuffle)
 		{
-			if (!shufflelefeinshops)
+			if (mode == TownShopShuffleMode.None)
 			{
 				return;
 			}
@@ -878,14 +888,7 @@ namespace FF1Lib
 			// maps[(int)MapIndex.Lefein].Put(coord, new List<Blob> { Blob.FromHex("1D"), Blob.FromHex("16") }.ToArray());
 			// }
 
-			// then place the shops
-			foreach (var (sign, door) in shopTiles)
-			{
-				var (x, y) = validLocations.SpliceRandom(rng);
-				maps[(int)MapIndex.Lefein][y, x] = sign;
-				maps[(int)MapIndex.Lefein][y + 1, x] = door;
-				maps[(int)MapIndex.Lefein][y + 2, x] = 0x38;
-			}
+			shuffle.AddTown(mode, MapLocation.Lefein, shopTiles, validLocations);
 		}
 
 		private void EnableLefeinShortcut(bool lefeinshortcut)

@@ -258,7 +258,7 @@ namespace FF1Lib
 					throw new InvalidOperationException("Shop Location for Bottle was not set");
 				}
 				var bottleshop = bottleshops.First();
-				var location = ShopPrototypes[bottleshop.Key].Location;
+				var location = shops.First(s => s.Index == bottleshop.Key).Location;
 				ItemShopSlot = new ItemShopSlot(0,
 					$"{Enum.GetName(typeof(MapLocation), location)}Shop{bottleshop.Value.FindIndex(x => x == Item.Bottle) + 1}",
 					location,
