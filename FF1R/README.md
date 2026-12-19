@@ -17,6 +17,9 @@ FF1R generate ~/ff1.nes --seed deadbeef
 # Show the walking encounter counter below mapman on the overworld and standard maps.
 FF1R generate ~/ff1.nes --encounter-counter
 
+# Display round:spell index:skill index above bosses, starting at 1:0:0.
+FF1R generate ~/ff1.nes --boss-script-counter
+
 # Clear the encounter count on soft resets only.
 FF1R generate ~/ff1.nes --encounter-counter --keep-encounters-on-hard-reset --clear-encounters-on-soft-reset
 
