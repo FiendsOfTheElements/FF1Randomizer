@@ -389,6 +389,11 @@ namespace FF1Lib
 				baseTier.Add(new BonusMalus(BonusMalusAction.Throw, "Throw"));
 			}
 
+			if (flags.Dragoon)
+			{
+				baseTier.Add(new BonusMalus(BonusMalusAction.Dragoon, "Dragoon"));
+			}
+
 			// Distribute the class high tier blessings, we control probabilites (should be 5% per blessing in this list)
 			highTier.Shuffle(rng);
 
@@ -430,7 +435,13 @@ namespace FF1Lib
 					}
 					else
 					{
-						currentBlessing = baseTier.Where(b => b.ClassList.Contains(currentClass)).ToList().PickRandom(rng);
+						var validBase = baseTier.Where(b => b.ClassList.Contains(currentClass)).ToList();
+						if (!validBase.Any())
+						{
+							gameClasses.Remove(currentClass);
+							continue;
+						}
+						currentBlessing = validBase.PickRandom(rng);
 						baseTier.Remove(currentBlessing);
 					}
 

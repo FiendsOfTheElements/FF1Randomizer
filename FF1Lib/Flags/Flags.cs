@@ -798,5 +798,6 @@ namespace FF1Lib
 		public bool ProcgenWaterfallSpoiler { get; set; } = false;
 		public bool? ObfuscateItemNames { get; set; } = false;
 		public ThrowMode Throw { get; set; } = ThrowMode.Off;
+		public bool Dragoon { get; set; } = false;
 	}
 }
