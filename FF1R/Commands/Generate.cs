@@ -48,6 +48,9 @@ namespace FF1R.Commands
 		[Option("--encounter-counter", Description = "Show walking encounters and steps below mapman")]
 		public bool ShowEncounterCounter { get; }
 
+		[Option("--boss-script-counter", Description = "Show round:spell index:skill index above bosses")]
+		public bool ShowBossScriptCounter { get; }
+
 		[Option("--keep-encounters-on-hard-reset", Description = "Keep the walking encounter count on hard reset")]
 		public bool KeepEncountersOnHardReset { get; }
 
@@ -115,6 +118,8 @@ namespace FF1R.Commands
 					return 1;
 				}
 			}
+
+			if (ShowBossScriptCounter) settings.Flags.ShowBossScriptCounter = true;
 
 			var outFile = String.IsNullOrEmpty(OutFile)
 				? GenerateDefaultFilename(RomPath, settings)

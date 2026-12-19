@@ -179,11 +179,13 @@ public partial class FF1Rom
 		foreach (var address in new[] { 0xE769, 0xE77A })
 			PutInBank(0x1F, address, Blob.FromHex("2020FEEA"));
 
-		// On the overworld, wrap ClearOAM and leave the following vehicle draw
-		// call intact (including the tracker and Air Boat variants). On standard
-		// maps, append the counter after the mapman and NPCs if OAM has room.
-		PutInBank(0x1F, 0xC109, Blob.FromHex("200FE4"));
-		PutInBank(0x1F, 0xE40F, CreateLongJumpTableEntry(bank, 0xA300));
+		// Hook only the map loops. InTalkReenterMap also calls DrawSMSprites
+		// ($E40F), but returns to bank $11 via SwapPRG_skip. A long jump there
+		// would restore the stale bank in $60FC and strand the dialogue.
+		// GameScreenTracking moved $CF55-$CF6F and its stub ends at $CF5F.
+		PutInBank(0x1F, 0xCF60, CreateLongJumpTableEntry(bank, 0xA300));
+		PutInBank(0x1F, 0xC109, Blob.FromHex("2060CF")); // overworld ClearOAM
+		PutInBank(0x1F, 0xC8F8, Blob.FromHex("2060CF")); // standard map DrawSMSprites
 		Install(0xA300, 0xA400, """
 			LDA mapflags
 			AND #1
@@ -192,9 +194,7 @@ public partial class FF1Rom
 			LDY #0
 			JMP FindDigits
 		StandardSprites:
-			LDY #1
-			JSR DrawPlayerMapmanSprite
-			JSR UpdateAndDrawMapObjects
+			JSR DrawSMSprites
 			LDA $6FFD
 			BEQ DrawDone
 			LDY sprindex

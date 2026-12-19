@@ -2655,6 +2655,12 @@
 		"description": "Makes character's INT stat affect spells in various ways.\nDamage spells get a bonus to crit chance based on INT.\nPower word spells get a bonus to their threshold.\nDebuff spells get a boost to their chance to hit.\nHeal spells (in battle) get a boost to the maximum they can roll (minimum is unchanged).'"
 	},
 	{
+		"Id": "bossScriptCounterCheckBox",
+		"title": "Show Boss Script Counter",
+		"screenshot": "bossScriptCounter.png",
+		"description": "Displays round:spell index:skill index above the boss at the start of each round. Rounds start at 1 and script indices start at 0. For groups such as the Pirates, the counter follows the first surviving boss."
+	},
+	{
 		"Id": "addDamageTiles",
 		"title": "Add Damage Tiles",
 		"description": "Adds damage tiles to locations selected below."
