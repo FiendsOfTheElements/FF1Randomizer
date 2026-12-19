@@ -431,6 +431,7 @@ public partial class FF1Rom : NesRom
 		EnableModernBattlefield(preferences.ModernBattlefield);
 		DynamicWindowColor(preferences.MenuColor);
 		EnableThrow(flags);
+		if (flags.ShowBossScriptCounter) InstallBossScriptCounter(preferences.ModernBattlefield);
 
 
 
