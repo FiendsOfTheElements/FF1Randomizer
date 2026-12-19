@@ -981,6 +981,12 @@
 		"description": "Moves the Item Shop next to the Gaia Shortcut.\nThis flag is ignored if \"Add Gaia Shortcut\" is disabled."
 	},
 	{
+		"Id": "moveGaiaClinicCheckBox",
+		"title": "Move Gaia Clinic",
+		"screenshot": "moveGaiaClinic.png",
+		"description": "Moves the original clinic building closer to the entrance when Add Gaia Shortcut is enabled."
+	},
+	{
 		"Id": "lefeinShortcutCheckBox",
 		"title": "Add Lefein Shortcut",
 		"screenshot": "LefienShortcut.png",
@@ -999,8 +1005,50 @@
 		"description": "Upgrades the L8 Magic Shops in Lefein to include additional L1-L8 Magic Shops from around the world.\nDoes not include L7 and L8 Magic Shops from the neighboring town of Gaia.\nNote: This flag is ignored if the \"Shop Reduction\" flag for the Magic Shops is enabled."
 	},
 	{
+		"Id": "shuffleConeriaShopsCheckBox",
+		"title": "Shuffle Coneria's Shops",
+		"screenshot": "shuffleConeriaShops.png",
+		"description": "Shuffles shop locations among buildings in Coneria."
+	},
+	{
+		"Id": "shuffleElflandShopsCheckBox",
+		"title": "Shuffle Elfland's Shops",
+		"screenshot": "shuffleElflandShops.png",
+		"description": "Shuffles shop locations among buildings in Elfland."
+	},
+	{
+		"Id": "shuffleMelmondShopsCheckBox",
+		"title": "Shuffle Melmond's Shops",
+		"screenshot": "shuffleMelmondShops.png",
+		"description": "Shuffles shop locations among buildings in Melmond."
+	},
+	{
+		"Id": "shuffleCrescentLakeShopsCheckBox",
+		"title": "Shuffle Crescent Lake's Shops",
+		"screenshot": "shuffleCresentLakeShops.png",
+		"description": "Shuffles shop locations among buildings in Crescent Lake."
+	},
+	{
+		"Id": "shuffleGaiaShopsCheckBox",
+		"title": "Shuffle Gaia's Shops",
+		"screenshot": "shuffleGaiaShops.png",
+		"description": "Shuffles shop locations among buildings in Gaia."
+	},
+	{
+		"Id": "shuffleOnracShopsCheckBox",
+		"title": "Shuffle Onrac's Shops",
+		"screenshot": "shuffleOnracShops.png",
+		"description": "Shuffles shop locations among buildings in Onrac."
+	},
+	{
+		"Id": "shuffleLefeinShopsCheckBox",
+		"title": "Shuffle Lefein's Shops",
+		"screenshot": "shuffleLefeinShops.png",
+		"description": "Shuffles shop locations among buildings in Lefein."
+	},
+	{
 		"Id": "shufflePravokaShopsCheckBox",
-		"title": "Shuffle Pravoka's Shop",
+		"title": "Shuffle Pravoka's Shops",
 		"screenshot": "shufflePravokaShopsCheckBox.png",
 		"description": "Shops in Pravoka are shuffled amongst all occupied and unoccupied buildings."
 	},

@@ -110,11 +110,11 @@ namespace FF1Lib
 			RandomVampireAttack((bool)flags.RandomVampAttack, (bool)flags.LefeinShops, (bool)flags.RandomVampAttackIncludesConeria, rng);
 			ShuffleConeria((bool)flags.ShuffleConeriaShops, AttackedTown == MapIndex.ConeriaTown, rng);
 			ShufflePravoka((bool)flags.ShufflePravokaShops, AttackedTown == MapIndex.Pravoka, rng);
-			ShuffleCresentLake((bool)flags.ShuffleCresentLakeShops, AttackedTown == MapIndex.CrescentLake, rng);
+			ShuffleCrescentLake((bool)flags.ShuffleCrescentLakeShops, AttackedTown == MapIndex.CrescentLake, rng);
 			ShuffleElfland((bool)flags.ShuffleElflandShops, AttackedTown == MapIndex.Elfland, rng);
 			ShuffleGaia((bool)flags.ShuffleGaiaShops, AttackedTown == MapIndex.Gaia, rng);
 			ShuffleLefein((bool)flags.ShuffleLefeinShops, AttackedTown == MapIndex.Lefein, rng);
-			ShuffleMelmond((bool)flags.ShuffleMelmondShops, AttackedTown == MapIndex.Melmond, rng);
+			ShuffleMelmond((bool)flags.ShuffleMelmondShops, (bool)flags.MelmondClinic, rng);
 			ShuffleOnrac((bool)flags.ShuffleOnracShops, AttackedTown == MapIndex.Onrac, rng);
 			EnableLefeinShortcut((bool)flags.LefeinShortcut);
 			EnableGaiaShortcut((bool)flags.GaiaShortcut);
@@ -543,9 +543,9 @@ namespace FF1Lib
 			}
 		}
 
-		private void ShuffleCresentLake(bool shufflecresentlakeshops, bool blightedCresentLake, MT19337 rng)
+		private void ShuffleCrescentLake(bool shufflecrescentlakeshops, bool blightedCrescentLake, MT19337 rng)
 		{
-			if (!shufflecresentlakeshops)
+			if (!shufflecrescentlakeshops)
 			{
 				return;
 			}
@@ -567,8 +567,8 @@ namespace FF1Lib
 				(11, 18),
 			];
 
-			// we can add the item shop and the clinic and a few more potential locations if cresentlake hasn't been attacked by vampire
-			if (!blightedCresentLake)
+			// we can add the item shop and the clinic and a few more potential locations if crescentlake hasn't been attacked by vampire
+			if (!blightedCrescentLake)
 			{
 				shopTiles.Add((0x20, 122)); // Item Shop
 				shopTiles.Add((0x1A, 101)); // Clinic
