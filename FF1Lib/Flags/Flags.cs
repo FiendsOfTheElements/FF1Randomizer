@@ -301,7 +301,15 @@ namespace FF1Lib
 		public bool? ArmorResistsDamageTileDamage { get; set; } = false;
 
 		public bool? MoveGaiaItemShop { get; set; } = false;
-		public bool? ShufflePravokaShops { get; set; } = false;
+		public bool? MoveGaiaClinic { get; set; } = false;
+		public TownShopShuffleMode ShuffleConeriaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShufflePravokaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleElflandShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleMelmondShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleCrescentLakeShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleGaiaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleOnracShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleLefeinShops { get; set; } = TownShopShuffleMode.None;
 		public bool? FlipDungeons { get; set; } = false;
 		public bool? VerticallyFlipDungeons { get; set; } = false;
 		public bool SpookyFlag { get; set; } = false;

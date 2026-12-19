@@ -208,6 +208,11 @@ public partial class FF1Rom : NesRom
 		// Maps
 		GeneralMapHacks(flags, Overworld, Maps, ZoneFormations, TileSetsData, rng);
 		Maps.Update(ZoneFormations, rng);
+		foreach (var shop in ShopData.Shops)
+		{
+			if (Maps.ShuffledShopLocations.TryGetValue(shop.TileId, out var town))
+				shop.MoveToTown(town);
+		}
 		if (flags.NoOverworld) await this.Progress("Linking NoOverworld's Map", 1);
 		NoOverworld(Overworld.DecompressedMap, Maps, Teleporters, TileSetsData, TalkRoutines, Dialogues, NpcData, flags, rng);
 		UpdateToFR(Maps, Teleporters, TileSetsData, flags, rng);
