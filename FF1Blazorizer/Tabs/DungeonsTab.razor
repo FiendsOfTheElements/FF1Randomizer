@@ -56,14 +56,15 @@
 		<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="randomVampAttackIncludesConeriaCheckBox" IsEnabled="@(Flags.RandomVampAttack != false)" @bind-Value="Flags.RandomVampAttackIncludesConeria">Include Coneria</TriStateCheckBox>
 		<div class="checkbox-cell"></div>
 		<h4>Shuffle Shop Locations</h4>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleConeriaShopsCheckBox" @bind-Value="Flags.ShuffleConeriaShops">Shuffle Coneria's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shufflePravokaShopsCheckBox" @bind-Value="Flags.ShufflePravokaShops">Shuffle Pravoka's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleElflandShopsCheckBox" @bind-Value="Flags.ShuffleElflandShops">Shuffle Elfland's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleMelmondShopsCheckBox" @bind-Value="Flags.ShuffleMelmondShops">Shuffle Melmond's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleCrescentLakeShopsCheckBox" @bind-Value="Flags.ShuffleCrescentLakeShops">Shuffle Crescent Lake's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleGaiaShopsCheckBox" @bind-Value="Flags.ShuffleGaiaShops">Shuffle Gaia's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleOnracShopsCheckBox" @bind-Value="Flags.ShuffleOnracShops">Shuffle Onrac's Shops</TriStateCheckBox>
-		<TriStateCheckBox UpdateAction="@UpdateAction" Id="shuffleLefeinShopsCheckBox" @bind-Value="Flags.ShuffleLefeinShops">Shuffle Lefein's Shops</TriStateCheckBox>
+		<p>Local keeps shops in town. Global shares shops and buildings among all Global towns, so each town can gain or lose shops.</p>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleConeriaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleConeriaShops">Coneria</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shufflePravokaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShufflePravokaShops">Pravoka</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleElflandShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleElflandShops">Elfland</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleMelmondShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleMelmondShops">Melmond</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleCrescentLakeShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleCrescentLakeShops">Crescent Lake</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleGaiaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleGaiaShops">Gaia</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleOnracShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleOnracShops">Onrac</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleLefeinShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleLefeinShops">Lefein</EnumDropDown>
 	</div>
 		<div class="clear-it"></div>
 		}
