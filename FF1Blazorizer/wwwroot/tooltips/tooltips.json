@@ -1025,7 +1025,7 @@
 	{
 		"Id": "shuffleCrescentLakeShopsCheckBox",
 		"title": "Shuffle Crescent Lake's Shops",
-		"screenshot": "shuffleCresentLakeShops.png",
+		"screenshot": "shuffleCrescentLakeShops.png",
 		"description": "Shuffles shop locations among buildings in Crescent Lake."
 	},
 	{
