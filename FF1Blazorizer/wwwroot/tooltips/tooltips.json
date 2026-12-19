@@ -2798,11 +2798,13 @@
 	{
 		"Id": "throwDropDown",
 		"title": "Throw",
+		"screenshot": "throwDropDown.png",
 		"description": "Off: Vanilla behavior\nBlursing: Adds a Throw blursing.\nNinja only: Always add the Throw command to the Ninja.\n\nThrowing a weapon removes it from your inventory. It always hits and crits, dealing (Hits × 2 × Weapon Attack) plus any matching type/element bonus once, ignoring Strength and enemy Absorb."
 	},
 	{
 		"Id": "dragoonCheckBox",
 		"title": "Dragoon",
+		"screenshot": "dragoonCheckBox.png",
 		"description": "Adds a Dragoon blursing. This gives the character the JUMP command in battle.\n\nJumping always hits and crits on landing, dealing (Hits × 2 × Base Damage) minus enemy Absorb, where Base Damage includes Strength, Weapon Attack, and any matching type/element bonus."
 	}
 ]
