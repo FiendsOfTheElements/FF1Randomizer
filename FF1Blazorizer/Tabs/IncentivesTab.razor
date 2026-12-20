@@ -139,14 +139,14 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="incentivizeFetchItemsCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.NPCItems != false) || (Flags.NPCFetchItems != false) || (Flags.ChestsKeyItems != false)))"
 				Value="@(Flags.Archipelago | Flags.IncentivizeFetchItems)" ValueChanged="@(value => Flags.IncentivizeFetchItems = value)">Other Quest Items</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" DisableTooltip Id="incentivizeAirshipCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.ChestsKeyItems != false) && (Flags.NoFloater == false) && (Flags.FreeAirship != true)))"
-				Value="@(Flags.Archipelago | Flags.IncentivizeAirship)" ValueChanged="@(value => Flags.IncentivizeAirship = value)">Floater</TriStateCheckBox>
+				Value="@(Flags.Archipelago ? !Flags.IsFloaterRemoved : Flags.IncentivizeAirship)" ValueChanged="@(value => Flags.IncentivizeAirship = value)">Floater</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" DisableTooltip Id="incentivizeCanoeItemCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.NPCItems != false) && (Flags.FreeCanoe != true)))"
-				Value="@(Flags.Archipelago | Flags.IncentivizeCanoeItem)" ValueChanged="@(value => Flags.IncentivizeCanoeItem = value)">Canoe</TriStateCheckBox>
+				Value="@(Flags.Archipelago ? !Flags.IsCanoeFree : Flags.IncentivizeCanoeItem)" ValueChanged="@(value => Flags.IncentivizeCanoeItem = value)">Canoe</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="incentivizeShipAndCanalCheckBox" IsEnabled="@(!Flags.Archipelago && (((Flags.NPCFetchItems != false) || (Flags.NPCItems != false)) && (Flags.FreeCanal != true || Flags.FreeShip != true)))"
-				Value="@(Flags.Archipelago | Flags.IncentivizeShipAndCanal)" ValueChanged="@(value => Flags.IncentivizeShipAndCanal = value)">Ship &amp; Canal</TriStateCheckBox>
+				Value="@(Flags.Archipelago ? !Flags.IsShipFree | Flags.IsCanalAvailable : Flags.IncentivizeShipAndCanal)" ValueChanged="@(value => Flags.IncentivizeShipAndCanal = value)">Ship &amp; Canal</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="incentivizeBridgeCheckBox" IsEnabled="@((Flags.NPCItems != false) && (Flags.FreeBridge != true))" @bind-Value="Flags.IncentivizeBridgeItem">Bridge</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" DisableTooltip Id="incentivizeTailCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.ChestsKeyItems != false) && (Flags.NoTail != true) && (Flags.FreeTail != true)))"
-				Value="@(Flags.Archipelago | Flags.IncentivizeTail)" ValueChanged="@(value => Flags.IncentivizeTail = value)">Tail</TriStateCheckBox>
+				Value="@(Flags.Archipelago ? Flags.IsTailAvailable : Flags.IncentivizeTail)" ValueChanged="@(value => Flags.IncentivizeTail = value)">Tail</TriStateCheckBox>
 			@if (Flags.ShardHunt)
 			{
 				<CheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="true">Shards (@Flags.IncentivizedShardCount)</CheckBox>

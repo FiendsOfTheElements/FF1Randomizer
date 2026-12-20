@@ -87,6 +87,8 @@ namespace FF1Lib
 		public bool? IsBridgeFree => FreeBridge | NoOverworld | DesertOfDeath;
 		public bool? IsCanalFree => (FreeCanal & !NoOverworld) | DesertOfDeath;
 		public bool? IsFloaterRemoved => ((NoFloater|IsAirshipFree) & !NoOverworld) | DesertOfDeath;
+		public bool? IsCanalAvailable => !IsCanalFree & !NoOverworld;
+		public bool? IsTailAvailable => !FreeTail & !NoTail;
 		public bool? IncentivizeBridge => NPCItems & IncentivizeBridgeItem & !IsBridgeFree & !NoOverworld;
 		public bool? IncentivizeCanoe => NPCItems & IncentivizeCanoeItem & !FreeCanoe & !DesertOfDeath;
 		public bool? IncentivizeLute => NPCItems & !FreeLute & IncentivizeMainItems;
@@ -94,9 +96,9 @@ namespace FF1Lib
 		public bool? IncentivizeRod => NPCItems & !FreeRod & IncentivizeMainItems ;
 		public bool? IncentivizeCube => NPCItems & IncentivizeMainItems;
 		public bool? IncentivizeFloater => !IsAirshipFree & !IsFloaterRemoved & IncentivizeAirship;
-		public bool? IncentivizePromotion => !FreeTail & !NoTail & IncentivizeTail;
+		public bool? IncentivizePromotion => IsTailAvailable & IncentivizeTail;
 
-		public bool? IncentivizeCanal => NPCFetchItems & IncentivizeShipAndCanal & !IsCanalFree & !NoOverworld;
+		public bool? IncentivizeCanal => NPCFetchItems & IncentivizeShipAndCanal & IsCanalAvailable;
 		public bool? IncentivizeCrystal => NPCFetchItems & IncentivizeFetchItems;
 		public bool? IncentivizeHerb => NPCFetchItems & IncentivizeFetchItems;
 		public bool? IncentivizeKey => NPCFetchItems & IncentivizeMainItems;
@@ -105,34 +107,34 @@ namespace FF1Lib
 
 		public bool? IncentivizeAdamant => IncentivizeFetchItems;
 
-		// AP includes every quest item except Bridge, regardless of the saved incentive settings.
+		// AP includes every available quest item except Bridge, regardless of the saved incentive settings.
 		private (string Name, string Icon, bool? Enabled)[] ItemIncentives =>
 		[
 			("Adamant", "", Archipelago | IncentivizeAdamant),
 			("Bridge", "", IncentivizeBridge),
 			("Bottle", "", Archipelago | IncentivizeBottle),
-			("Canal", "", Archipelago | IncentivizeCanal),
-			("Canoe", "", Archipelago | IncentivizeCanoe),
+			("Canal", "", Archipelago ? IsCanalAvailable : IncentivizeCanal),
+			("Canoe", "", Archipelago ? !IsCanoeFree : IncentivizeCanoe),
 			("Chime", "", Archipelago | IncentivizeChime),
 			("Cloth", "", IncentivizeBad),
 			("Crown", "", Archipelago | IncentivizeCrown),
 			("Crystal", "", Archipelago | IncentivizeCrystal),
 			("Cube", "", Archipelago | IncentivizeCube),
-			("Floater", "", Archipelago | IncentivizeFloater),
+			("Floater", "", Archipelago ? !IsFloaterRemoved : IncentivizeFloater),
 			("Herb", "", Archipelago | IncentivizeHerb),
 			("Key", "", Archipelago | IncentivizeKey),
-			("Lute", "", Archipelago | IncentivizeLute),
+			("Lute", "", Archipelago ? !FreeLute : IncentivizeLute),
 			("Oxyale", "", Archipelago | IncentivizeOxyale),
-			("Rod", "", Archipelago | IncentivizeRod),
+			("Rod", "", Archipelago ? !FreeRod : IncentivizeRod),
 			("Ruby", "", Archipelago | IncentivizeRuby),
-			("Ship", "", Archipelago | IncentivizeShip),
+			("Ship", "", Archipelago ? !IsShipFree : IncentivizeShip),
 			("Slab", "", Archipelago | IncentivizeSlab),
-			("Tail", "", Archipelago | IncentivizePromotion),
+			("Tail", "", Archipelago ? IsTailAvailable : IncentivizePromotion),
 			("Tnt", "", Archipelago | IncentivizeTnt),
 			("Masmune", "\U0001F5E1", IncentivizeMasamune & !NoMasamune),
 			("Katana", "\U0001F5E1", IncentivizeKatana),
 			("Vorpal", "\U0001F5E1", IncentivizeVorpal),
-			("XCalber", "\U0001F5E1", IncentivizeXcalber),
+			("XCalber", "\U0001F5E1", IncentivizeXcalber & !NoXcalber),
 			("Defense", "\U0001F5E1", IncentivizeDefCastWeapon),
 			("Mage", "\U0001F9D9", IncentivizeOtherCastWeapon),
 			("Thor", "\U0001F528", IncentivizeOffCastWeapon),
