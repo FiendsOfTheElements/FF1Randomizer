@@ -275,6 +275,7 @@ StandardSprites:
 	CPY #$E1
 	BCS DrawDone
 FindDigits:
+	JSR SelectCounterPalette
 	; Find both first significant digits, always drawing the units.
 	LDX #4
 SkipStepZeros:
@@ -309,7 +310,7 @@ DrawDigit:
 	CLC
 	ADC $6FFD
 	STA $0201,Y
-	LDA #0
+	LDA $12
 	STA $0202,Y
 	LDA tmp
 	STA $0203,Y
@@ -329,5 +330,43 @@ NextDigit:
 	BNE DrawDigit
 	STY sprindex
 DrawDone:
+	RTS
+
+; Compare opaque slots 3 (digits) and 1 (backing) in each sprite
+; palette. Keep the first strong pair, or the largest luma difference.
+SelectCounterPalette:
+	TYA
+	PHA
+	LDX #0
+	STX tmp
+	STX $11
+CheckPalette:
+	LDY $03D3,X
+	LDA $A480,Y
+	LDY $03D1,X
+	SEC
+	SBC $A480,Y
+	BCC NextPalette
+	CMP $11
+	BCC NextPalette
+	BEQ NextPalette
+	STX tmp
+	STA $11
+	CMP #160
+	BCS PaletteDone
+NextPalette:
+	TXA
+	CLC
+	ADC #4
+	TAX
+	CPX #16
+	BNE CheckPalette
+PaletteDone:
+	LDA tmp
+	LSR A
+	LSR A
+	STA $12
+	PLA
+	TAY
 	RTS
 .assert * <= $A400, error, "Map counter overlaps its tables"
