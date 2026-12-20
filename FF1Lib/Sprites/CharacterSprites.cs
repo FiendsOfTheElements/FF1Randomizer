@@ -34,9 +34,12 @@ namespace FF1Lib
 		const int MAPMAN_SIDE1 = 1;
 		const int MAPMAN_SIDE2 = 2;
 
-        bool makeMapmanPalette(List<Rgba32> colors, Rgba32[] NESpalette,
+		private static byte CounterLuma(Rgba32 c) =>
+			(byte)((299 * c.R + 587 * c.G + 114 * c.B) / 1000);
+
+		bool makeMapmanPalette(List<Rgba32> colors, Rgba32[] NESpalette,
 				 out List<byte> pal,
-				 out Dictionary<Rgba32, byte> toIndex)
+				 out Dictionary<Rgba32, byte> toIndex, bool counterPalette = false)
 		{
 			pal = new List<byte>();
 			toIndex = new Dictionary<Rgba32, byte>();
@@ -54,12 +57,33 @@ namespace FF1Lib
 				int idx = pal.IndexOf(selected);
 				if (idx == -1)
 				{
-					// add 1 everything is going to get shifted
-					// when the tranparent entry is added
-					idx = pal.Count + 1;
+					idx = pal.Count;
 					pal.Add(selected);
 				}
-				toIndex[colors[i]] = (byte)idx;
+				// Slot zero is reserved for transparency, even for repeated NES colors.
+				toIndex[colors[i]] = (byte)(idx + 1);
+			}
+
+			// The counter shares the head palette. Put the darkest and lightest
+			// opaque colors at 1 and 3, remapping the sprite pixels along with them.
+			if (counterPalette && pal.Count <= 3)
+			{
+				var ordered = pal.OrderBy(i => CounterLuma(NESpalette[i])).ToList();
+				while (ordered.Count < 2)
+					ordered.Insert(0, 0x0F);
+				if (ordered.Count == 2)
+				{
+					// Use the spare slot for whichever endpoint adds more contrast.
+					if (CounterLuma(NESpalette[ordered[0]]) + CounterLuma(NESpalette[ordered[1]]) < 255)
+						ordered.Add(0x30);
+					else
+						ordered.Insert(0, 0x0F);
+				}
+
+				foreach (var (color, index) in toIndex)
+					if (index != 0)
+						toIndex[color] = (byte)(ordered.IndexOf(pal[index - 1]) + 1);
+				pal = ordered;
 			}
 
 			// insert the transparent entry.
@@ -221,7 +245,7 @@ namespace FF1Lib
 
 			List<byte> headPal;
 			Dictionary<Rgba32, byte> headIndex;
-			if (!makeMapmanPalette(headColors, NESpalette, out headPal, out headIndex))
+			if (!makeMapmanPalette(headColors, NESpalette, out headPal, out headIndex, counterPalette: true))
 			{
 				await this.Progress($"WARNING: Failed importing top half of mapman for {ClassNames[cur_class]}, too many unique colors (limit 3 unique colors + magenta for transparent):");
 				for (int i = 1; i < headPal.Count; i++)
@@ -892,7 +916,7 @@ namespace FF1Lib
 
 			List<byte> headPal;
 			Dictionary<Rgba32, byte> headIndex;
-			if (!makeMapmanPalette(headColors, NESpalette, out headPal, out headIndex))
+			if (!makeMapmanPalette(headColors, NESpalette, out headPal, out headIndex, counterPalette: true))
 			{
 				Console.WriteLine($"WARNING: Failed importing top half of mapman for {ClassNames[cur_class]}, too many unique colors (limit 3 unique colors + magenta for transparent):");
 				for (int i = 1; i < headPal.Count; i++)

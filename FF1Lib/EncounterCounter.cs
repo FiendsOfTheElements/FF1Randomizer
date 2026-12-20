@@ -202,6 +202,7 @@ public partial class FF1Rom
 			CPY #$E1
 			BCS DrawDone
 		FindDigits:
+			JSR SelectCounterPalette
 			; Find both first significant digits, always drawing the units.
 			LDX #4
 		SkipStepZeros:
@@ -236,7 +237,7 @@ public partial class FF1Rom
 			CLC
 			ADC $6FFD
 			STA $0201,Y
-			LDA #0
+			LDA $12
 			STA $0202,Y
 			LDA tmp
 			STA $0203,Y
@@ -256,6 +257,44 @@ public partial class FF1Rom
 			BNE DrawDigit
 			STY sprindex
 		DrawDone:
+			RTS
+
+		; Compare opaque slots 3 (digits) and 1 (backing) in each sprite
+		; palette. Keep the first strong pair, or the largest luma difference.
+		SelectCounterPalette:
+			TYA
+			PHA
+			LDX #0
+			STX tmp
+			STX $11
+		CheckPalette:
+			LDY $03D3,X
+			LDA $A480,Y
+			LDY $03D1,X
+			SEC
+			SBC $A480,Y
+			BCC NextPalette
+			CMP $11
+			BCC NextPalette
+			BEQ NextPalette
+			STX tmp
+			STA $11
+			CMP #160
+			BCS PaletteDone
+		NextPalette:
+			TXA
+			CLC
+			ADC #4
+			TAX
+			CPX #16
+			BNE CheckPalette
+		PaletteDone:
+			LDA tmp
+			LSR A
+			LSR A
+			STA $12
+			PLA
+			TAY
 			RTS
 		""");
 	}
@@ -284,7 +323,10 @@ public partial class FF1Rom
 			PutInBank(0x0F, 0xA440 + map, replacement);
 		}
 
-		// Five rows of four pixels, with a dark backing in mapman palette 0.
+		// Luma for each NES color, indexed by the live sprite palettes.
+		PutInBank(0x0F, 0xA480, NESpalette.Select(CounterLuma).ToArray());
+
+		// Five rows of four pixels, with color 3 on a color 1 backing.
 		string[] glyphs = { "69996", "26227", "E168F", "E161E", "99F11", "F8E1E",
 			"68E96", "F1244", "69696", "69716", "06060" };
 		for (int i = 0; i < glyphs.Length; i++)
