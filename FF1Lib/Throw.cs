@@ -18,6 +18,7 @@ namespace FF1Lib
 		/* Bank 0C / 1F addresses read or patched by EnableThrow. */
 		const int TypeBonusAddress = 0xA6F5;
 		const int BattleCursorPositions = 0x9F75;
+		const ushort ThrowFlushHook = 0x94C3;
 		const int CommandFlushWait = 0xF710;
 		const int CommandFlushVanilla = 0xF718;
 		const int CommandBoxMagicY = 0xFA27;
@@ -111,10 +112,12 @@ namespace FF1Lib
 			PutInBank(0x0C, 0x9A37, Blob.FromHex("4C0E9D"));
 
 			/* DrawCommandBox flush goes through Throw_AddCommand so THROW is in that same flush.
+			 * Use the old command dispatch space after the $94B8 jump and before lut_BattleSubMenu
+			 * at $94DE. The gap before magic's Cursor_Left at $9CF0 is one byte too short.
 			 * $F710 is the flush when RUN has been replaced with WAIT; otherwise $F718. */
-			PutInBank(0x0C, 0x9CE6, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x800F, false))));
+			PutInBank(0x0C, ThrowFlushHook, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x800F, false))));
 			int commandFlush = GetByteFromBank(0x1F, CommandFlushWait) == 0x4C ? CommandFlushWait : CommandFlushVanilla;
-			PutInBank(0x1F, commandFlush, Blob.FromHex("4CE69C"));
+			PutInBank(0x1F, commandFlush, new byte[] { 0x4C, (byte)(ThrowFlushHook & 0xFF), (byte)(ThrowFlushHook >> 8) });
 
 			/* A on the command menu, the physical-attack entry, and the walk-forward swing.
 			 * Throw_MenuA accepts THROW; Throw_AttackEntry applies the thrown weapon then

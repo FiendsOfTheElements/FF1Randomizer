@@ -13,12 +13,12 @@
 	JMP $9D0E
 ; 4C0E9D
 
-; Bank 1F: DrawCommandBox flush redirects through Throw_AddCommand ($0C:9CE6)
+; Bank 1F: DrawCommandBox flush redirects through Throw_AddCommand ($0C:94C3)
 ; so THROW is included in the same flush.
 ; $F710 when RUN has been replaced with WAIT; otherwise $F718.
 [$F710 or $F718 :: 0x7F710 or 0x7F718]
-	JMP $9CE6
-; 4CE69C
+	JMP $94C3
+; 4CC394
 
 ; Bank 0C: choosing FIGHT clears X so bit 7 of the effect byte is not set,
 ; then jumps to the stub at $ADC1 to record a normal attack command.

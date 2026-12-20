@@ -118,17 +118,17 @@ ROM: 30000-33FFF
 0C   93D4-93D6    Allow strike first and surprise
 0C   942C-9439    Set RNG
 0C   9455-9458    Modify Battle Logic Loop
-0C   94B8-94C1    Throw command menu trampoline
+0C   94B8-94C2    Throw command menu trampoline
+0C   94C3-94CD    Throw appends its label before the command box flush
 0C   94F0-94F4    Throw fight command clears X and jumps to ADC1
 0C   95EC-9660    Write Drink Box Menu
 0C   96E7-96F0    Castable Item Targeting
 0C   97C7-97CA    Set RNG
 0C   97CA-97D4    Controller Patch
 0C   9910-991C    Better Battle Sprite
-0C   9A2C-9A35    Throw command cursor trampoline
+0C   9A2C-9A36    Throw command cursor trampoline
 0C   9A37-9A39    Throw enters the command menu
 0C   9C9E-9CE5    Battle Magic Menu Wrapping
-0C   9CE6-9CEF    Throw appends its label before the command box flush
 0C   9E70-9E7B    Throw walk trampoline
 0C   9FE7-9FF7    ExtConsumables Write Cursor Position
 0C   A03C-????    Palette per class in battle (redundant, but needed)
