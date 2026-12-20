@@ -24,10 +24,27 @@ namespace FF1Lib
 		Range16_36,
 	}
 
+	internal static class ShardCountExtensions
+	{
+		public static (int Min, int Max) GoalRange(this ShardCount count) => count switch
+		{
+			ShardCount.Count16 => (16, 16),
+			ShardCount.Count20 => (20, 20),
+			ShardCount.Count24 => (24, 24),
+			ShardCount.Count28 => (28, 28),
+			ShardCount.Count32 => (32, 32),
+			ShardCount.Count36 => (36, 36),
+			ShardCount.Range16_24 => (16, 24),
+			ShardCount.Range24_32 => (24, 32),
+			ShardCount.Range16_36 => (16, 36),
+			_ => (16, 16)
+		};
+	}
+
 	public partial class FF1Rom : NesRom
 	{
 		// the following global variables are used by the tracker to indicate Go Mode
-		// how many orbs or shards needed? 
+		// how many orbs or shards needed?
 		int OrbShardGoal = 4;
 
 		// true only if "specific" orbs required below
@@ -49,7 +66,7 @@ namespace FF1Lib
 			}
 		}
 
-		private const int TotalOrbsToInsert = 32;
+		internal const int ShardPoolSize = 32;
 
 		private static readonly List<string> ShardNames = new List<string>
 		{
@@ -78,18 +95,8 @@ namespace FF1Lib
 
 		public void EnableShardHunt(MT19337 rng, TalkRoutines talkroutines, DialogueData dialogues, ShardCount count, bool RandomShardNames, bool skipFlavorText, bool LegacyShardDisplay, MT19337 funRngSeed)
 		{
-			int goal = 16;
-			switch (count) {
-				case ShardCount.Count16: goal = 16; break;
-				case ShardCount.Count20: goal = 20; break;
-				case ShardCount.Count24: goal = 24; break;
-				case ShardCount.Count28: goal = 28; break;
-				case ShardCount.Count32: goal = 32; break;
-				case ShardCount.Count36: goal = 36; break;
-				case ShardCount.Range16_24: goal = rng.Between(16, 24); break;
-				case ShardCount.Range24_32: goal = rng.Between(24, 32); break;
-				case ShardCount.Range16_36: goal = rng.Between(16, 36); break;
-			}
+			var (min, max) = count.GoalRange();
+			int goal = min == max ? min : rng.Between(min, max);
 			OrbShardGoal = goal;
 
 			string shardName = "SHARD";
@@ -101,7 +108,7 @@ namespace FF1Lib
 
 			//addShardIcon(0xD, 0xB760);
 			// change orb box dimensions
-			PutInBank(0x0E,0xBAA2,Blob.FromHex("01010A09"));
+			PutInBank(0x0E, 0xBAA2, Blob.FromHex("01010A09"));
 			if (LegacyShardDisplay)
 			{
 				int ppu = 0x2043;
@@ -112,24 +119,24 @@ namespace FF1Lib
 			}
 			else
 			{
-				byte[] ShardGoal = [(byte)goal, (byte)(goal/10 + 0x80), (byte)(goal%10 + 0x80)];
+				byte[] ShardGoal = [(byte)goal, (byte)(goal / 10 + 0x80), (byte)(goal % 10 + 0x80)];
 				// New shard display
-				
-				PutInBank(0x0E,0xB8A5,Blob.FromHex("A9AE48A9C248A91B4C03FEEAEAEAEAEAEAEA"));
-				PutInBank(0x1B,0xAEC0,ShardGoal);
-				PutInBank(0x1B,0xAEC3,Blob.FromHex("AD0220A9238D0620A9C98D0620A5178D0720A200A9639D106EE8A000AD3560C90AB00CA9FF9D106EE8AD35604C03AFC838E90AC90AB0F8489809809D106EE86809809D106EE8A97A9D106EE8ADC1AE9D106EE8ADC2AE9D106EA903853AA902853B20ABDCA200A9068510BD106EAC0220A4558C0620A4548C06208D0720E8E654C610D0E6A93FAC0220A0238C0620A0C08C06208D0720AD3560CDC0AE9012A9CFAC0220A0238C0620A0C18C06208D0720A90E4C03FE"));
+
+				PutInBank(0x0E, 0xB8A5, Blob.FromHex("A9AE48A9C248A91B4C03FEEAEAEAEAEAEAEA"));
+				PutInBank(0x1B, 0xAEC0, ShardGoal);
+				PutInBank(0x1B, 0xAEC3, Blob.FromHex("AD0220A9238D0620A9C98D0620A5178D0720A200A9639D106EE8A000AD3560C90AB00CA9FF9D106EE8AD35604C03AFC838E90AC90AB0F8489809809D106EE86809809D106EE8A97A9D106EE8ADC1AE9D106EE8ADC2AE9D106EA903853AA902853B20ABDCA200A9068510BD106EAC0220A4558C0620A4548C06208D0720E8E654C610D0E6A93FAC0220A0238C0620A0C08C06208D0720AD3560CDC0AE9012A9CFAC0220A0238C0620A0C18C06208D0720A90E4C03FE"));
 
 			}
 
 			// Black Orb Override to check for shards rather than ORBs.
-			BlackOrbChecksShardsCountFor(goal,talkroutines);
+			BlackOrbChecksShardsCountFor(goal, talkroutines);
 
 			dialogues[0x21] = $"The {shardName}S coalesce to\nrestore the Black ORB.\n\nBrave Light Warriors....\nDestroy the Evil within!"; // Black Orb Text
 
 			// A little narrative overhaul, skip if something else updated the text
 			// We assume that it has stronger narrative importance than shards only
 			if (!skipFlavorText)
-			{ 
+			{
 				Blob intro = FF1Text.TextToStory(new string[]
 				{
 					"The Time Loop has reopened!", "",
@@ -183,7 +190,7 @@ namespace FF1Lib
 				case 3: goal = 3; break;
 				case 2: goal = 2; break;
 				case 1: goal = 1; break;
-				case 0: goal = 0;  break; 
+				case 0: goal = 0; break;
 				case 5:
 					if (mode == OrbsRequiredMode.Any || mode == OrbsRequiredMode.Random)
 					{
@@ -191,7 +198,7 @@ namespace FF1Lib
 					}
 					else
 					{
-						goal = new List<(int, int)>([(0,1),(1,4),(2,6),(3,4),(4,1)]).PickRandomItemWeighted(rng);
+						goal = new List<(int, int)>([(0, 1), (1, 4), (2, 6), (3, 4), (4, 1)]).PickRandomItemWeighted(rng);
 					}
 					break;
 			}
@@ -208,7 +215,8 @@ namespace FF1Lib
 			if (goal == 1)
 			{
 				orbIntro = "The ORB now covers";
-			} else if (goal == 0)
+			}
+			else if (goal == 0)
 			{
 				orbIntro = "You now approach";
 			}
@@ -225,7 +233,7 @@ namespace FF1Lib
 				// use it as a requirement for indicating Go Mode in the in-game tracker.
 				talkroutines.Replace(TalkScripts.Talk_BlackOrb, Blob.FromHex($"A0CA207F9018AD31606D32606D33606D3460C9{goal:X2}900A209690E67DE67DA57160A57260"));
 
-				
+
 				// make portal under Black Orb walkable
 				Remove4OrbRequirementForToFRPortal();
 
@@ -241,7 +249,9 @@ namespace FF1Lib
 					}
 					updatedBlackOrbDialogue.Add(0x22, $"The black ORB\nwhispers ominously..\nBring me {total}.");
 				}
-			} else {
+			}
+			else
+			{
 				// Orb Requirement is Random 3, Random 2, or Random 1, or all 4
 
 				List<String> orbsNeeded = BlackOrbRequiresSpecificOrbs(rng, goal, talkroutines);
@@ -259,14 +269,18 @@ namespace FF1Lib
 							if (i < orbsNeeded.Count - 1)
 							{
 								hintLine2 += orbsNeeded[i].ToUpper();
-								if (orbsNeeded.Count >= 3) { hintLine2 += ", "; } else { hintLine2 += " "; };
+								if (orbsNeeded.Count >= 3) { hintLine2 += ", "; } else { hintLine2 += " "; }
+								;
 								if (orbsNeeded.Count == 4 && i == 1) hintLine2 += "\n";
-							} else
+							}
+							else
 							{
 								hintLine2 += "and " + orbsNeeded[i].ToUpper() + ".";
 							}
 						}
-					} else {
+					}
+					else
+					{
 						hintLine1 = "swirls with the";
 						hintLine2 = "color of " + orbsNeeded[0].ToUpper() + ".";
 					}
@@ -288,7 +302,7 @@ namespace FF1Lib
 
 		private List<String> BlackOrbRequiresSpecificOrbs(MT19337 rng, int goal, TalkRoutines talkroutines)
 		{
-			List<String> availableOrbs = new List<String> {	"earth", "fire", "water", "air" };
+			List<String> availableOrbs = new List<String> { "earth", "fire", "water", "air" };
 			List<String> requiredOrbs = new List<String>();
 
 			// choose X random orbs for goal
@@ -317,7 +331,7 @@ namespace FF1Lib
 			for (int i = 0; i < 4; i++) // substituting 4 comparisons
 			{
 				string orbName = requiredOrbs[0];
-				switch(orbName)
+				switch (orbName)
 				{
 					case "earth":
 						asm.Append("31602D"); // 6031 AND
@@ -342,11 +356,11 @@ namespace FF1Lib
 				}
 			}
 			asm.Remove(asm.Length - 2, 2); // removes unneeded trailing "2D" from appends above
-			// asm.Append("F00CA0CA209690E67DE67DA57160A57260"); // trailing asm from original talkroutine
-			// adds a set game event flag when talking to black orb without required orbs, similar to above.
+										   // asm.Append("F00CA0CA209690E67DE67DA57160A57260"); // trailing asm from original talkroutine
+										   // adds a set game event flag when talking to black orb without required orbs, similar to above.
 			asm.Append("F00A209690E67DE67DA57160A57260"); // trailing asm from original talkroutine
 			talkroutines.Replace(TalkScripts.Talk_BlackOrb, Blob.FromHex(asm.ToString()));
-			
+
 
 			// make portal under Black Orb walkable
 			Remove4OrbRequirementForToFRPortal();
