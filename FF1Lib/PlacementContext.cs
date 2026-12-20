@@ -480,7 +480,7 @@ namespace FF1Lib
 			// Add Shards
 			if (flags.ShardHunt)
 			{
-				Shards = Enumerable.Repeat(Item.Shard, 32);
+				Shards = Enumerable.Repeat(Item.Shard, FF1Rom.ShardPoolSize);
 
 				for (int i = 0; i < 32; i++)
 				{
