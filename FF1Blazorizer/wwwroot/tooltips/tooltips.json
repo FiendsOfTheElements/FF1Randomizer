@@ -2392,7 +2392,37 @@
 		"Id": "enableArchipelagoEquipment",
 		"title": "Add Equipment",
 		"screenshot": "archipelagoEquipment.png",
-		"description": "Add equipment to the common treasure pool."
+		"description": "Add equipment to the common treasure pool based on the selected options."
+	},
+	{
+		"Id": "enableArchipelagoCommonEquipment",
+		"title": "Add Common Equipment",
+		"screenshot": null,
+		"description": "Add common equipment to the common treasure pool."
+	},
+	{
+		"Id": "enableArchipelagoRareEquipment",
+		"title": "Add Rare Equipment",
+		"screenshot": null,
+		"description": "Add rare equipment to the common treasure pool."
+	},
+	{
+		"Id": "enableArchipelagoLegendaryEquipment",
+		"title": "Add Legendary Equipment",
+		"screenshot": null,
+		"description": "Add legendary equipment to the common treasure pool."
+	},
+	{
+		"Id": "enableArchipelagoCasterEquipment",
+		"title": "Add Caster Equipment",
+		"screenshot": null,
+		"description": "Add caster equipment to the common treasure pool."
+	},
+	{
+		"Id": "enableArchipelagoIncentiveEquipment",
+		"title": "Add Incentive Equipment",
+		"screenshot": null,
+		"description": "Add incentivized equipment to the common treasure pool."
 	},
 	{
 		"Id": "procGenEarth1",

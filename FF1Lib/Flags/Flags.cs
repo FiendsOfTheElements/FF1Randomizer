@@ -67,10 +67,18 @@ namespace FF1Lib
 		public RibbonMode RibbonMode { get; set; } = RibbonMode.Vanilla;
 
 		public bool Archipelago { get; set; } = false;
-		public bool ArchipelagoGold { get; set; } = false;
-		public bool ArchipelagoConsumables { get; set; } = false;
-		public bool ArchipelagoShards { get; set; } = false;
+		public bool? ArchipelagoGold { get; set; } = false;
+		public bool? ArchipelagoConsumables { get; set; } = false;
+		public bool? ArchipelagoShards { get; set; } = false;
+		/* legacy Archipelago equipment option
 		public ArchipelagoEquipment ArchipelagoEquipment { get; set; } = ArchipelagoEquipment.None;
+		*/
+		public bool? ArchipelagoEquipment { get; set; } = false;
+		public bool? ArchipelagoCommonEquipment { get; set; } = false;
+		public bool? ArchipelagoRareEquipment { get; set; } = false;
+		public bool? ArchipelagoLegendaryEquipment { get; set; } = false;
+		public bool? ArchipelagoCasterEquipment { get; set; } = false;
+		public bool? ArchipelagoIncentiveEquipment { get; set; } = false;
 
 		public ItemMagicMode ItemMagicMode { get; set; } = ItemMagicMode.Vanilla;
 		public ItemMagicPool ItemMagicPool { get; set; } = ItemMagicPool.All;
