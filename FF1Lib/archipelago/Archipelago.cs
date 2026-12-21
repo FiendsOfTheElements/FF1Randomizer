@@ -90,23 +90,23 @@ namespace FF1Lib
 					break;
 			} */
 
-			if ((bool)flags.ArchipelagoCommonEquipment) 
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCommonEquipment) 
 			{
 				AddCommonEquipment(kiPlacement, generatedPlacement);
 			}
-			if ((bool)flags.ArchipelagoRareEquipment)
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoRareEquipment)
 			{
 				AddRareEquipment(kiPlacement, generatedPlacement);
 			}
-			if ((bool)flags.ArchipelagoLegendaryEquipment)
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoLegendaryEquipment)
 			{
 				AddLegendaryEquipment(kiPlacement, generatedPlacement);
 			}
-			if ((bool)flags.ArchipelagoCasterEquipment)
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCasterEquipment)
 			{
 				AddCasterEquipment(kiPlacement, generatedPlacement);
 			}
-			if ((bool)flags.ArchipelagoIncentiveEquipment)
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoIncentiveEquipment)
 			{
 				AddIncentivizedEquipment(kiPlacement, generatedPlacement);
 			}
