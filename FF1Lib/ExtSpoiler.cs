@@ -47,14 +47,131 @@ namespace FF1Lib
 		{
 			WriteItemPlacementSpoiler();
 			WriteClassSpoiler();
+			WriteBlursingSpoiler();
+			WriteBossSpoiler();
+			WriteTrapTileSpoiler();
 			WriteWeaponSpoiler();
 			WriteArmorSpoiler();
 			WriteSpellSpoiler();
 			WriteShopSpoiler();
 			if (flags.GameMode != GameModes.DeepDungeon)
 			{
-				WriteV2Spoiler();
+				WriteLocationInfoSpoiler();
 			}
+		}
+
+		private void WriteBlursingSpoiler()
+		{
+			if (rom.ClassData.Blursings.Count == 0) return;
+
+			static string Compact(string[] effects)
+			{
+				if (effects.Length == 0) return "-";
+				var text = FF1Rom.ExpandEquipmentIcons(string.Join(", ", effects.Select(effect => effect.Trim())).Replace("@", " @").Replace("+ @", "+@"));
+				return string.Join(" ", text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries));
+			}
+
+			Utilities.WriteSpoilerLine("Class blursings (bonuses | maluses)");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			foreach (var (gameClass, effects) in rom.ClassData.Blursings)
+			{
+				Utilities.WriteSpoilerLine($"{itemsText[0xF0 + (int)gameClass],-12}{Compact(effects.Bonuses)} | {Compact(effects.Maluses)}");
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
+		}
+
+		private string EnemyName(int id)
+		{
+			var name = rom.EnemyText[id].Trim();
+			return id is FF1Rom.Enemy.Lich2 or FF1Rom.Enemy.Kary2 or FF1Rom.Enemy.Kraken2 or FF1Rom.Enemy.Tiamat2
+				? name + " II" : name;
+		}
+
+		private void WriteBossSpoiler()
+		{
+			static string Elements(SpellElement elements) => elements switch
+			{
+				SpellElement.None => "-",
+				SpellElement.All => "All",
+				_ => string.Concat("SPTDFILE".Where((letter, bit) => ((int)elements & (1 << bit)) != 0))
+			};
+
+			var skillNames = rom.ReadText(FF1Rom.EnemySkillTextPointerOffset, FF1Rom.EnemySkillTextPointerBase, FF1Rom.EnemySkillCount);
+			var bosses = new List<int>(FF1Rom.Bosses) { FF1Rom.Enemy.Vampire };
+			if (flags.FightBahamut == true && !flags.SpookyFlag && flags.RandomizeFormationEnemizer != true)
+				bosses.Add(FF1Rom.Enemy.Ankylo);
+
+			var final = FormationMembers(FF1Rom.ChaosFormationIndex).ToList();
+			Utilities.WriteSpoilerLine($"Bosses (final fight: {FormatMembers(final)})");
+			Utilities.WriteSpoilerLine("Elements: Status Poison Time Death Fire Ice Lightning Earth (initials) | AI chances: raw values");
+			Utilities.WriteSpoilerLine("Boss           HP Hits Dmg Acc Crit Abs Eva MDef Mor    XP    GP  Weak | Resist | Touch");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			foreach (var id in bosses.Union(final.Select(m => m.Id)))
+			{
+				var enemy = new FF1Rom.EnemyInfo();
+				enemy.decompressData(rom.Get(FF1Rom.EnemyOffset + id * FF1Rom.EnemySize, FF1Rom.EnemySize));
+				var touch = enemy.AttackAilment == SpellStatus.None ? "-" : $"{enemy.AttackAilment} ({Elements(enemy.AttackElement)})";
+				Utilities.WriteSpoilerLine($"{EnemyName(id),-11} {enemy.hp,5} {enemy.num_hits,4} {enemy.damage,3} {enemy.accuracy,3} {enemy.critrate,4} " +
+					$"{enemy.absorb,3} {enemy.agility,3} {enemy.mdef,4} {enemy.morale,3} {enemy.exp,5} {enemy.gp,5}  " +
+					$"{Elements(enemy.ElementalWeakness)} | {Elements(enemy.ElementalResist)} | {touch}");
+
+				// The randomized scripts have not been written back to the ROM yet.
+				if (enemy.AIscript == 0xFF) continue;
+				var script = rom.EnemyScripts[enemy.AIscript];
+				var spells = script.spell_list.Where(i => i != 0xFF).Select(i => magicSpells[i].Name.Trim());
+				var skills = script.skill_list.Where(i => i != 0xFF).Select(i => skillNames[i].Trim());
+				var actions = new List<string>();
+				if (script.spell_chance > 0) actions.Add($"Spells ({script.spell_chance}): {string.Join(" ", spells)}");
+				if (script.skill_chance > 0) actions.Add($"Skills ({script.skill_chance}): {string.Join(" ", skills)}");
+				if (actions.Count > 0) Utilities.WriteSpoilerLine($"  AI {string.Join(" | ", actions)}");
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
+		}
+
+		private IEnumerable<(int Id, int Min, int Max)> FormationMembers(byte encounter)
+		{
+			var formation = new FF1Rom.FormationInfo();
+			int offset = FF1Rom.FormationDataOffset + (encounter & 0x7F) * FF1Rom.FormationDataSize;
+			formation.decompressData(rom.Get(offset, FF1Rom.FormationDataSize));
+			// The B side reuses the first two enemy IDs with its own quantity slots.
+			bool sideB = (encounter & 0x80) != 0;
+			for (int i = 0; i < (sideB ? 2 : 4); i++)
+			{
+				int slot = sideB ? i + 4 : i;
+				if (formation.monMax[slot] > 0)
+					yield return (formation.id[i], formation.monMin[slot], formation.monMax[slot]);
+			}
+		}
+
+		private string FormatMembers(IEnumerable<(int Id, int Min, int Max)> members)
+		{
+			return string.Join(", ", members.Select(m =>
+			{
+				var count = m.Min == m.Max ? $"{m.Min}" : $"{m.Min}-{m.Max}";
+				return $"{count}x {EnemyName(m.Id)}";
+			}));
+		}
+
+		private void WriteTrapTileSpoiler()
+		{
+			Utilities.WriteSpoilerLine("Trap tile formations (map, x,y, #hex ID)");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			var tileSets = rom.Maps.MapTileSets;
+			for (int i = 0; i < tileSets.Count; i++)
+			{
+				var map = rom.Maps[(MapIndex)i].Map;
+				var tiles = rom.TileSetsData[(int)tileSets[i]].Tiles;
+				var traps = map.Where(cell => tiles[cell.Value].IsNonBossTrapTileEx || tiles[cell.Value].IsBossTrapTile);
+				foreach (var group in traps.GroupBy(cell => tiles[cell.Value].PropertyValue))
+				{
+					var positions = string.Join(" ", group.Select(cell => $"{cell.X},{cell.Y}"));
+					Utilities.WriteSpoilerLine($"{(MapIndex)i} {positions}  {FormatMembers(FormationMembers(group.Key))}");
+				}
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
 		}
 
 		private void WriteWeaponSpoiler()
@@ -176,6 +293,13 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("");
 		}
 
+		private string ItemLabel(Item item) => item switch
+		{
+			Item.Floater when flags.NoOverworld => "SIGIL",
+			Item.Canoe when flags.NoOverworld => "MARK",
+			_ => item.ToString()
+		};
+
 		private void WriteItemPlacementSpoiler()
 		{
 			HashSet<Item> items = new HashSet<Item>(incentivesData.IncentiveItems.Concat(ItemLists.AllQuestItems).Concat(ItemLists.AllOrbs));
@@ -183,7 +307,7 @@ namespace FF1Lib
 			if (flags.GuaranteedPowerItem != GuaranteedPowerItem.None && !(flags.ItemMagicMode == ItemMagicMode.None)) items.Add(Item.PowerGauntlets);
 
 			var sorted = logic.RewardSources.Where(r => items.Contains(r.RewardSource.Item)).ToList();
-			sorted.Sort((SCLogicRewardSource lhs, SCLogicRewardSource rhs) => lhs.RewardSource.Item.ToString().CompareTo(rhs.RewardSource.Item.ToString()));
+			sorted.Sort((SCLogicRewardSource lhs, SCLogicRewardSource rhs) => ItemLabel(lhs.RewardSource.Item).CompareTo(ItemLabel(rhs.RewardSource.Item)));
 
 			// Start of the item spoiler log output.
 			Utilities.WriteSpoilerLine("Item        Entrance  ->  Floor  ->  Source                             Requirements");
@@ -193,7 +317,7 @@ namespace FF1Lib
 			{
 
 				var overworldLocation = source.RewardSource.Entrance.ToString();
-				var itemStr = source.RewardSource.Item.ToString().PadRight(12);
+				var itemStr = ItemLabel(source.RewardSource.Item).PadRight(12);
 				var locStr = $"{overworldLocation} -> {source.RewardSource.MapLocation} -> {source.RewardSource.Name} ".PadRight(60);
 				var reqs = BuildRequirements(source);
 
@@ -231,8 +355,8 @@ namespace FF1Lib
 			if (l.HasFlag(SCRequirements.Cube)) list.Add(Item.Cube.ToString());
 			if (l.HasFlag(SCRequirements.Oxyale)) list.Add(Item.Oxyale.ToString());
 			if (l.HasFlag(SCRequirements.Tnt)) list.Add(Item.Tnt.ToString());
-			if (l.HasFlag(SCRequirements.Canoe)) list.Add(Item.Canoe.ToString());
-			if (l.HasFlag(SCRequirements.Floater)) list.Add(Item.Floater.ToString());
+			if (l.HasFlag(SCRequirements.Canoe)) list.Add(ItemLabel(Item.Canoe));
+			if (l.HasFlag(SCRequirements.Floater)) list.Add(ItemLabel(Item.Floater));
 			if (l.HasFlag(SCRequirements.Bridge)) list.Add(Item.Bridge.ToString());
 			if (l.HasFlag(SCRequirements.Canal)) list.Add(Item.Canal.ToString());
 			if (l.HasFlag(SCRequirements.Bottle)) list.Add(Item.Bottle.ToString());
@@ -245,20 +369,32 @@ namespace FF1Lib
 			return list;
 		}
 
-		private void WriteV2Spoiler()
+		private void WriteLocationInfoSpoiler()
 		{
-			Utilities.WriteSpoilerLine("V2 Spoiler");
+			Utilities.WriteSpoilerLine("Location Info");
 			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
 
-			foreach (var d in checker.Main.Dungeons)
+			if (flags.NoOverworld)
 			{
-				Utilities.WriteSpoilerLine(d.OverworldTeleport.ToString() + ":");
-
-				var entranceArea = d.Areas.FirstOrDefault(a => a != null && a.IsRoot == true);
-
-				if (entranceArea != null)
+				// All maps share one network. Use the merged routes from the starting castle,
+				// since the same area can be a child of several different entrances.
+				var start = checker.Main.Dungeons.First(d => d.OverworldTeleport == OverworldTeleportIndex.ConeriaCastle1);
+				foreach (var map in start.PointsOfInterest.GroupBy(p => p.MapIndex))
 				{
-					WriteV2SpoilerArea(entranceArea, "\t", 1);
+					Utilities.WriteSpoilerLine($"{map.Key}:");
+					var destinations = map.Where(p => p.Type == SCPointOfInterestType.Tele)
+						.Select(p => p.Teleport.TargetMap).Where(target => target != map.Key).Distinct().ToList();
+					if (destinations.Count > 0) Utilities.WriteSpoilerLine($"\t-> {string.Join(", ", destinations)}");
+					WriteLocationPoints(map.Key, map, "\t");
+				}
+			}
+			else
+			{
+				foreach (var d in checker.Main.Dungeons)
+				{
+					Utilities.WriteSpoilerLine(d.OverworldTeleport.ToString() + ":");
+					var entranceArea = d.Areas.FirstOrDefault(a => a != null && a.IsRoot);
+					if (entranceArea != null) WriteLocationInfoSpoilerArea(entranceArea, "\t");
 				}
 			}
 
@@ -266,35 +402,55 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("");
 		}
 
-		private void WriteV2SpoilerArea(Sanity.SCArea a, string tab, int depth)
+		private void WriteLocationInfoSpoilerArea(SCArea area, string tab)
 		{
-			Utilities.WriteSpoilerLine(tab + a.Map.MapIndex.ToString());
+			Utilities.WriteSpoilerLine(tab + area.Map.MapIndex);
+			WriteLocationPoints(area.Map.MapIndex, area.PointsOfInterest, tab);
+			foreach (var child in area.ChildAreas)
+			{
+				WriteLocationInfoSpoilerArea(child, tab + "\t");
+			}
+		}
 
-			//if (a.Map.MapIndex == MapIndex.TempleOfFiends && depth < 15) throw new RerollException();
+		private string LocationRequirements(SCBitFlagSet requirements)
+		{
+			var text = requirements.ToString();
+			if (!flags.NoOverworld) return text;
 
-			foreach (var p in a.PointsOfInterest)
+			return text.Replace(nameof(Item.Floater), ItemLabel(Item.Floater))
+				.Replace(nameof(Item.Canoe), ItemLabel(Item.Canoe));
+		}
+
+		private void WriteLocationPoints(MapIndex map, IEnumerable<SCPointOfInterest> points, string tab)
+		{
+			foreach (var p in points)
 			{
 				switch (p.Type)
 				{
-					case Sanity.SCPointOfInterestType.Orb:
-						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + p.BitFlagSet);
+					case SCPointOfInterestType.QuestNpc:
+						if (logic.RewardSources.TryFind(r => r.RewardSource is NpcReward npc && npc.ObjectId == p.Npc.ObjectId, out var reward))
+						{
+							Utilities.WriteSpoilerLine($"{tab} - {map} - NPC - {reward.RewardSource.Name} - {GetItemName(reward.RewardSource.Item)} - {BuildRequirements(reward)}");
+						}
+						else
+						{
+							Utilities.WriteSpoilerLine($"{tab} - {map} - NPC - {p.Npc.ObjectId} - {LocationRequirements(p.BitFlagSet)}");
+						}
 						break;
-					case Sanity.SCPointOfInterestType.Shop:
+					case SCPointOfInterestType.Orb:
+						Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {LocationRequirements(p.BitFlagSet)}");
+						break;
+					case SCPointOfInterestType.Shop:
 						var shop = shopData.Shops.First(x => x.Index == p.ShopId - 1);
-						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + shop.Type + "." + shop.Location + "." + p.ShopId.ToString() + " - " + p.BitFlagSet);
+						Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {shop.Type}.{shop.Location} - {LocationRequirements(p.BitFlagSet)}");
 						break;
-					case Sanity.SCPointOfInterestType.Treasure:
+					case SCPointOfInterestType.Treasure:
 						if (logic.RewardSources.TryFind(r => r.RewardSource.Address - 0x3100 == p.TreasureId, out var location))
 						{
-							Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + GetItemName(location.RewardSource.Item) + " - " + p.BitFlagSet);
+							Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {location.RewardSource.Name} - {GetItemName(location.RewardSource.Item)} - {LocationRequirements(p.BitFlagSet)}");
 						}
 						break;
 				}
-			}
-
-			foreach (var a2 in a.ChildAreas)
-			{
-				WriteV2SpoilerArea(a2, tab + "\t", depth + 1);
 			}
 		}
 
@@ -306,7 +462,8 @@ namespace FF1Lib
 				case Item.Bridge:
 				case Item.Canal:
 				case Item.Canoe:
-					return item.ToString();
+				case Item.Floater when flags.NoOverworld:
+					return ItemLabel(item);
 				default:
 					return itemsText[(int)item];
 			}

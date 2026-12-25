@@ -31,7 +31,7 @@ namespace FF1Lib
 		private const int NormalFormationCount = 115;     // Number of formations before all the boss encounters.
 		private const int BossFormationCount = 13;        // Lichx2, Karyx2, Krakenx2, Tiamatx2, Chaos, Vampire, Astos, Pirates, Garland
 		private const int VanillaUnrunnableCount = 13;    // 13 of the Vanilla normal formations are unrunnable.
-		private const int ChaosFormationIndex = 123;      // Index of Chaos battle that preceeds The End
+		internal const int ChaosFormationIndex = 123;      // Index of Chaos battle that preceeds The End
 		private const int WarMECHFormationIndex = 86;
 
 		// Formation Data Offsets ripped straight from Disch's variables.inc
@@ -54,7 +54,7 @@ namespace FF1Lib
 			{
 				return;
 			}
-			else if(unrunnablePercent >= 100)
+			else if (unrunnablePercent >= 100)
 			{
 				// This is separate because the basic Imp formation is not otherwise included in the possible unrunnable formations
 				CompletelyUnrunnable();
@@ -158,7 +158,7 @@ namespace FF1Lib
 			FinalFormation formation = flags.TransformFinalFormation;
 			EvadeCapValues evadeClampFlag = flags.EvadeCap;
 
-			if (formation == FinalFormation.None || (bool)flags.SpookyFlag) 
+			if (formation == FinalFormation.None || (bool)flags.SpookyFlag)
 			{
 				return;
 			}

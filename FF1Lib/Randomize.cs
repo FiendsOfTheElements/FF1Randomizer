@@ -361,6 +361,7 @@ public partial class FF1Rom : NesRom
 		await this.Progress();
 
 		// Misc
+		EnableAirBoat(flags);
 		ApplyInconveniences(flags, rng, Dialogues, MenuText, ItemsText);
 		RngTables.Update(flags, rng);
 		DisableMinimap(flags.DisableMinimap);
@@ -371,7 +372,6 @@ public partial class FF1Rom : NesRom
 		IncreaseRegeneration((bool)flags.IncreaseRegeneration);
 		SetPoisonMode(flags.PoisonMode, flags.PoisonSetDamageValue);
 		new QuickMiniMap(this, Overworld.DecompressedMap).EnableQuickMinimap(flags.SpeedHacks || Overworld.MapExchange != null, Music);
-		EnableAirBoat(flags);
 		EnableDockAnywhere(flags);
 		SetRNG(flags);
 
