@@ -53,7 +53,7 @@ namespace FF1Lib
 			WriteShopSpoiler();
 			if (flags.GameMode != GameModes.DeepDungeon)
 			{
-				WriteV2Spoiler();
+				WriteLocationInfoSpoiler();
 			}
 		}
 
@@ -245,9 +245,9 @@ namespace FF1Lib
 			return list;
 		}
 
-		private void WriteV2Spoiler()
+		private void WriteLocationInfoSpoiler()
 		{
-			Utilities.WriteSpoilerLine("V2 Spoiler");
+			Utilities.WriteSpoilerLine("Location Info");
 			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
 
 			foreach (var d in checker.Main.Dungeons)
@@ -258,7 +258,7 @@ namespace FF1Lib
 
 				if (entranceArea != null)
 				{
-					WriteV2SpoilerArea(entranceArea, "\t", 1);
+					WriteLocationInfoSpoilerArea(entranceArea, "\t", 1);
 				}
 			}
 
@@ -266,7 +266,7 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("");
 		}
 
-		private void WriteV2SpoilerArea(Sanity.SCArea a, string tab, int depth)
+		private void WriteLocationInfoSpoilerArea(SCArea a, string tab, int depth)
 		{
 			Utilities.WriteSpoilerLine(tab + a.Map.MapIndex.ToString());
 
@@ -276,14 +276,14 @@ namespace FF1Lib
 			{
 				switch (p.Type)
 				{
-					case Sanity.SCPointOfInterestType.Orb:
+					case SCPointOfInterestType.Orb:
 						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + p.BitFlagSet);
 						break;
-					case Sanity.SCPointOfInterestType.Shop:
+					case SCPointOfInterestType.Shop:
 						var shop = shopData.Shops.First(x => x.Index == p.ShopId - 1);
-						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + shop.Type + "." + shop.Location + "." + p.ShopId.ToString() + " - " + p.BitFlagSet);
+						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + shop.Type + "." + shop.Location + " - " + p.BitFlagSet);
 						break;
-					case Sanity.SCPointOfInterestType.Treasure:
+					case SCPointOfInterestType.Treasure:
 						if (logic.RewardSources.TryFind(r => r.RewardSource.Address - 0x3100 == p.TreasureId, out var location))
 						{
 							Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + GetItemName(location.RewardSource.Item) + " - " + p.BitFlagSet);
@@ -294,7 +294,7 @@ namespace FF1Lib
 
 			foreach (var a2 in a.ChildAreas)
 			{
-				WriteV2SpoilerArea(a2, tab + "\t", depth + 1);
+				WriteLocationInfoSpoilerArea(a2, tab + "\t", depth + 1);
 			}
 		}
 
