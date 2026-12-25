@@ -47,6 +47,9 @@ namespace FF1Lib
 		{
 			WriteItemPlacementSpoiler();
 			WriteClassSpoiler();
+			WriteBlursingSpoiler();
+			WriteBossSpoiler();
+			WriteTrapTileSpoiler();
 			WriteWeaponSpoiler();
 			WriteArmorSpoiler();
 			WriteSpellSpoiler();
@@ -55,6 +58,120 @@ namespace FF1Lib
 			{
 				WriteLocationInfoSpoiler();
 			}
+		}
+
+		private void WriteBlursingSpoiler()
+		{
+			if (rom.ClassData.Blursings.Count == 0) return;
+
+			static string Compact(string[] effects)
+			{
+				if (effects.Length == 0) return "-";
+				var text = FF1Rom.ExpandEquipmentIcons(string.Join(", ", effects.Select(effect => effect.Trim())).Replace("@", " @").Replace("+ @", "+@"));
+				return string.Join(" ", text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries));
+			}
+
+			Utilities.WriteSpoilerLine("Class blursings (bonuses | maluses)");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			foreach (var (gameClass, effects) in rom.ClassData.Blursings)
+			{
+				Utilities.WriteSpoilerLine($"{itemsText[0xF0 + (int)gameClass],-12}{Compact(effects.Bonuses)} | {Compact(effects.Maluses)}");
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
+		}
+
+		private string EnemyName(int id)
+		{
+			var name = rom.EnemyText[id].Trim();
+			return id is FF1Rom.Enemy.Lich2 or FF1Rom.Enemy.Kary2 or FF1Rom.Enemy.Kraken2 or FF1Rom.Enemy.Tiamat2
+				? name + " II" : name;
+		}
+
+		private void WriteBossSpoiler()
+		{
+			static string Elements(SpellElement elements) => elements switch
+			{
+				SpellElement.None => "-",
+				SpellElement.All => "All",
+				_ => string.Concat("SPTDFILE".Where((letter, bit) => ((int)elements & (1 << bit)) != 0))
+			};
+
+			var skillNames = rom.ReadText(FF1Rom.EnemySkillTextPointerOffset, FF1Rom.EnemySkillTextPointerBase, FF1Rom.EnemySkillCount);
+			var bosses = new List<int>(FF1Rom.Bosses) { FF1Rom.Enemy.Vampire };
+			if (flags.FightBahamut == true && !flags.SpookyFlag && flags.RandomizeFormationEnemizer != true)
+				bosses.Add(FF1Rom.Enemy.Ankylo);
+
+			var final = FormationMembers(FF1Rom.ChaosFormationIndex).ToList();
+			Utilities.WriteSpoilerLine($"Bosses (final fight: {FormatMembers(final)})");
+			Utilities.WriteSpoilerLine("Elements: Status Poison Time Death Fire Ice Lightning Earth (initials) | AI chances: raw values");
+			Utilities.WriteSpoilerLine("Boss           HP Hits Dmg Acc Crit Abs Eva MDef Mor    XP    GP  Weak | Resist | Touch");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			foreach (var id in bosses.Union(final.Select(m => m.Id)))
+			{
+				var enemy = new FF1Rom.EnemyInfo();
+				enemy.decompressData(rom.Get(FF1Rom.EnemyOffset + id * FF1Rom.EnemySize, FF1Rom.EnemySize));
+				var touch = enemy.AttackAilment == SpellStatus.None ? "-" : $"{enemy.AttackAilment} ({Elements(enemy.AttackElement)})";
+				Utilities.WriteSpoilerLine($"{EnemyName(id),-11} {enemy.hp,5} {enemy.num_hits,4} {enemy.damage,3} {enemy.accuracy,3} {enemy.critrate,4} " +
+					$"{enemy.absorb,3} {enemy.agility,3} {enemy.mdef,4} {enemy.morale,3} {enemy.exp,5} {enemy.gp,5}  " +
+					$"{Elements(enemy.ElementalWeakness)} | {Elements(enemy.ElementalResist)} | {touch}");
+
+				// The randomized scripts have not been written back to the ROM yet.
+				if (enemy.AIscript == 0xFF) continue;
+				var script = rom.EnemyScripts[enemy.AIscript];
+				var spells = script.spell_list.Where(i => i != 0xFF).Select(i => magicSpells[i].Name.Trim());
+				var skills = script.skill_list.Where(i => i != 0xFF).Select(i => skillNames[i].Trim());
+				var actions = new List<string>();
+				if (script.spell_chance > 0) actions.Add($"Spells ({script.spell_chance}): {string.Join(" ", spells)}");
+				if (script.skill_chance > 0) actions.Add($"Skills ({script.skill_chance}): {string.Join(" ", skills)}");
+				if (actions.Count > 0) Utilities.WriteSpoilerLine($"  AI {string.Join(" | ", actions)}");
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
+		}
+
+		private IEnumerable<(int Id, int Min, int Max)> FormationMembers(byte encounter)
+		{
+			var formation = new FF1Rom.FormationInfo();
+			int offset = FF1Rom.FormationDataOffset + (encounter & 0x7F) * FF1Rom.FormationDataSize;
+			formation.decompressData(rom.Get(offset, FF1Rom.FormationDataSize));
+			// The B side reuses the first two enemy IDs with its own quantity slots.
+			bool sideB = (encounter & 0x80) != 0;
+			for (int i = 0; i < (sideB ? 2 : 4); i++)
+			{
+				int slot = sideB ? i + 4 : i;
+				if (formation.monMax[slot] > 0)
+					yield return (formation.id[i], formation.monMin[slot], formation.monMax[slot]);
+			}
+		}
+
+		private string FormatMembers(IEnumerable<(int Id, int Min, int Max)> members)
+		{
+			return string.Join(", ", members.Select(m =>
+			{
+				var count = m.Min == m.Max ? $"{m.Min}" : $"{m.Min}-{m.Max}";
+				return $"{count}x {EnemyName(m.Id)}";
+			}));
+		}
+
+		private void WriteTrapTileSpoiler()
+		{
+			Utilities.WriteSpoilerLine("Trap tile formations (map, x,y, #hex ID)");
+			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
+			var tileSets = rom.Maps.MapTileSets;
+			for (int i = 0; i < tileSets.Count; i++)
+			{
+				var map = rom.Maps[(MapIndex)i].Map;
+				var tiles = rom.TileSetsData[(int)tileSets[i]].Tiles;
+				var traps = map.Where(cell => tiles[cell.Value].IsNonBossTrapTileEx || tiles[cell.Value].IsBossTrapTile);
+				foreach (var group in traps.GroupBy(cell => tiles[cell.Value].PropertyValue))
+				{
+					var positions = string.Join(" ", group.Select(cell => $"{cell.X},{cell.Y}"));
+					Utilities.WriteSpoilerLine($"{(MapIndex)i} {positions}  {FormatMembers(FormationMembers(group.Key))}");
+				}
+			}
+			Utilities.WriteSpoilerLine("");
+			Utilities.WriteSpoilerLine("");
 		}
 
 		private void WriteWeaponSpoiler()
