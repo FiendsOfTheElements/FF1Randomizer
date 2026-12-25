@@ -293,6 +293,13 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("");
 		}
 
+		private string ItemLabel(Item item) => item switch
+		{
+			Item.Floater when flags.NoOverworld => "SIGIL",
+			Item.Canoe when flags.NoOverworld => "MARK",
+			_ => item.ToString()
+		};
+
 		private void WriteItemPlacementSpoiler()
 		{
 			HashSet<Item> items = new HashSet<Item>(incentivesData.IncentiveItems.Concat(ItemLists.AllQuestItems).Concat(ItemLists.AllOrbs));
@@ -300,7 +307,7 @@ namespace FF1Lib
 			if (flags.GuaranteedPowerItem != GuaranteedPowerItem.None && !(flags.ItemMagicMode == ItemMagicMode.None)) items.Add(Item.PowerGauntlets);
 
 			var sorted = logic.RewardSources.Where(r => items.Contains(r.RewardSource.Item)).ToList();
-			sorted.Sort((SCLogicRewardSource lhs, SCLogicRewardSource rhs) => lhs.RewardSource.Item.ToString().CompareTo(rhs.RewardSource.Item.ToString()));
+			sorted.Sort((SCLogicRewardSource lhs, SCLogicRewardSource rhs) => ItemLabel(lhs.RewardSource.Item).CompareTo(ItemLabel(rhs.RewardSource.Item)));
 
 			// Start of the item spoiler log output.
 			Utilities.WriteSpoilerLine("Item        Entrance  ->  Floor  ->  Source                             Requirements");
@@ -310,7 +317,7 @@ namespace FF1Lib
 			{
 
 				var overworldLocation = source.RewardSource.Entrance.ToString();
-				var itemStr = source.RewardSource.Item.ToString().PadRight(12);
+				var itemStr = ItemLabel(source.RewardSource.Item).PadRight(12);
 				var locStr = $"{overworldLocation} -> {source.RewardSource.MapLocation} -> {source.RewardSource.Name} ".PadRight(60);
 				var reqs = BuildRequirements(source);
 
@@ -348,8 +355,8 @@ namespace FF1Lib
 			if (l.HasFlag(SCRequirements.Cube)) list.Add(Item.Cube.ToString());
 			if (l.HasFlag(SCRequirements.Oxyale)) list.Add(Item.Oxyale.ToString());
 			if (l.HasFlag(SCRequirements.Tnt)) list.Add(Item.Tnt.ToString());
-			if (l.HasFlag(SCRequirements.Canoe)) list.Add(Item.Canoe.ToString());
-			if (l.HasFlag(SCRequirements.Floater)) list.Add(Item.Floater.ToString());
+			if (l.HasFlag(SCRequirements.Canoe)) list.Add(ItemLabel(Item.Canoe));
+			if (l.HasFlag(SCRequirements.Floater)) list.Add(ItemLabel(Item.Floater));
 			if (l.HasFlag(SCRequirements.Bridge)) list.Add(Item.Bridge.ToString());
 			if (l.HasFlag(SCRequirements.Canal)) list.Add(Item.Canal.ToString());
 			if (l.HasFlag(SCRequirements.Bottle)) list.Add(Item.Bottle.ToString());
@@ -367,15 +374,27 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("Location Info");
 			Utilities.WriteSpoilerLine("----------------------------------------------------------------------------------------------------");
 
-			foreach (var d in checker.Main.Dungeons)
+			if (flags.NoOverworld)
 			{
-				Utilities.WriteSpoilerLine(d.OverworldTeleport.ToString() + ":");
-
-				var entranceArea = d.Areas.FirstOrDefault(a => a != null && a.IsRoot == true);
-
-				if (entranceArea != null)
+				// All maps share one network. Use the merged routes from the starting castle,
+				// since the same area can be a child of several different entrances.
+				var start = checker.Main.Dungeons.First(d => d.OverworldTeleport == OverworldTeleportIndex.ConeriaCastle1);
+				foreach (var map in start.PointsOfInterest.GroupBy(p => p.MapIndex))
 				{
-					WriteLocationInfoSpoilerArea(entranceArea, "\t", 1);
+					Utilities.WriteSpoilerLine($"{map.Key}:");
+					var destinations = map.Where(p => p.Type == SCPointOfInterestType.Tele)
+						.Select(p => p.Teleport.TargetMap).Where(target => target != map.Key).Distinct().ToList();
+					if (destinations.Count > 0) Utilities.WriteSpoilerLine($"\t-> {string.Join(", ", destinations)}");
+					WriteLocationPoints(map.Key, map, "\t");
+				}
+			}
+			else
+			{
+				foreach (var d in checker.Main.Dungeons)
+				{
+					Utilities.WriteSpoilerLine(d.OverworldTeleport.ToString() + ":");
+					var entranceArea = d.Areas.FirstOrDefault(a => a != null && a.IsRoot);
+					if (entranceArea != null) WriteLocationInfoSpoilerArea(entranceArea, "\t");
 				}
 			}
 
@@ -383,35 +402,55 @@ namespace FF1Lib
 			Utilities.WriteSpoilerLine("");
 		}
 
-		private void WriteLocationInfoSpoilerArea(SCArea a, string tab, int depth)
+		private void WriteLocationInfoSpoilerArea(SCArea area, string tab)
 		{
-			Utilities.WriteSpoilerLine(tab + a.Map.MapIndex.ToString());
+			Utilities.WriteSpoilerLine(tab + area.Map.MapIndex);
+			WriteLocationPoints(area.Map.MapIndex, area.PointsOfInterest, tab);
+			foreach (var child in area.ChildAreas)
+			{
+				WriteLocationInfoSpoilerArea(child, tab + "\t");
+			}
+		}
 
-			//if (a.Map.MapIndex == MapIndex.TempleOfFiends && depth < 15) throw new RerollException();
+		private string LocationRequirements(SCBitFlagSet requirements)
+		{
+			var text = requirements.ToString();
+			if (!flags.NoOverworld) return text;
 
-			foreach (var p in a.PointsOfInterest)
+			return text.Replace(nameof(Item.Floater), ItemLabel(Item.Floater))
+				.Replace(nameof(Item.Canoe), ItemLabel(Item.Canoe));
+		}
+
+		private void WriteLocationPoints(MapIndex map, IEnumerable<SCPointOfInterest> points, string tab)
+		{
+			foreach (var p in points)
 			{
 				switch (p.Type)
 				{
+					case SCPointOfInterestType.QuestNpc:
+						if (logic.RewardSources.TryFind(r => r.RewardSource is NpcReward npc && npc.ObjectId == p.Npc.ObjectId, out var reward))
+						{
+							Utilities.WriteSpoilerLine($"{tab} - {map} - NPC - {reward.RewardSource.Name} - {GetItemName(reward.RewardSource.Item)} - {BuildRequirements(reward)}");
+						}
+						else
+						{
+							Utilities.WriteSpoilerLine($"{tab} - {map} - NPC - {p.Npc.ObjectId} - {LocationRequirements(p.BitFlagSet)}");
+						}
+						break;
 					case SCPointOfInterestType.Orb:
-						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + p.BitFlagSet);
+						Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {LocationRequirements(p.BitFlagSet)}");
 						break;
 					case SCPointOfInterestType.Shop:
 						var shop = shopData.Shops.First(x => x.Index == p.ShopId - 1);
-						Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + shop.Type + "." + shop.Location + " - " + p.BitFlagSet);
+						Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {shop.Type}.{shop.Location} - {LocationRequirements(p.BitFlagSet)}");
 						break;
 					case SCPointOfInterestType.Treasure:
 						if (logic.RewardSources.TryFind(r => r.RewardSource.Address - 0x3100 == p.TreasureId, out var location))
 						{
-							Utilities.WriteSpoilerLine(tab + " - " + a.Map.MapIndex.ToString() + " - " + p.Type.ToString() + " - " + GetItemName(location.RewardSource.Item) + " - " + p.BitFlagSet);
+							Utilities.WriteSpoilerLine($"{tab} - {map} - {p.Type} - {location.RewardSource.Name} - {GetItemName(location.RewardSource.Item)} - {LocationRequirements(p.BitFlagSet)}");
 						}
 						break;
 				}
-			}
-
-			foreach (var a2 in a.ChildAreas)
-			{
-				WriteLocationInfoSpoilerArea(a2, tab + "\t", depth + 1);
 			}
 		}
 
@@ -423,7 +462,8 @@ namespace FF1Lib
 				case Item.Bridge:
 				case Item.Canal:
 				case Item.Canoe:
-					return item.ToString();
+				case Item.Floater when flags.NoOverworld:
+					return ItemLabel(item);
 				default:
 					return itemsText[(int)item];
 			}
