@@ -42,7 +42,7 @@ namespace FF1Lib
 
 			var kiPlacement = generatedPlacement.Where(r => ItemLists.AllQuestItems.Contains(r.Item) && r.Item != Item.Bridge).ToList();
 
-			if (flags.ArchipelagoConsumables)
+			if ((bool)flags.ArchipelagoConsumables)
 			{
 				if (flags.ExtConsumablesEnabled)
 				{
@@ -54,16 +54,17 @@ namespace FF1Lib
 				}
 			}
 
-			if (flags.ArchipelagoShards)
+			if ((bool)flags.ArchipelagoShards)
 			{
 				kiPlacement.AddRange(generatedPlacement.Where(r => r.Item == Item.Shard));
 			}
 
-			if (flags.ArchipelagoGold)
+			if ((bool)flags.ArchipelagoGold)
 			{
 				kiPlacement.AddRange(generatedPlacement.Where(r => r.Item >= Item.Gold10 && r.Item < expChests.FirstExpItem));
 			}
 
+			/* legacy Archipelago equipment option
 			switch (flags.ArchipelagoEquipment)
 			{
 				case ArchipelagoEquipment.Common:
@@ -87,6 +88,27 @@ namespace FF1Lib
 				case ArchipelagoEquipment.Incentivized:
 					AddIncentivizedEquipment(kiPlacement, generatedPlacement);
 					break;
+			} */
+
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCommonEquipment) 
+			{
+				AddCommonEquipment(kiPlacement, generatedPlacement);
+			}
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoRareEquipment)
+			{
+				AddRareEquipment(kiPlacement, generatedPlacement);
+			}
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoLegendaryEquipment)
+			{
+				AddLegendaryEquipment(kiPlacement, generatedPlacement);
+			}
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCasterEquipment)
+			{
+				AddCasterEquipment(kiPlacement, generatedPlacement);
+			}
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoIncentiveEquipment)
+			{
+				AddIncentivizedEquipment(kiPlacement, generatedPlacement);
 			}
 
 			//Remove ToFr and distinct by address to remove duplicates

@@ -148,14 +148,14 @@ namespace FF1Lib
 			("65000G", "", Incentivize65K),
 		];
 
-		public int IncentivizedShardCount => ShardHunt ? Math.Min(ShardCount.GoalRange().Max, ShardPoolSize) : 0;
+		public int IncentivizedShardCount => (ShardHunt && Archipelago && (bool)ArchipelagoShards) ? Math.Min(ShardCount.GoalRange().Max, ShardPoolSize) : 0;
 		public int IncentivizedItemCountMin => IncentivizedShardCount + ItemIncentives.Count(item => item.Enabled == true);
 		public int IncentivizedItemCountMax => IncentivizedShardCount + ItemIncentives.Count(item => item.Enabled != false);
 
 		public string IncentivizedItems => string.Concat(ItemIncentives
 			.Where(item => item.Enabled != false)
 			.Select(item => $"{item.Name}{(item.Enabled == null ? "?" : "")}{item.Icon} "))
-			+ (ShardHunt ? $"{IncentivizedShardCount} Shards" : "");
+			+ (ShardHunt && Archipelago && (bool)ArchipelagoShards ? $"{IncentivizedShardCount} Shards" : "");
 
 		public bool IncentivizeKingConeria => (NPCItems ?? false) && (IncentivizeFreeNPCs ?? false);
 		public bool IncentivizePrincess => (NPCItems ?? false) && (IncentivizeFreeNPCs ?? false);

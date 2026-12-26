@@ -27,10 +27,19 @@
     <div class="checkbox-cell"></div>
     <h4>Archipelago</h4>
 		<CheckBox UpdateAction="@UpdateAction" Id="enableArchipelago" @bind-Value="Flags.Archipelago">Enable</CheckBox>
-		<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoShards" @bind-Value="Flags.ArchipelagoShards">Shards</CheckBox>
-		<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoGold" @bind-Value="Flags.ArchipelagoGold">Gold</CheckBox>
-		<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoConsumables" @bind-Value="Flags.ArchipelagoConsumables">Consumables</CheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ShardHunt == true))" Id="enableArchipelagoShards" @bind-Value="Flags.ArchipelagoShards">Shards</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoGold" @bind-Value="Flags.ArchipelagoGold">Gold</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoConsumables" @bind-Value="Flags.ArchipelagoConsumables">Consumables</TriStateCheckBox>
+		@* legacy Archipelago equipment option
 		<EnumDropDown Indent UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoEquipment" TItem="ArchipelagoEquipment" @bind-Value="Flags.ArchipelagoEquipment">Equipment:</EnumDropDown>
+		*@
+		<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoEquipment" @bind-Value="Flags.ArchipelagoEquipment">Equipment</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoCommonEquipment" @bind-Value="Flags.ArchipelagoCommonEquipment">Common Equipment</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoRareEquipment" @bind-Value="Flags.ArchipelagoRareEquipment">Rare Equipment</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoLegendaryEquipment" @bind-Value="Flags.ArchipelagoLegendaryEquipment">Legendary Equipment</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoCasterEquipment" @bind-Value="Flags.ArchipelagoCasterEquipment">Caster Equipment</TriStateCheckBox>
+		<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoIncentiveEquipment" @bind-Value="Flags.ArchipelagoIncentiveEquipment">Incentive Equipment</TriStateCheckBox>
+
 		<p>
 			Player Name:
 			<br>

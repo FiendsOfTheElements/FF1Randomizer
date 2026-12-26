@@ -147,7 +147,7 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="incentivizeBridgeCheckBox" IsEnabled="@((Flags.NPCItems != false) && (Flags.FreeBridge != true))" @bind-Value="Flags.IncentivizeBridgeItem">Bridge</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" DisableTooltip Id="incentivizeTailCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.ChestsKeyItems != false) && (Flags.NoTail != true) && (Flags.FreeTail != true)))"
 				Value="@(Flags.Archipelago ? Flags.IsTailAvailable : Flags.IncentivizeTail)" ValueChanged="@(value => Flags.IncentivizeTail = value)">Tail</TriStateCheckBox>
-			@if (Flags.ShardHunt)
+			@if (Flags.ShardHunt && Flags.Archipelago && (bool)Flags.ArchipelagoShards)
 			{
 				<CheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="true">Shards (@Flags.IncentivizedShardCount)</CheckBox>
 			}
