@@ -437,6 +437,7 @@ public partial class FF1Rom : NesRom
 		DynamicWindowColor(preferences.MenuColor);
 		EnableThrow(flags);
 		if (flags.ShowBossScriptCounter) InstallBossScriptCounter(preferences.ModernBattlefield);
+		EnableDragoon(flags);
 
 
 
