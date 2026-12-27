@@ -72,10 +72,10 @@ namespace FF1Lib
 			}
 
 			/* Combat routines at $8B40. The menu dispatcher is shared with THROW at $8900. */
-			PutInBank(0x04, 0x8B40, Blob.FromHex(Convert.ToHexString(main)));
+			PutInBank(0x04, 0x8B40, main);
 			if (!throwOn)
 			{
-				PutInBank(0x04, 0x8900, Blob.FromHex(Convert.ToHexString(menu)));
+				PutInBank(0x04, 0x8900, menu);
 			}
 
 			/* Which classes can JUMP. */
@@ -122,21 +122,21 @@ namespace FF1Lib
 			 * validity, waiting-slot X/Y for the walk home, hide-sprite, sprite far-call,
 			 * and the turn-gate trampoline. The waiting slot comes from the immediates
 			 * EnterBattlePrepareSprites uses to place each character. */
-			PutInBank(0x04, 0x9420, Blob.FromHex(Convert.ToHexString(tgtStub)));
-			PutInBank(0x04, 0x9450, Blob.FromHex(Convert.ToHexString(valStub)));
+			PutInBank(0x04, 0x9420, tgtStub);
+			PutInBank(0x04, 0x9450, valStub);
 			PutInBank(0x04, 0x9465, GetByteFromBank(0x0C, BattleSpriteHomeX));
 			for (int i = 0; i < 4; i++)
 			{
 				PutInBank(0x04, 0x9466 + i, GetByteFromBank(0x0C, BattleSpriteHomeY + (i * BattleSpriteHomeYStride)));
 			}
-			PutInBank(0x04, 0x9470, Blob.FromHex(Convert.ToHexString(drawStub)));
+			PutInBank(0x04, 0x9470, drawStub);
 			/* Sprite far-call, copied to RAM $6ED5: bank 04 calls UpdateSprites_TwoFrames
 			 * in bank 0C and gets control back in bank 04 with A/X/Y preserved. */
 			PutInBank(0x04, 0x94A0, Blob.FromHex("488A489848A90C2003FE20CB9EA9042003FE68A868AA6860"));
 			/* Turn-gate trampoline, copied to RAM $6EF0: PHA cross-bank jump into
 			 * Jump_DoTurnGate in bank 04. It has to run from RAM because $A1BF only has
 			 * room for a JSR. PhaTrampoline() is defined in FF1Lib/Throw.cs. */
-			PutInBank(0x04, 0x94B8, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B58, true))));
+			PutInBank(0x04, 0x94B8, PhaTrampoline(0x8B58, true));
 
 			/* DrawCharacter ($9910) calls the hide-sprite stub so airborne characters are not drawn. */
 			byte[] bank0C = GetFromBank(0x0C, 0x8000, 0x4000).ToBytes();
@@ -160,9 +160,9 @@ namespace FF1Lib
 			 * is shared with THROW and sits in the old command dispatch space before
 			 * lut_BattleSubMenu at $94DE, preserving magic's Cursor_Left at $9CF0.
 			 * The fixed-bank jump is only written when THROW did not already claim it. */
-			PutInBank(0x0C, 0x9A2C, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B40, false))));
+			PutInBank(0x0C, 0x9A2C, PhaTrampoline(0x8B40, false));
 			PutInBank(0x0C, 0x9A37, Blob.FromHex("4C0E9D"));
-			PutInBank(0x0C, ThrowFlushHook, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B4F, false))));
+			PutInBank(0x0C, ThrowFlushHook, PhaTrampoline(0x8B4F, false));
 			if (!throwOn)
 			{
 				int commandFlush = GetByteFromBank(0x1F, CommandFlushWait) == 0x4C ? CommandFlushWait : CommandFlushVanilla;
@@ -173,12 +173,12 @@ namespace FF1Lib
 			 * DoBattleRound turn gate, command-menu input, and battle-start sprite prep.
 			 * Each PhaTrampoline is a PHA cross-bank jump into bank 04. The turn gate at
 			 * $A1BF is a JSR to the RAM trampoline at $6EF0, which does the same jump. */
-			PutInBank(0x0C, 0x94B8, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B43, false))));
-			PutInBank(0x0C, 0xA4BA, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B46, true))));
-			PutInBank(0x0C, 0x9E70, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B49, true))));
+			PutInBank(0x0C, 0x94B8, PhaTrampoline(0x8B43, false));
+			PutInBank(0x0C, 0xA4BA, PhaTrampoline(0x8B46, true));
+			PutInBank(0x0C, 0x9E70, PhaTrampoline(0x8B49, true));
 			PutInBank(0x0C, 0xA1BF, Blob.FromHex("20F06E"));
-			PutInBank(0x0C, 0x9477, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B52, true))));
-			PutInBank(0x0C, 0x9724, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B55, false))));
+			PutInBank(0x0C, 0x9477, PhaTrampoline(0x8B52, true));
+			PutInBank(0x0C, 0x9724, PhaTrampoline(0x8B55, false));
 
 			/* Enemy targeting skips airborne players. Player magic targeting treats a
 			 * jumper as invalid, including TargetOnePlayer when it is still vanilla.
