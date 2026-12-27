@@ -33,7 +33,9 @@ Memory Layout
 6E04      Lockpicking Status
 6E10-6E4F Tracker Icon Buffer
 6E50-6E64 Throw/Jump far-call RAM copy
-6E65-6E8D Jump enemy-target skip stub
+6E65-6E70 Jump enemy-target selection trampoline
+6E71-6E7C Jump enemy area-spell trampoline
+6E7D-6E87 Jump spell resolution trampoline
 6E8E-6EB5 Jump hides airborne character sprites
 6EB6-6EBE Throw/Jump bank-switch tail RAM copy
 6EC0-6ED4 Jump spell-cast skip stub
@@ -83,12 +85,12 @@ ROM: 10000-13FFF
 04   8998-89AA    Throw cursor, label position, and autoretarget flag
 04   89AB-89FF    Unused
 04   8A00-8B3F    Throw/Jump weapon stats
-04   8B40-9229    Jump combat code
-04   922A-93FF    Unused
+04   8B40-92CE    Jump combat code
+04   92CF-93FF    Unused
 04   9400-940B    Jump class permission
 04   940C-941B    Jump cursor snapshot
 04   941C-941F    Jump label position and flags
-04   9420-9443    Jump target-skip stub image
+04   9420-9442    Jump enemy-target and spell trampoline images
 04   9450-9464    Jump valid-target stub image
 04   9465-9469    Jump waiting-slot X/Y
 04   9470-9497    Jump hide-sprite stub image
@@ -199,6 +201,7 @@ OC   B363-B378    Replaced MagicPtr Lookup With Call To GetPointerToMagicData Fu
 0C   B3BA-B3EF    Shift Player_DoMagic Up And Fix Mute
 0C   B3CD-B3D8    Enable Auto Retargeting
 0C   B5B0-B5B2    Jump skips spells on airborne players at cast time
+0C   B5C5-B5C8    Jump skips airborne players in enemy area spells
 0C   B43D-B440    Modify Battle PlMag Target One Player
 0C   B453-B45B    Skip None Spells
 0C   B7A0-B7A3    Fix BtlMag_SavePlayerDefenderStats magdef offset and use IB stat bank

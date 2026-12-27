@@ -19,7 +19,7 @@ namespace FF1Lib
 		 * land.
 		 * Disassembly for the raw-hex bank 04/0C/1B/1F hooks below is in
 		 * FF1Lib/asm/0C_Dragoon.asm. The bank 04 routines (JumpMainSource) and
-		 * the RAM stubs (JumpMenuSource, JumpTargetStubSource, JumpDrawStubSource,
+		 * the RAM stubs (JumpMenuSource, JumpDrawStubSource,
 		 * JumpValidStubSource) live in this file. */
 		public void EnableDragoon(Flags flags)
 		{
@@ -31,12 +31,18 @@ namespace FF1Lib
 			bool throwOn = flags.Throw == ThrowMode.NinjaOnly ||
 				(flags.Throw == ThrowMode.Blursing && AnyClassHasBlursing(BonusMalusAction.Throw));
 
-			/* These four routines are assembled for RAM, not for their place in ROM.
+			/* These three routines are assembled for RAM, not for their place in ROM.
 			 * Each is stored in bank 04 and copied into RAM by bank 04 code (the menu
 			 * by Jump_CopyMenu, the others by Jump_Enter at battle start), then run
 			 * from RAM while bank 0C is mapped, because bank 04 is swapped out by then. */
 			byte[] menu = Assembler.Assemble(new BA(0x0C, 0x6E50), "JumpMenu", JumpMenuSource);
-			byte[] tgtStub = Assembler.Assemble(new BA(0x0C, 0x6E65), "JumpTgt", JumpTargetStubSource);
+			/* RAM $6E65: three PHA cross-bank jumps into bank 04 for enemy target
+			 * selection ($6E65), enemy area spells ($6E71), and spell resolution ($6E7D).
+			 * PhaTrampoline() is defined in FF1Lib/Throw.cs. */
+			byte[] tgtStub = PhaTrampoline(0x8B5B, true)
+				.Concat(PhaTrampoline(0x8B5E, true))
+				.Concat(PhaTrampoline(0x8B61, false))
+				.ToArray();
 			byte[] valStub = Assembler.Assemble(new BA(0x0C, 0x6EC0), "JumpVal", JumpValidStubSource);
 			byte[] drawStub = Assembler.Assemble(new BA(0x0C, 0x6E8E), "JumpDraw", JumpDrawStubSource);
 			if (menu.Length == 0 || menu.Length >= 128)
@@ -180,10 +186,15 @@ namespace FF1Lib
 			PutInBank(0x0C, 0x9477, PhaTrampoline(0x8B52, true));
 			PutInBank(0x0C, 0x9724, PhaTrampoline(0x8B55, false));
 
-			/* Enemy targeting skips airborne players. Player magic targeting treats a
-			 * jumper as invalid, including TargetOnePlayer when it is still vanilla.
-			 * Both jump to RAM stubs; bank 0C stays mapped. */
+			/* Enemy targeting skips airborne players and ends the action if no valid
+			 * target remains. Enemy area spells skip airborne players before flashing
+			 * them, and the common spell entry prevents any spell from affecting an
+			 * airborne player. These RAM trampolines switch to bank 04.
+			 * Player magic targeting treats a jumper as invalid, including TargetOnePlayer
+			 * when it is still vanilla; that RAM stub keeps bank 0C mapped. */
 			PutInBank(0x0C, 0xB356, Blob.FromHex("4C656E"));
+			PutInBank(0x0C, 0xB5C5, new byte[] { 0x4C, 0x71, 0x6E, 0xEA });
+			PutInBank(0x0C, 0xB5B0, new byte[] { 0x4C, 0x7D, 0x6E });
 			PutInBank(0x0C, 0xB430, Blob.FromHex("4CC06E"));
 			if (GetByteFromBank(0x0C, TargetOnePlayerValid) == 0xA0 && GetByteFromBank(0x0C, TargetOnePlayerValid + 1) == 0x01)
 			{
@@ -200,29 +211,6 @@ namespace FF1Lib
 				PutInBank(0x1B, 0x9470, Blob.FromHex("A9008DC36D8DDE6D8DDF6DA9AD48A92B48A90C4C03FE"));
 			}
 		}
-
-		const string JumpTargetStubSource = """
-			AND #$01
-			BNE Jump_TgtBad
-			LDX btl_randomplayer
-			LDA $6DE0, X
-			BNE Jump_TgtBad
-			Jump_TgtDone:
-				LDA #$00
-				STA $6DEE
-				PLA
-				TAX
-				PLA
-				RTS
-			Jump_TgtBad:
-				INC $6DEE
-				LDA $6DEE
-				CMP #$20
-				BCC Jump_TgtAgain
-				BCS Jump_TgtDone
-			Jump_TgtAgain:
-				JMP $B328
-			""";
 
 		const string JumpDrawStubSource = """
 			PHA
@@ -296,6 +284,112 @@ namespace FF1Lib
 			JMP Jump_InputGate
 			JMP Jump_Enter
 			JMP Jump_DoTurnGate
+			JMP Jump_EnemyTarget
+			JMP Jump_EnemyAreaSpell
+			JMP Jump_SpellGate
+
+			; Entered through the RAM trampoline at $6E65. A is the candidate's
+			; dead/stone flag. Preserve GetRandomPlayerTarget's saved A and X.
+			Jump_EnemyTarget:
+				PLA
+				BNE Jump_EnemyTargetBad
+				LDX btl_randomplayer
+				LDA $6DE0, X
+				BNE Jump_EnemyTargetBad
+			Jump_EnemyTargetDone:
+				LDA #$00
+				STA $6DEE
+				PLA
+				TAX
+				PLA
+				STA $6DC1
+				JMP Jump_Return
+			Jump_EnemyTargetBad:
+				INC $6DEE
+				LDA $6DEE
+				CMP #$20
+				BCC Jump_EnemyTargetRetry
+
+				; Random attempts are exhausted. Find any living player on the ground.
+				LDX #$00
+				LDA btl_drawflagsA
+				ORA btl_drawflagsB
+				STA $6DED
+			Jump_EnemyTargetScan:
+				LSR $6DED
+				BCS Jump_EnemyTargetNext
+				LDA $6DE0, X
+				BEQ Jump_EnemyTargetFound
+			Jump_EnemyTargetNext:
+				INX
+				CPX #$04
+				BCC Jump_EnemyTargetScan
+
+				; No valid target. The only callers are ChooseAndAttackPlayer and
+				; Battle_CastMagicOnRandomPlayer. Discard GetRandomPlayerTarget's saved
+				; registers and its return address to end that action without a target.
+				; DoBattleRound has already cleared the defender ailments for this turn.
+				LDA #$00
+				STA $6DEE
+				STA $6DC1
+				PLA
+				PLA
+				PLA
+				PLA
+				JMP Jump_Return
+			Jump_EnemyTargetFound:
+				STX btl_randomplayer
+				JMP Jump_EnemyTargetDone
+			Jump_EnemyTargetRetry:
+				LDA #$B3
+				PHA
+				LDA #$27
+				PHA
+				LDA #$00
+				STA $6DC1
+				JMP Jump_Return
+
+			; Entered through the RAM trampoline at $6E71. A is the player's
+			; dead/stone flag. Skip airborne players before the area spell flashes them.
+			Jump_EnemyAreaSpell:
+				PLA
+				BNE Jump_EnemyAreaSkip
+				LDX $6BCE
+				LDA $6DE0, X
+				BNE Jump_EnemyAreaSkip
+				LDA #$B5
+				PHA
+				LDA #$C8
+				PHA
+				JMP Jump_DefenseReturn
+			Jump_EnemyAreaSkip:
+				LDA #$B5
+				PHA
+				LDA #$DF
+				PHA
+			Jump_DefenseReturn:
+				LDA #$00
+				STA $6DC1
+				JMP Jump_Return
+
+			; Entered through the RAM trampoline at $6E7D when a spell resolves.
+			; A player who has landed by this point receives the spell normally.
+			Jump_SpellGate:
+				LDA btl_defender
+				AND #$03
+				TAX
+				LDA $6DE0, X
+				BNE Jump_DefenseReturn
+				; Return to bank 0C and perform the spell, then save the defender stats.
+				LDA #$B7
+				PHA
+				LDA #$8F
+				PHA
+				LDA #$B7
+				PHA
+				LDA #$CC
+				PHA
+				JMP Jump_DefenseReturn
 
 			Jump_AddCommand:
 				LDY #$00

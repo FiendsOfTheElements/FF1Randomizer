@@ -4,7 +4,7 @@
 ;;
 ;;  This file documents the inline hex patches applied by EnableDragoon in
 ;;  FF1Lib/Dragoon.cs. The bank 04 routines (JumpMainSource) and the RAM
-;;  stubs (JumpMenuSource, JumpTargetStubSource, JumpDrawStubSource,
+;;  stubs (JumpMenuSource, JumpDrawStubSource,
 ;;  JumpValidStubSource) live in FF1Lib/Dragoon.cs. PhaTrampoline is in
 ;;  FF1Lib/Throw.cs.
 ;;
@@ -66,13 +66,33 @@
 	JSR $6EF0
 ; 20F06E
 
+; Bank 04: trampoline images ($9420), copied by Jump_Enter to RAM $6E65.
+; Each PhaTrampoline switches to bank 04 through SwapPRG_L ($FE03).
+;   $6E65 -> $8B5B Jump_EnemyTarget      (saves A)
+;   $6E71 -> $8B5E Jump_EnemyAreaSpell   (saves A)
+;   $6E7D -> $8B61 Jump_SpellGate
+; Bank 04 returns to bank 0C through the RAM tail at $6EB6.
+
 ; Bank 0C: GetRandomPlayerTarget. After the vanilla AND #$01 check, go to
-; the RAM target-skip stub so an airborne player is never picked. This
-; overwrites the BNE and the first PLA, so the stub restores both PHAs
-; itself (PLA / TAX / PLA / RTS).
+; the RAM trampoline. Bank 04 skips airborne players and, if no valid target
+; remains, discards the saved registers and the caller's return address to
+; end the enemy's physical attack or single-target spell.
 [$B356 :: 0x33356]
 	JMP $6E65
 ; 4C656E
+
+; Bank 0C: Battle_CastMagicOnPlayer_NoLoad. Skip both the spell effect and
+; saving defender stats if the defender is airborne when the spell resolves.
+[$B5B0 :: 0x335B0]
+	JMP $6E7D
+; 4C7D6E
+
+; Bank 0C: Battle_CastMagicOnAllPlayers. Replaces AND #$03 / BNE @Next.
+; Skip dead, stoned, and airborne players before flashing the defender.
+[$B5C5 :: 0x335C5]
+	JMP $6E71
+	NOP
+; 4C716EEA
 
 ; Bank 0C: Battle_PlMag_IsPlayerValid. Go to the RAM validity stub so an
 ; airborne player is not a valid magic target.
