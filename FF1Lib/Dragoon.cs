@@ -135,7 +135,7 @@ namespace FF1Lib
 			PutInBank(0x04, 0x94A0, Blob.FromHex("488A489848A90C2003FE20CB9EA9042003FE68A868AA6860"));
 			/* Turn-gate trampoline, copied to RAM $6EF0: PHA cross-bank jump into
 			 * Jump_DoTurnGate in bank 04. It has to run from RAM because $A1BF only has
-			 * room for a JSR. */
+			 * room for a JSR. PhaTrampoline() is defined in FF1Lib/Throw.cs. */
 			PutInBank(0x04, 0x94B8, Blob.FromHex(Convert.ToHexString(PhaTrampoline(0x8B58, true))));
 
 			/* DrawCharacter ($9910) calls the hide-sprite stub so airborne characters are not drawn. */
