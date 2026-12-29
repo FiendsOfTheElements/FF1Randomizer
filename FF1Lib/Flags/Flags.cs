@@ -794,7 +794,7 @@ namespace FF1Lib
 		public bool? TouchIncludeBosses { get; set; } = false;
 
 		public bool? Lockpicking { get; set; } = false;
-		// Done
+		public bool? LockpickingInToFR { get; set; } = true;
 		public bool? ReducedLuck { get; set; } = false;
 
 		[IntegerFlag(1, 50)]

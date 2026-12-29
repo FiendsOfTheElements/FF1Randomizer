@@ -2509,6 +2509,11 @@
 		"description": "Having a thief in the party, when they reach the required level, allows players to open all locked doors. (Selecting level 1 will allow the thief to always unlock doors.)\n\n Enabling this flag also adds a -10 level requirement bonus and a +10 level requirement malus to blursed classes."
 	},
 	{
+		"Id": "LockpickingInToFR",
+		"title": "Allow Lockpicking in ToFR",
+		"description": "When enabled, allows the thief (or lockpicking class in Transmooglifier) to open locked doors in ToFR.\nWhen not enabled, posession of the Mystic KEY will always be needed to unlock locked doors in ToFR.\nDoes not affect Unlocked ToFR"
+	},
+	{
 		"Id": "ReducedLuckCheckBox",
 		"title": "Reduced Starting Luck",
 		"screenshot": "ReducedLuck.png",
