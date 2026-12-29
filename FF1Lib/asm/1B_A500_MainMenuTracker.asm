@@ -42,8 +42,6 @@ game_flags      = unsram+$200
 
 
 
-DrawMainItemBox    = $B8EF ; bank 0E
-
 CoordToNTAddr      = $DCAB ; bank 1F
 MenuCondStall      = $E12E ; bank 1F
 SwapPRG            = $FE03 ; bnak 1F
@@ -53,7 +51,7 @@ DEST_BANK   = $1B
 
 ;; this requires a new lockpicking routine. See 1B_9300_LockpickDoors.asm for details. The main thing
 ;; is a new CheckLockpicking routine that produces a 1 (lockpicking achieved) or 0 (no) for a given character.
-CheckLockpicking = $9350  ; bank $1B
+CheckLockpicking = $9368  ; bank $1B
 
 
 DrawMainMenuGoldBox = $B86E ; bank $0E
@@ -140,8 +138,10 @@ str_buf = $0300
 text_ptr = $3E
 ch_maxmp = $6328
 LOCKPICKING_ICON = $44
-OBJID_REVEALUNLOCKEDDOOR = $FA
-GMFLG_EVENT = $02
+
+OBJID_REVEALUNLOCKEDDOOR = $F9
+GMFLG_EVENT_LOCKED_DOOR  = %00000100
+GMFLG_EVENT_TOFR_DOOR    = %00001000   
 
 
 .ORG $A500 ; bank $1B
@@ -159,7 +159,7 @@ Lockpicking:
     LDA lut_ShowTristateLockpicking
     BNE Draw
       LDA game_flags+OBJID_REVEALUNLOCKEDDOOR
-      AND #GMFLG_EVENT
+      AND #GMFLG_EVENT_LOCKED_DOOR
       BEQ NoLockpicking
   Draw:
     STX tmp+$E
@@ -274,7 +274,7 @@ lut_ReminderSettings:
 ;   06. Water orb required?           0: no, 1: yes
 ;   07. Air orb required?             0: no, 1: yes
 ;   08. Talk to black orb necessary?  0: no, 1: yes, 2: yes, but black orb doesn't spoil
-;   09. Lockpicking available?
+;   09. Lockpicking available in ToFR?
 ;   0A. Spoil lockpicking?
 ;   0B. Unlocked ToFR?
 ;   0C. Spoil unlocked ToFR?
@@ -387,12 +387,17 @@ CheckGoMode:
     STA display_buf           ; will also be used as flag to check whether we've talked to black orb much further down
     LDY #OBJID_BLACKORB       ; load black orb objid here saves some bytes further down
     LDX lut_GoModeSettings+8  ; do we need to talk to black orb?
-    BEQ CheckLute             ; if not, skip ahead
+    BEQ CheckToFRDoor         ; if not, skip ahead
       JSR CheckGameEventFlag  ; Have we talked to black orb? (Y has black orb objid)
-      BCC CheckLute           ; if we haven't, we might still be in go mode, so go check other stuff
+      BCC CheckToFRDoor       ; if we haven't, we might still be in go mode, so go check other stuff
         LDA #BLACKORB_ICON    ; but if we have, we'll put the black orb icon in the display buffer.
         STA display_buf       ; this might be overwritten by the GoMode icon, or if still blank, it indicates we haven't talked to black orb
-
+CheckToFRDoor:        
+  LDA game_flags+OBJID_REVEALUNLOCKEDDOOR ; load the special door flag
+  AND #GMFLG_EVENT_TOFR_DOOR               ; see if we have opened the locked door in ToFR
+  BEQ CheckLute                          ; if so, we're definitely in go mode!
+    JMP DrawGoMode
+  ; otherwise...
 CheckLute:
   LDA item_lute               ; do we have LUTE?
   BEQ DrawBlackOrbOrGoModeJMP ; if not, jump ahead
@@ -447,7 +452,7 @@ CheckOrbsOrShards:
       CLC
       ADC tmp                   ; A now has the count of orbs lit
       CMP lut_GoModeSettings+3  ; compare with required number of orbs
-      BCC DrawBlackOrbOrGoModeJMP        ; if we didn't meet the goal, exit
+      BCC DrawBlackOrbOrGoMode        ; if we didn't meet the goal, exit
         ; code reaches here if we have lute and have met the orb requirements
         CMP #4                  ; if we have 4 orbs, then we can be sure we've made the Orb requirements,
         BEQ CheckKey            ; and we can go on to check the Key requirement.
@@ -471,25 +476,23 @@ CheckOrbsOrShards:
     BCC DrawBlackOrbOrGoMode
 
   CheckKey:
-    LDA item_mystickey    ; if we have key, we can show go mode!
-    BNE DrawGoMode        ; if not, check lockpicking
-      LDA lut_GoModeSettings+9  ; is lockpicking on?
-      BEQ UnlockedToFR          ; if not, check for unlocked ToFR
-        LDA lockpicking_status  ; have we achieved lockpicking? (set above; we won't reach this if lockpicking isn't on)
-        BEQ UnlockedToFR        ; if not, check for unlocked ToFR
-          ; code reaches here if we have achieved lockpicking, and are factually in go mode.
-          LDA lut_GoModeSettings+10 ; can we spoil lockpicking?
-          BNE DrawGoMode            ; if so, we can show go mode!
-            LDY #OBJID_REVEALUNLOCKEDDOOR ; this flag is set if we have already unlocked a locked door
-            JSR CheckGameEventFlag        
-            BCS DrawGoMode                ; if we have, we can show go mode for sure! Otherwise, we still need to check for unlocked ToFR
-    UnlockedToFR:
-      ; code reaches here if we have met lute and orb/shard requirements, but we either don't have the key, haven't achieved lockpicking
-      ; or we have achieved lockpicking but we don't want to spoil it.
-      LDA lut_GoModeSettings+11   ; is ToFR unlocked?
-      BEQ DrawBlackOrbOrGoMode          ; if not, move on
-        LDA lut_GoModeSettings+12 ; otherwise, we are in go mode, but we need to check if we can spoil that.
-        BEQ DrawBlackOrbOrGoMode        ; if not, we have to move on. Otherwise, we can show go mode!
+      LDA item_mystickey    ; if we have key, we can show go mode!
+      BNE DrawGoMode        ; if not, check lockpicking
+        LDA lut_GoModeSettings+9  ; is lockpicking available in ToFR?
+        BEQ UnlockedToFR          ; if not, check for unlocked ToFR
+          LDA lockpicking_status  ; have we achieved lockpicking? (set above; we won't reach this if lockpicking isn't on)
+          BEQ UnlockedToFR        ; if not, check for unlocked ToFR
+            ; code reaches here if we have achieved lockpicking and lockpicking is available in ToFR, so we are factually in go mode.
+            LDA lut_GoModeSettings+10 ; can we spoil lockpicking AND lockpicking allowed in ToFR? (neither is tristate)
+            BNE DrawGoMode            ; if so, we can show go mode!
+            ; otherwise check for UnlockedToFR
+      UnlockedToFR:
+        ; code reaches here if we have met lute and orb/shard requirements, but we either don't have the key, haven't achieved lockpicking
+        ; or we have achieved lockpicking but we don't want to spoil it. We also haven't opened the locked ToFR door.
+        LDA lut_GoModeSettings+11   ; is ToFR unlocked?
+        BEQ DrawBlackOrbOrGoMode    ; if not, we have to move on
+          LDA lut_GoModeSettings+12 ; otherwise, we are in go mode, but we need to check if we can spoil that.
+          BEQ DrawBlackOrbOrGoMode  ; if no, then we go on
 
   DrawGoMode:
     LDA #GOMODE_ICON

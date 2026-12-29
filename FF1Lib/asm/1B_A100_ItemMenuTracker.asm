@@ -130,6 +130,7 @@ OBJID_PIRATETERR_1 = $3F   ; townspeople that were terrorized by the
 OBJID_PIRATETERR_2 = $40   ;   pirates... they don't become visible until after
 OBJID_PIRATETERR_3 = $41   ;   you beat Bikke and claim the ship
 
+
 OBJID_REVEALBRIDGE = $FA   ; set when free bridge first appears on screen
 OBJID_REVEALCANAL  = $FB   ; set when free canal first appears on screen
 OBJID_REVEALSHIP   = $FC   ; set when free ship first appears on screen

@@ -118,10 +118,12 @@ namespace FF1Lib
 				WhiteMageHarmEveryone();
 			}
 
-			if ((bool)flags.Lockpicking)
+			// Lockpicking routines
 			{
+				
 				EnableLockpicking();
-				SetLockpickingLevel((int)flags.LockpickingLevelRequirement);
+				SetLockpickingInToFR((bool)flags.LockpickingInToFR);
+				SetLockpickingLevel(flags.LockpickingLevelRequirement,(bool)flags.Lockpicking);
 			}
 
 			// MP Growth
