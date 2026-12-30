@@ -2462,7 +2462,7 @@
 	},
 	{
 		"Id": "enableArchipelagoProgressionRandomRange",
-		"title": "Proggression Balancing",
+		"title": "Progression Balancing",
 		"screenshot": null,
 		"description": "Random value between chosen options. As low as 0, as high as 99."
 	},
