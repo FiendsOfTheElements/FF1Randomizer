@@ -154,7 +154,7 @@
 
 			if (tile.Area >= 0)
 			{
-				areadic[tile.Area].AddLink(areadic[entry.Area]);
+				areadic[tile.Area].AddLink(areadic[entry.Area], CFlags);
 			}
 			else
 			{
@@ -163,7 +163,7 @@
 				areadic.Add(area);
 				Tiles[entry.Coords.X, entry.Coords.Y].Area = area.Index;
 
-				area.AddLink(areadic[entry.Area]);
+				area.AddLink(areadic[entry.Area], CFlags);
 
 				CheckTile(entry.Coords.OwLeft, area.Index, tile.Tile);
 				CheckTile(entry.Coords.OwRight, area.Index, tile.Tile);

@@ -75,9 +75,9 @@ namespace FF1Lib.Sanity
 
 		private void BuildTunnels()
 		{
-			foreach(var area in main.Overworld.Areas.Values)
+			foreach (var area in main.Overworld.Areas.Values)
 			{
-				foreach(var enter in area.PointsOfInterest.Where(p => p.Type == SCPointOfInterestType.Tele))
+				foreach (var enter in area.PointsOfInterest.Where(p => p.Type == SCPointOfInterestType.Tele))
 				{
 					var dungeon = main.Dungeons.First(d => d.OverworldTeleport == enter.Teleport.OverworldTeleport);
 					var exits = dungeon.PointsOfInterest.Where(p => p.Type == SCPointOfInterestType.Exit);
@@ -102,12 +102,8 @@ namespace FF1Lib.Sanity
 		private void DoPathing()
 		{
 			short areaIndex = main.Overworld.Tiles[locations.StartingLocation.X, locations.StartingLocation.Y].Area;
-			SCOwArea area = main.Overworld.Areas[areaIndex];
 
-			foreach (var link in area.Links)
-			{
-				CheckArea(link, new SCRequirementsSet(SCRequirements.None));
-			}
+			CheckArea(areaIndex, new SCRequirementsSet(SCRequirements.None));
 
 			while (todoset.Count > 0)
 			{
@@ -499,7 +495,7 @@ namespace FF1Lib.Sanity
 			}
 			else
 			{
-				switch(poi.TalkRoutine)
+				switch (poi.TalkRoutine)
 				{
 					case TalkScripts.Talk_Bikke:
 						return new SCRequirementsSet(SCRequirements.None);

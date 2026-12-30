@@ -19,14 +19,17 @@
 			Links = new HashSet<short>();
 		}
 
-		public void AddLink(SCOwArea area)
+		public void AddLink(SCOwArea area, SCMapCheckFlags cFlags)
 		{
 			//One is Blocked
 			if ((Tile & SCBitFlags.Blocked) > 0 || (area.Tile & SCBitFlags.Blocked) > 0) return;
 
 			//One is Ocean
-			if ((Tile & SCBitFlags.Ocean) > 0 && (area.Tile & (SCBitFlags.River | SCBitFlags.ShipDock | SCBitFlags.Canal | SCBitFlags.Bridge)) == 0) return;
-			if ((area.Tile & SCBitFlags.Ocean) > 0 && (Tile & (SCBitFlags.River | SCBitFlags.ShipDock | SCBitFlags.Canal | SCBitFlags.Bridge)) == 0) return;
+			var oceanLinks = SCBitFlags.River | SCBitFlags.ShipDock | SCBitFlags.Canal | SCBitFlags.Bridge;
+			if (cFlags.HasFlag(SCMapCheckFlags.DockAnywhere)) oceanLinks |= SCBitFlags.Land;
+
+			if ((Tile & SCBitFlags.Ocean) > 0 && (area.Tile & oceanLinks) == 0) return;
+			if ((area.Tile & SCBitFlags.Ocean) > 0 && (Tile & oceanLinks) == 0) return;
 
 			area.Links.Add(Index);
 			Links.Add(area.Index);

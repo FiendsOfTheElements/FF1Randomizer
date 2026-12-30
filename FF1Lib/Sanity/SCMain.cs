@@ -26,7 +26,7 @@ namespace FF1Lib.Sanity
 
 		public SCOwMap Overworld { get; private set; }
 
-		public SCMain(StandardMaps _maps, Overworld _overworld, NpcObjectData _npcdata, TileSetsData tileSetsData, Teleporters _teleporters, OwLocationData locations, FF1Rom _rom)
+		public SCMain(StandardMaps _maps, Overworld _overworld, NpcObjectData _npcdata, TileSetsData tileSetsData, Teleporters _teleporters, OwLocationData locations, FF1Rom _rom, Flags flags)
 		{
 			maps = _maps;
 			overworldMap = _overworld.OverworldMap;
@@ -65,7 +65,10 @@ namespace FF1Lib.Sanity
 
 			//SCCoords bridge = new SCCoords(0x98, 0x98);
 			//SCCoords canal = new SCCoords(0x66, 0xA4);
-			Overworld = new SCOwMap(overworldMap, SCMapCheckFlags.None, _rom, owtileset, teleporters, locations.BridgeLocation, locations.CanalLocation);
+			SCMapCheckFlags cflags = SCMapCheckFlags.None;
+			if (flags.DockAnywhere == true) cflags |= SCMapCheckFlags.DockAnywhere;
+
+			Overworld = new SCOwMap(overworldMap, cflags, _rom, owtileset, teleporters, locations.BridgeLocation, locations.CanalLocation);
 
 			w.Stop();
 		}

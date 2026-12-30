@@ -50,7 +50,7 @@ namespace FF1Lib
 
 		public SCMain Main { get; private set; }
 
-		public SanityCheckerV2(StandardMaps _maps, Overworld _overworld, NpcObjectData _npcdata, Teleporters _teleporters, TileSetsData _tileSets, FF1Rom _rom, ItemShopSlot _declaredShopSlot)
+		public SanityCheckerV2(StandardMaps _maps, Overworld _overworld, NpcObjectData _npcdata, Teleporters _teleporters, TileSetsData _tileSets, FF1Rom _rom, ItemShopSlot _declaredShopSlot, Flags flags)
 		{
 			rom = _rom;
 			overworld = _overworld;
@@ -71,7 +71,7 @@ namespace FF1Lib
 
 			UpdateNpcRequirements();
 
-			Main = new SCMain(maps, overworld, _npcdata, tileSets, teleporters, locations, _rom);
+			Main = new SCMain(maps, overworld, _npcdata, tileSets, teleporters, locations, _rom, flags);
 		}
 		public void SetShipLocation(int dungeonindex)
 		{

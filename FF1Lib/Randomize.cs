@@ -287,7 +287,7 @@ public partial class FF1Rom : NesRom
 		await this.Progress("Building Placement Logic");
 
 		// Create Logic Checker
-		sanityChecker = new SanityCheckerV2(Maps, Overworld, NpcData, Teleporters, TileSetsData, this, ShopData.ItemShopSlot);
+		sanityChecker = new SanityCheckerV2(Maps, Overworld, NpcData, Teleporters, TileSetsData, this, ShopData.ItemShopSlot, flags);
 		if (!sanityChecker.CheckSanity(ItemLocations.AllQuestItemLocations.ToList(), null, flags, true).Complete) throw new InsaneException("Not Completable");
 
 		await this.Progress(flags.VanillaPlacement ? "Placing Treasures" : "Shuffling Treasures");
