@@ -2425,6 +2425,60 @@
 		"description": "Add incentivized equipment to the common treasure pool."
 	},
 	{
+		"Id": "enableArchipelagoAccessibilty",
+		"title": "Accessibility Options",
+		"screenshot": null,
+		"description": "Set rules for reachability of your items/locations.\n**Full:** ensure everything can be reached and acquired.\n**Minimal:** ensure what is needed to reach your goal can be acquired.\n**Random** is a coin toss between the two."
+	},
+	{
+		"Id": "enableArchipelagoProgressionCheckbox",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.\nA lower setting means more getting stuck. A higher setting means less getting stuck.\nThis is a range option. Accepted values: Normal range: 0 - 99"
+	},
+	{
+		"Id": "enableArchipelagoProgressionRandom",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "Totally Random value between 0-99"
+	},
+	{
+		"Id": "enableArchipelagoProgressionRandomLow",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "Random value between 0-99 with bias toward the lower end of the range."
+	},
+	{
+		"Id": "enableArchipelagoProgressionRandomMiddle",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "Random value between 0-99 with bias toward the middle of the range"
+	},
+	{
+		"Id": "enableArchipelagoProgressionRandomHigh",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "Random value between 0-99 with bias toward the higher end of the range."
+	},
+	{
+		"Id": "enableArchipelagoProgressionRandomRange",
+		"title": "Progression Balancing",
+		"screenshot": null,
+		"description": "Random value between chosen options. As low as 0, as high as 99."
+	},
+	{
+		"Id": "enableArchipelagoCustom",
+		"title": "Custom options for Progression Balancing and Accessibilty",
+		"screenshot": null,
+		"description": "Enables hidden options to allow more customization for Progression and Accessibility options.\nSelecting more than one option will cause the Archipelago Generator to pick a random selection based on the Weights for each option."
+	},
+	{
+		"Id": "enableArchipelagoWeights",
+		"title": "Weighted options for Progression Balancing and Accessibility",
+		"screenshot": null,
+		"description": "Enables hiddon options to allow weighted options for Progression and Accessibility.\nIf more than one option is selected, weight values are added together. Then each option is divided by the sum of all to determine the chance for each.\nFor Example:\nrandom-low: 5\nrandom-high:15\n\"50\": 30\nSum of all is 5+15+30=50\nrandom-high has a 15/50 weight, or 30%\nAny weight set to 0 will disable that option (as well as not selecting the checkbox)"
+	},
+	{
 		"Id": "procGenEarth1",
 		"title": "Generated Earth Cave B1",
 		"screenshot": "procGenEarth1.png",
@@ -2884,10 +2938,21 @@
 		"screenshot": "throwDropDown.png",
 		"description": "Off: Vanilla behavior\nBlursing: Adds a Throw blursing, which can be assigned to any character.\nNinja only: Always add the Throw command to the Ninja.\n\nThrowing a weapon removes it from your inventory. It always hits and crits, dealing (Hits × 2 × Weapon Attack) plus any matching type/element bonus once, ignoring Strength and enemy Absorb."
 	},
-	{
+  {
 		"Id": "dragoonCheckBox",
 		"title": "Dragoon",
 		"screenshot": "dragoonCheckBox.png",
 		"description": "Adds a Dragoon blursing, which can be assigned to any character. This gives the character the JUMP command in battle.\n\nJumping always hits and crits on landing, dealing (Hits × 2 × Base Damage) minus enemy Absorb, where Base Damage includes Strength, Weapon Attack, and any matching type/element bonus."
+
+	},
+	{
+		"Id": "archipelagoBasicPresetToolTipBox",
+		"title": "Archipelago Basic",
+		"description": "Basic preset for the Archipelago multiworld beginner.\n- Alternate Goal: Shard Hunt\n- Oops! All Loose. All chests and NPC rewards have an AP ITEM.\n- Map Edits! A few extra docks incase your floater is deep.\n- Save On Game Over! Kraken deleted your party after a nice grind? Have no fear, your levels are still there! (but don't forget to restock potions!)"
+	},
+	{
+		"Id": "archipelagoAdvancedPresetToolTipBox",
+		"title": "Archipelago Advanced",
+		"description": "A more challenging preset for the Archipelago multiworld experienced player. The Archipelago Basic preset, with a few twists!\n- Procgen Things! Overworld, Waterfall and Tiamat's Lair are not going to look like you remember. Have fun exploring!\n- Higher Enemy/Boss Scaling, but also FOG has been boosted.\n- AIRBOAT! Cause who wants to find the \"Ryukahn Desert\"?\n- In BK mode? Go find a grind and get to level 20 to unlock Thief Lockpicking (hope you took one!)"
 	}
 ]

@@ -38,6 +38,7 @@
 		{
 			<PresetsTab Flags="@Flags" UpdateAction="@UpdateAction" SetStatusMessage="@SetStatusMessage" loadDefault="@loadDefault" SetDefaultLoaded="@SetDefaultLoaded" noTabLayout="@noTabLayout" presetName="@presetName" SetPresetName="@SetPresetName" />
 			<GoalTab Flags="@Flags" UpdateAction="@UpdateAction" Preferences="@Preferences" noTabLayout="@noTabLayout" />
+			<ArchipelagoTab Flags="@Flags" UpdateAction="@UpdateAction" Preferences="@Preferences" noTabLayout="@noTabLayout" />
 			<ScaleTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 			<IncentivesTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 			<OverworldTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
@@ -67,6 +68,12 @@
 							<BSTabLabel>Goal</BSTabLabel>
 							<BSTabContent>
 								<GoalTab Flags="@Flags" Preferences="@Preferences" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
+							</BSTabContent>
+						</BSTab>
+						<BSTab>
+							<BSTabLabel>Archipelago</BSTabLabel>
+							<BSTabContent>
+								<ArchipelagoTab Flags="@Flags" Preferences="@Preferences" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 							</BSTabContent>
 						</BSTab>
 						<BSTab>

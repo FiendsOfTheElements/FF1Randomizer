@@ -456,7 +456,7 @@ public partial class FF1Rom : NesRom
 		// Archipelago
 		if (flags.Archipelago)
 		{
-			Archipelago exporter = new Archipelago(this, itemPlacement, sanityChecker, expChests, PlacementContext, Overworld.Locations, seed, flags, unmodifiedFlags, preferences);
+			Archipelago exporter = new Archipelago(this, itemPlacement, sanityChecker, expChests, PlacementContext, Overworld.Locations, seed, flags, unmodifiedFlags, preferences, rng);
 			Utilities.ArchipelagoCache = exporter.Work();
 		}
 

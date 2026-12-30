@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using FF1Lib.archipelago;
 using Newtonsoft.Json.Linq;
+using System.Security.Cryptography;
 
 namespace FF1Lib
 {
@@ -24,10 +25,11 @@ namespace FF1Lib
 		OwLocationData locations;
 		ItemPlacement itemPlacement;
 		Blob seed;
+		MT19337 rng;
 
 		public string Json { get; private set; }
 
-		public Archipelago(FF1Rom _rom, ItemPlacement _itemPlacement, SanityCheckerV2 checker, ExpChests _expChests, PlacementContext _incentivesData, OwLocationData _locations, Blob _seed, Flags _flags, Flags _originflags, Preferences _preferences)
+		public Archipelago(FF1Rom _rom, ItemPlacement _itemPlacement, SanityCheckerV2 checker, ExpChests _expChests, PlacementContext _incentivesData, OwLocationData _locations, Blob _seed, Flags _flags, Flags _originflags, Preferences _preferences, MT19337 _rng)
 		{
 			rom = _rom;
 			expChests = _expChests;
@@ -38,6 +40,7 @@ namespace FF1Lib
 			seed = _seed;
 			locations = _locations;
 			preferences = _preferences;
+			rng = _rng;
 			var generatedPlacement = itemPlacement.PlacedItems;
 
 			var kiPlacement = generatedPlacement.Where(r => ItemLists.AllQuestItems.Contains(r.Item) && r.Item != Item.Bridge).ToList();
@@ -64,48 +67,26 @@ namespace FF1Lib
 				kiPlacement.AddRange(generatedPlacement.Where(r => r.Item >= Item.Gold10 && r.Item < expChests.FirstExpItem));
 			}
 
-			/* legacy Archipelago equipment option
-			switch (flags.ArchipelagoEquipment)
-			{
-				case ArchipelagoEquipment.Common:
-					AddCommonEquipment(kiPlacement, generatedPlacement);
-					AddRareEquipment(kiPlacement, generatedPlacement);
-					AddLegendaryEquipment(kiPlacement, generatedPlacement);
-					AddCasterEquipment(kiPlacement, generatedPlacement);
-					break;
-				case ArchipelagoEquipment.Rare:
-					AddRareEquipment(kiPlacement, generatedPlacement);
-					AddLegendaryEquipment(kiPlacement, generatedPlacement);
-					AddCasterEquipment(kiPlacement, generatedPlacement);
-					break;
-				case ArchipelagoEquipment.Legendary:
-					AddLegendaryEquipment(kiPlacement, generatedPlacement);
-					AddCasterEquipment(kiPlacement, generatedPlacement);
-					break;
-				case ArchipelagoEquipment.CasterItems:
-					AddCasterEquipment(kiPlacement, generatedPlacement);
-					break;
-				case ArchipelagoEquipment.Incentivized:
-					AddIncentivizedEquipment(kiPlacement, generatedPlacement);
-					break;
-			} */
-
-			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCommonEquipment) 
+			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCommonEquipment)
 			{
 				AddCommonEquipment(kiPlacement, generatedPlacement);
 			}
+
 			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoRareEquipment)
 			{
 				AddRareEquipment(kiPlacement, generatedPlacement);
 			}
+
 			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoLegendaryEquipment)
 			{
 				AddLegendaryEquipment(kiPlacement, generatedPlacement);
 			}
+
 			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoCasterEquipment)
 			{
 				AddCasterEquipment(kiPlacement, generatedPlacement);
 			}
+
 			if ((bool)flags.ArchipelagoEquipment && (bool)flags.ArchipelagoIncentiveEquipment)
 			{
 				AddIncentivizedEquipment(kiPlacement, generatedPlacement);
@@ -214,19 +195,23 @@ namespace FF1Lib
 				permalink = ((FFRVersion.Branch == "master") ? FFRVersion.Version.Replace('.', '-') : "beta-" + FFRVersion.Sha.PadRight(8).Substring(0, 8)) + ".finalfantasyrandomizer.com/?s=" + seed.ToHex() + "&f=" + Flags.EncodeFlagsText(originalFlags),
 				options = new ArchipelagoFFROptions
 				{
-					items = logic.RewardSources.GroupBy(r => GetItemId(r.RewardSource.Item)).ToDictionary(r => GetItemName(r.First().RewardSource.Item), r => new ArchipelagoItem { id = r.Key, count = r.Count(), incentive = incentivesData.IncentiveItems.Contains(r.First().RewardSource.Item) }),
+					progression_balancing = GetProgressionBalance(),
+					accessibility = GetAccessibility(),
+					items = logic.RewardSources.GroupBy(r => GetItemId(r.RewardSource.Item)).ToDictionary(
+						r => GetItemName(r.First().RewardSource.Item),
+						r => new ArchipelagoItem {
+							id = r.Key,
+							count = r.Count(),
+							incentive = incentivesData.IncentiveItems.Contains(r.First().RewardSource.Item)}),
 					locations = logic.RewardSources.ToDictionary(
 						r => apLocationNames.TryGetValue(GetLocationId(r), out var locname) ? locname : r.RewardSource.Name,
 						r => GetLocationId(r)),
-					priority_locations = logic.RewardSources.Where(r => IsLocationIncentivized(r))
-						.Select(r => apLocationNames.TryGetValue(GetLocationId(r), out var locname) ? locname : r.RewardSource.Name)
-						.ToList(),
-					//locations2 = logic.RewardSources.ToDictionary(
-					//	r => apLocationNames.TryGetValue(GetLocationId(r), out var locname) ? locname : r.RewardSource.Name,
-					//	r => new ArchipelagoLocation { id = GetLocationId(r), incentive = IsLocationIncentivized(r) }),
 					rules = logic.RewardSources.ToDictionary(
 						r => apLocationNames.TryGetValue(GetLocationId(r), out var locname) ? locname : r.RewardSource.Name,
-						r => GetRule(r))
+						r => GetRule(r)),
+					priority_locations = logic.RewardSources.Where(
+						r => IsLocationIncentivized(r)).Select(
+						r => apLocationNames.TryGetValue(GetLocationId(r), out var locname) ? locname : r.RewardSource.Name).ToList()
 				}
 			};
 
@@ -410,67 +395,111 @@ namespace FF1Lib
 
 			return (int)item + ItemOffset;
 		}
+
+		private Dictionary<string, int> GetProgressionBalance()
+		{
+			var progression_balance = new Dictionary<string, int>();
+			int randomProg = rng.Between(0, 99);
+
+			progression_balance[flags.ArchipelagoProgression.ToString()] = flags.ArchipelagoProgressionWeight;
+
+			if (flags.ArchipelagoCustom == true)
+			{
+				if (flags.ArchipelagoProgressionRandom == true)
+				{
+					progression_balance[randomProg.ToString()] = flags.ArchipelagoProgressionRandomWeight;
+				}
+				if (flags.ArchipelagoProgressionRandomLow == true)
+				{
+					progression_balance["random-low"] = flags.ArchipelagoProgressionRandomLowWeight;
+				}
+				if (flags.ArchipelagoProgressionRandomMiddle == true)
+				{
+					progression_balance["random-middle"] = flags.ArchipelagoProgressionRandomMiddleWeight;
+				}
+				if (flags.ArchipelagoProgressionRandomHigh == true)
+				{
+					progression_balance["random-high"] = flags.ArchipelagoProgressionRandomHighWeight;
+				}
+				if (flags.ArchipelagoProgressionRandomRange == true)
+				{
+					progression_balance[$"random-range-{flags.ArchipelagoProgressionRandomRangeLow}-{flags.ArchipelagoProgressionRandomRangeHigh}" ] = flags.ArchipelagoProgressionRandomRangeWeight;
+				}
+			}
+
+			return progression_balance;
+		}
+
+		public Dictionary<string, int> GetAccessibility()
+		{
+			var accessibility_balance = new Dictionary<string, int>();
+
+			if ((flags.ArchipelagoAccessibilityFull == false) && (flags.ArchipelagoAccessibilityMinimal == false) && (flags.ArchipelagoAccessibilityRandom == false))
+			{
+				switch (flags.ArchipelagoAccessibilityDropdown)
+				{
+					case ArchipelagoAccessibilityDropdown.Full:
+						accessibility_balance["full"] = flags.ArchipelagoAccessibilityFullWeight;
+						break;
+					case ArchipelagoAccessibilityDropdown.Minimal:
+						accessibility_balance["minimal"] = flags.ArchipelagoAccessibilityMinimalWeight;
+						break;
+					case ArchipelagoAccessibilityDropdown.Random:
+						accessibility_balance["random"] = flags.ArchipelagoAccessibilityRandomWeight;
+						break;
+				}
+			}
+			else
+			{
+				if (flags.ArchipelagoAccessibilityFull == true)
+				{
+					accessibility_balance["full"] = flags.ArchipelagoAccessibilityFullWeight;
+				}
+				if (flags.ArchipelagoAccessibilityMinimal == true)
+				{
+					accessibility_balance["minimal"] = flags.ArchipelagoAccessibilityMinimalWeight;
+				}
+				if (flags.ArchipelagoAccessibilityRandom == true)
+				{
+					accessibility_balance["random"] = flags.ArchipelagoAccessibilityRandomWeight;
+				}
+			}
+
+			return accessibility_balance;
+		}
 	}
 
 	public class ArchipelagoOptions
 	{
 		public string game { get; set; }
-
 		public string description { get; set; }
 		public string permalink { get; set; }
-
 		public string name { get; set; }
-
 		[JsonProperty("Final Fantasy")]
 		public ArchipelagoFFROptions options { get; set; }
 	}
+
 	public class ArchipelagoFFROptions
 	{
-		public Dictionary<string, ArchipelagoItem> items { get; set; }
-
-		public Dictionary<string, int> locations { get; set; }
-
-		//public Dictionary<string, ArchipelagoLocation> locations2 { get; set; }
-
-		public Dictionary<string, List<List<string>>> rules { get; set; }
+		public Dictionary<string, int> progression_balancing { get; set; }
+		public Dictionary<string, int> accessibility { get; set; }
 		public List<string> priority_locations { get; set; }
-	}
-
-	public class ArchipelagoLocation
-	{
-		public int id { get; set; }
-
-		public bool incentive { get; set; }
+		public Dictionary<string, ArchipelagoItem> items { get; set; }
+		public Dictionary<string, int> locations { get; set; }
+		public Dictionary<string, List<List<string>>> rules { get; set; }
 	}
 
 	public class ArchipelagoItem
 	{
 		public int id { get; set; }
-
 		public int count { get; set; }
-
 		public bool incentive { get; set; }
 	}
 
-	public enum ArchipelagoEquipment
+	public enum ArchipelagoAccessibilityDropdown
 	{
-		[Description("None")]
-		None,
-
-		[Description("All Equipment")]
-		Common,
-
-		[Description("Rare, Legendary & Caster Items")]
-		Rare,
-
-		[Description("Legendary & Caster Items")]
-		Legendary,
-
-		[Description("Caster Items")]
-		CasterItems,
-
-		[Description("Incentivized Equipment")]
-		Incentivized
+		Full,
+		Minimal,
+		Random
 	}
 }
-

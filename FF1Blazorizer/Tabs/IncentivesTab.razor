@@ -147,9 +147,27 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="incentivizeBridgeCheckBox" IsEnabled="@((Flags.NPCItems != false) && (Flags.FreeBridge != true))" @bind-Value="Flags.IncentivizeBridgeItem">Bridge</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" DisableTooltip Id="incentivizeTailCheckBox" IsEnabled="@(!Flags.Archipelago && ((Flags.ChestsKeyItems != false) && (Flags.NoTail != true) && (Flags.FreeTail != true)))"
 				Value="@(Flags.Archipelago ? Flags.IsTailAvailable : Flags.IncentivizeTail)" ValueChanged="@(value => Flags.IncentivizeTail = value)">Tail</TriStateCheckBox>
-			@if (Flags.ShardHunt && Flags.Archipelago && (bool)Flags.ArchipelagoShards)
+			@if (Flags.ShardHunt && Flags.Archipelago && (Flags.ArchipelagoShards == null))
 			{
-				<CheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="true">Shards (@Flags.IncentivizedShardCount)</CheckBox>
+				@if (Flags.IncentivizedShardCountMin == Flags.IncentivizedShardCountMax)
+				{
+					<TriStateCheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="null">Shards (@Flags.IncentivizedShardCountMax)</TriStateCheckBox>
+				}
+				else
+				{
+					<TriStateCheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="null">Shards (@Flags.IncentivizedShardCountMin-@Flags.IncentivizedShardCountMax)</TriStateCheckBox>
+				}
+			}
+			@if (Flags.ShardHunt && Flags.Archipelago && (Flags.ArchipelagoShards == true))
+			{
+				@if (Flags.IncentivizedShardCountMin == Flags.IncentivizedShardCountMax)
+				{
+					<TriStateCheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="true">Shards (@Flags.IncentivizedShardCountMax)</TriStateCheckBox>
+				}
+				else
+				{
+					<TriStateCheckBox DisableTooltip Id="incentivizeShardsCheckBox" IsEnabled="false" Value="true">Shards (@Flags.IncentivizedShardCountMin-@Flags.IncentivizedShardCountMax)</TriStateCheckBox>
+				}
 			}
 			<div class="checkbox-cell"></div>
 			<TriStateCheckBox UpdateAction="@UpdateAction"DisableTooltip Id="incentivizeMasamuneCheckBox" IsEnabled="@((Flags.Treasures != false) && (Flags.NoMasamune != true))" @bind-Value="Flags.IncentivizeMasamune">Masamune</TriStateCheckBox>

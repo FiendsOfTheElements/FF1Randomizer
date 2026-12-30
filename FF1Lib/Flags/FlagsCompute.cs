@@ -110,52 +110,55 @@ namespace FF1Lib
 		// AP includes every available quest item except Bridge, regardless of the saved incentive settings.
 		private (string Name, string Icon, bool? Enabled)[] ItemIncentives =>
 		[
-			("Adamant", "", Archipelago | IncentivizeAdamant),
-			("Bridge", "", IncentivizeBridge),
-			("Bottle", "", Archipelago | IncentivizeBottle),
-			("Canal", "", Archipelago ? IsCanalAvailable : IncentivizeCanal),
-			("Canoe", "", Archipelago ? !IsCanoeFree : IncentivizeCanoe),
-			("Chime", "", Archipelago | IncentivizeChime),
-			("Cloth", "", IncentivizeBad),
-			("Crown", "", Archipelago | IncentivizeCrown),
-			("Crystal", "", Archipelago | IncentivizeCrystal),
-			("Cube", "", Archipelago | IncentivizeCube),
-			("Floater", "", Archipelago ? !IsFloaterRemoved : IncentivizeFloater),
-			("Herb", "", Archipelago | IncentivizeHerb),
-			("Key", "", Archipelago | IncentivizeKey),
-			("Lute", "", Archipelago ? !FreeLute : IncentivizeLute),
-			("Oxyale", "", Archipelago | IncentivizeOxyale),
-			("Rod", "", Archipelago ? !FreeRod : IncentivizeRod),
-			("Ruby", "", Archipelago | IncentivizeRuby),
-			("Ship", "", Archipelago ? !IsShipFree : IncentivizeShip),
-			("Slab", "", Archipelago | IncentivizeSlab),
-			("Tail", "", Archipelago ? IsTailAvailable : IncentivizePromotion),
-			("Tnt", "", Archipelago | IncentivizeTnt),
-			("Masmune", "\U0001F5E1", IncentivizeMasamune & !NoMasamune),
-			("Katana", "\U0001F5E1", IncentivizeKatana),
-			("Vorpal", "\U0001F5E1", IncentivizeVorpal),
-			("XCalber", "\U0001F5E1", IncentivizeXcalber & !NoXcalber),
-			("Defense", "\U0001F5E1", IncentivizeDefCastWeapon),
-			("Mage", "\U0001F9D9", IncentivizeOtherCastWeapon),
-			("Thor", "\U0001F528", IncentivizeOffCastWeapon),
-			("Opal", "\U0001F48D", IncentivizeOpal),
-			("Power", "\U0001F94A", IncentivizeOtherCastArmor),
-			("PowerRod", "", IncentivizePowerRod),
-			("Black", "\U0001F9E5", IncentivizeOffCastArmor),
-			("White", "\U0001F455", IncentivizeDefCastArmor),
-			("Ribbon", "\U0001F380", IncentivizeRibbon),
-			("Ribbon", "\U0001F380", IncentivizeRibbon2),
-			("65000G", "", Incentivize65K),
+			("Adamant", ", ", Archipelago | IncentivizeAdamant),
+			("Bridge", ", ", IncentivizeBridge),
+			("Bottle", ", ", Archipelago | IncentivizeBottle),
+			("Canal", ", ", Archipelago ? IsCanalAvailable : IncentivizeCanal),
+			("Canoe", ", ", Archipelago ? !IsCanoeFree : IncentivizeCanoe),
+			("Chime", ", ", Archipelago | IncentivizeChime),
+			("Cloth", ", ", IncentivizeBad),
+			("Crown", ", ", Archipelago | IncentivizeCrown),
+			("Crystal", ", ", Archipelago | IncentivizeCrystal),
+			("Cube", ", ", Archipelago | IncentivizeCube),
+			("Floater", ", ", Archipelago ? !IsFloaterRemoved : IncentivizeFloater),
+			("Herb", ", ", Archipelago | IncentivizeHerb),
+			("Key", ", ", Archipelago | IncentivizeKey),
+			("Lute", ", ", Archipelago ? !FreeLute : IncentivizeLute),
+			("Oxyale", ", ", Archipelago | IncentivizeOxyale),
+			("Rod", ", ", Archipelago ? !FreeRod : IncentivizeRod),
+			("Ruby", ", ", Archipelago | IncentivizeRuby),
+			("Ship", ", ", Archipelago ? !IsShipFree : IncentivizeShip),
+			("Slab", ", ", Archipelago | IncentivizeSlab),
+			("Tail", ", ", Archipelago ? IsTailAvailable : IncentivizePromotion),
+			("Tnt", ", ", Archipelago | IncentivizeTnt),
+			("Masmune", "\U0001F5E1, ", IncentivizeMasamune & !NoMasamune),
+			("Katana", "\U0001F5E1, ", IncentivizeKatana),
+			("Vorpal", "\U0001F5E1, ", IncentivizeVorpal),
+			("XCalber", "\U0001F5E1, ", IncentivizeXcalber & !NoXcalber),
+			("Defense", "\U0001F5E1, ", IncentivizeDefCastWeapon),
+			("Mage", "\U0001F9D9, ", IncentivizeOtherCastWeapon),
+			("Thor", "\U0001F528, ", IncentivizeOffCastWeapon),
+			("Opal", "\U0001F48D, ", IncentivizeOpal),
+			("Power", "\U0001F94A, ", IncentivizeOtherCastArmor),
+			("PowerRod", ", ", IncentivizePowerRod),
+			("Black", "\U0001F9E5, ", IncentivizeOffCastArmor),
+			("White", "\U0001F455, ", IncentivizeDefCastArmor),
+			("Ribbon", "\U0001F380, ", IncentivizeRibbon),
+			("Ribbon", "\U0001F380, ", IncentivizeRibbon2),
+			("65000G", ", ", Incentivize65K),
 		];
 
-		public int IncentivizedShardCount => (ShardHunt && Archipelago && (bool)ArchipelagoShards) ? Math.Min(ShardCount.GoalRange().Max, ShardPoolSize) : 0;
-		public int IncentivizedItemCountMin => IncentivizedShardCount + ItemIncentives.Count(item => item.Enabled == true);
-		public int IncentivizedItemCountMax => IncentivizedShardCount + ItemIncentives.Count(item => item.Enabled != false);
+		public int IncentivizedShardCountMin => (ArchipelagoShards != false) ? Math.Min(ShardCount.GoalRange().Min, ShardPoolSize) : 0;
+		public int IncentivizedShardCountMax => (ArchipelagoShards != false) ? Math.Min(ShardCount.GoalRange().Max, ShardPoolSize) : 0;
+		public int IncentivizedItemCountMin => ArchipelagoShards == null ? ItemIncentives.Count(item => item.Enabled == true) : IncentivizedShardCountMin + ItemIncentives.Count(item => item.Enabled == true);
+		public int IncentivizedItemCountMax => IncentivizedShardCountMax + ItemIncentives.Count(item => item.Enabled != false);
 
 		public string IncentivizedItems => string.Concat(ItemIncentives
 			.Where(item => item.Enabled != false)
-			.Select(item => $"{item.Name}{(item.Enabled == null ? "?" : "")}{item.Icon} "))
-			+ (ShardHunt && Archipelago && (bool)ArchipelagoShards ? $"{IncentivizedShardCount} Shards" : "");
+			.Select(item => $"{item.Name}{(item.Enabled == null ? "?" : "")}{item.Icon}"))
+			+ ((Archipelago == true && ArchipelagoShards != false) ? $"Shards({(IncentivizedShardCountMin != IncentivizedShardCountMax
+					? $"{IncentivizedShardCountMin}-{IncentivizedShardCountMax}" : $"{IncentivizedShardCountMax}")})" : "")
+			+ ((Archipelago == true && ArchipelagoShards == null) ? "?" : "");
 
 		public bool IncentivizeKingConeria => (NPCItems ?? false) && (IncentivizeFreeNPCs ?? false);
 		public bool IncentivizePrincess => (NPCItems ?? false) && (IncentivizeFreeNPCs ?? false);
