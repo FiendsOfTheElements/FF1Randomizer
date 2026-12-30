@@ -2432,7 +2432,7 @@
 	},
 	{
 		"Id": "enableArchipelagoProgressionCheckbox",
-		"title": "Proggression Balancing",
+		"title": "Progression Balancing",
 		"screenshot": null,
 		"description": "A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.\nA lower setting means more getting stuck. A higher setting means less getting stuck.\nThis is a range option. Accepted values: Normal range: 0 - 99"
 	},
