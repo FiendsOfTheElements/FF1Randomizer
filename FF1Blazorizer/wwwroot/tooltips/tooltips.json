@@ -2438,7 +2438,7 @@
 	},
 	{
 		"Id": "enableArchipelagoProgressionRandom",
-		"title": "Proggression Balancing",
+		"title": "Progression Balancing",
 		"screenshot": null,
 		"description": "Totally Random value between 0-99"
 	},
