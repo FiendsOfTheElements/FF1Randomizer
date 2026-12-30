@@ -490,6 +490,7 @@
 		"EverythingHasDeathTouch": false,
 		"EverythingHasDeathTouchExcludeFiends": false,
 		"Lockpicking": true,
+		"LockpickingInToFR": false,
 		"LockpickingLevelRequirement": 15,
 		"WhiteMageHarmEveryone": true,
 		"DisableStunTouch": true
