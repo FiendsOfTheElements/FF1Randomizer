@@ -524,6 +524,7 @@
 		"IncreaseDarkPenalty": false,
 		"TouchIncludeBosses": false,
 		"Lockpicking": false,
+		"LockpickingInToFR": false,
 		"ReducedLuck": false,
 		"LockpickingLevelRequirement": 15,
 		"WhiteMageHarmEveryone": false,
