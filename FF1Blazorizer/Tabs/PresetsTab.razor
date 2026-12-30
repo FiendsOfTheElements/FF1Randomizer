@@ -59,6 +59,12 @@
 		Explore a completely new, randomly generated overworld.
 		</p>
 
+		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Basic") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Basic"))">Select</a>
+		<p class="preset-paragraph">
+		<ToolTipBox id="archipelagoBasicPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Archipelago Basic</strong></ToolTipBox>
+		Basic preset for the Archipelago multiworld beginner.
+		</p>
+
 		</div>
 
 		<div class="col1 full">
@@ -112,6 +118,12 @@
 		<p class="preset-paragraph">
 		<ToolTipBox id="lichRevengePresetCheckBox" UpdateAction="@UpdateAction"><strong>Lich's Revenge</strong></ToolTipBox>
 		Lich is having his revenge, unleashing his undead hordes upon the world!
+		</p>
+
+		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Advanced") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Advanced"))">Select</a>
+		<p class="preset-paragraph">
+		<ToolTipBox id="archipelagoAdvancedPresetToolTipBox" UpdateAction="@UpdateAction"><strong>A More Advanced Archipelago Preset</strong></ToolTipBox>
+		A more challenging preset for the Archipelago multiworld experienced player.
 		</p>
 
 		</div>
@@ -193,10 +205,10 @@
 
 		<p>
 			Load from JSON:
-			<input type="file" id="presetInput" accept=".json" @onchange="OnPresetChanged" /> 
+			<input type="file" id="presetInput" accept=".json" @onchange="OnPresetChanged" />
 		</p>
 
-		
+
 
 		</div>
 
@@ -349,6 +361,6 @@
 		StateHasChanged();
 	}
 
-		
+
 
 }
