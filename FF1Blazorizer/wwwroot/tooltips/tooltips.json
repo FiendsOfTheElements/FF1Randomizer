@@ -2450,7 +2450,7 @@
 	},
 	{
 		"Id": "enableArchipelagoProgressionRandomMiddle",
-		"title": "Proggression Balancing",
+		"title": "Progression Balancing",
 		"screenshot": null,
 		"description": "Random value between 0-99 with bias toward the middle of the range"
 	},
