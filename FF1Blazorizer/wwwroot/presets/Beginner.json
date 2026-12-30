@@ -566,6 +566,7 @@
 		"PoisonSetDamageValue": 3,
 		"TouchIncludeBosses": true,
 		"Lockpicking": true,
+		"LockpickingInToFR": true,
 		"ReducedLuck": false,
 		"LockpickingLevelRequirement": 15,
 		"WhiteMageHarmEveryone": true,
