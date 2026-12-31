@@ -43,7 +43,7 @@ namespace FF1Lib
 					MapEditsToApply.Add(ConeriaToDwarves);
 				}
 
-				if ((bool)flags.MapOpenProgressionExtended) MapEditsToApply.Add(DwarvesNorthwestGrass);
+				if ((bool)flags.MapOpenProgression && (bool)flags.MapOpenProgressionExtended) MapEditsToApply.Add(DwarvesNorthwestGrass);
 
 				if ((bool)flags.MapOpenProgressionDocks)
 				{

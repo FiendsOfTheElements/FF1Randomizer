@@ -2565,7 +2565,7 @@
 	{
 		"Id": "LockpickingInToFR",
 		"title": "Allow Lockpicking in ToFR",
-		"description": "When enabled, allows the thief (or lockpicking class in Transmooglifier) to open locked doors in ToFR.\nWhen not enabled, posession of the Mystic KEY will always be needed to unlock locked doors in ToFR.\nDoes not affect Unlocked ToFR"
+		"description": "When enabled, allows the thief (or lockpicking class in Transmooglifier) to open locked doors in ToFR.\nWhen not enabled, posession of the Mystic KEY will always be needed to unlock locked doors in ToFR.\nDoes not affect Unlocked ToFR."
 	},
 	{
 		"Id": "ReducedLuckCheckBox",
@@ -2650,6 +2650,11 @@
 		"description": "Introduction to the randomizer, and the basis for most of the other presets."
 	},
 	{
+		"Id": "advancedBeginnerPresetToolTipBox",
+		"title": "Advanced Beginner Preset",
+		"description": "A bit of difficulty added across the board.  Some unrunnable encounters, higher scaling, a malus, some map changes to possibly make you get somewhere in a different way.\nHINT: Pay close attention to the Highway To Ordeals map edit; it may actually be a Highway FROM Ordeals."
+	},
+	{
 		"Id": "improvedVanillaPresetToolTipBox",
 		"title": "Improved Vanilla Preset",
 		"description": "Applies the bugfixes and quality-of-life improvements to the base game, but does not randomize anything.\nPrices and level up requirements are halved for a less grindy experience - if you would prefer to play with original pricing and XP, move the \"Exp. & Gold Boost\" slider on the Scale tab down to 1.0x (or your desired value)."
@@ -2703,6 +2708,11 @@
 		"Id": "floaterlessPresetToolTipBox",
 		"title": "Floaterless",
 		"description": "Sail the high seas!  The Floater has been removed from the game, so you can't get the airship, but new docks, rivers and mountain passes have been added to ensure you can still get everywhere you need to go.\nKey flags\n- Northern docks let you access the Onrac continent, Bahamut's island, and the Mirage desert.\n- A new river dock grants access to the Lefein region, and a mountain pass provides access to Gaia.\n- Overworld encounter rate is reduced"
+	},
+		{
+		"Id": "floaterlessShiplessPresetToolTipBox",
+		"title": "Floaterless & Shipless",
+		"description": "These boots are made for walkin'...\nThe Floater has been removed from the game, and the Ship is in drydock at Gaia. Many map edits have been added to allow you to walk or canoe to every location in the overworld.\nKey flags\n- Ship is free, in drydock at Gaia.\n- River to Melmond gives canoe access to the Melmond continent.\n- Bridge to Lefein, Gaia Mountain Pass, and Highway to Ordeals open walking/canoe paths to Lefein, Gaia, Mirage Tower, and Castle of Ordeals (walk northeast of Pravoka to find the Lefein Bridge)\n- Cardia Land Bridge connects the peninsula north of Ordeals to the Onrac continent via a land bridge through the Cardia Islands, providing a walking path to Bahamut, the Waterfall, Onrac, and the Oasis Shop.\n- Overworld encounter rate is reduced."
 	},
 	{
 		"Id": "freeEnterpriseToolTipBox",

@@ -19,6 +19,11 @@
 		<ToolTipBox id="beginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Beginner</strong></ToolTipBox>
 		Introduction to the randomizer, and the basis for most of the other presets.</p>
 
+		<a class="preset-button styled-button @((selectedPresetId == "Advanced_Beginner") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Advanced_Beginner"))">Select</a>
+		<p class="preset-paragraph">
+		<ToolTipBox id="advancedBeginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Advanced Beginner</strong></ToolTipBox>
+		A beginner preset with a bit of difficulty added across the board.</p>
+
 		<a class="preset-button styled-button @((selectedPresetId == "Oops_All_Loose") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Oops_All_Loose"))">Select</a>
 		<p class="preset-paragraph">
 		<ToolTipBox id="oopsAllLooseToolTipBox" UpdateAction="@UpdateAction"><strong>Oops, All Loose!</strong></ToolTipBox>
@@ -31,10 +36,16 @@
 		Instead of lighting 4 Orbs, you must find 28 Shards to unlock the Temple of Fiends.
 		</p>
 
-		<a class="preset-button styled-button @((selectedPresetId == "Floaterless") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Floaterless"))">Select</a>
+		<a class="preset-button styled-button @((selectedPresetId == "Procgen_Overworld") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Procgen_Overworld"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="floaterlessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless</strong></ToolTipBox>
-		Removes the Floater from the game, so you can't get the airship, but adds new docks so you can get everywhere you need to go.
+		<ToolTipBox id="procgenOWPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Procedurally Generated Overworld</strong></ToolTipBox>
+		Explore a completely new, randomly generated overworld.
+		</p>
+
+		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Basic") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Basic"))">Select</a>
+		<p class="preset-paragraph">
+		<ToolTipBox id="archipelagoBasicPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Archipelago Basic</strong></ToolTipBox>
+		Basic preset for the Archipelago multiworld beginner.
 		</p>
 
 		</div>
@@ -53,16 +64,16 @@
 		Overworld entrances (except for towns) are shuffled together, as are cave and dungeon floors.
 		</p>
 
-		<a class="preset-button styled-button @((selectedPresetId == "Procgen_Overworld") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Procgen_Overworld"))">Select</a>
+		<a class="preset-button styled-button @((selectedPresetId == "Floaterless") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Floaterless"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="procgenOWPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Procedurally Generated Overworld</strong></ToolTipBox>
-		Explore a completely new, randomly generated overworld.
+		<ToolTipBox id="floaterlessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless</strong></ToolTipBox>
+		Removes the Floater from the game, so you can't get the airship, but adds new docks so you can get everywhere you need to go.
 		</p>
 
-		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Basic") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Basic"))">Select</a>
+		<a class="preset-button styled-button @((selectedPresetId == "Floaterless_Shipless") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Floaterless_Shipless"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="archipelagoBasicPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Archipelago Basic</strong></ToolTipBox>
-		Basic preset for the Archipelago multiworld beginner.
+		<ToolTipBox id="floaterlessShiplessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless & Shipless</strong></ToolTipBox>
+		Removes the Floater from the game, and puts the Ship in drydock. Map edits allow you to talk or canoe to every overworld location.
 		</p>
 
 		</div>

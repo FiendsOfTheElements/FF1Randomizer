@@ -33,6 +33,9 @@
 		<TriStateCheckBox UpdateAction="@UpdateAction" Id="relocateChests" @bind-Value="Flags.RelocateChests">Relocate Chests and Trap Tiles</TriStateCheckBox>
 		<CheckBox Indent UpdateAction="@UpdateAction" Id="markRelocatedTrapTiles" @bind-Value="Flags.RelocateChestsTrapIndicator" IsEnabled="@(Flags.RelocateChests != false)">Relocated Trap Tiles Are Marked</CheckBox>
 		<TriStateCheckBox UpdateAction="@UpdateAction" Id="moveToFBats" @bind-Value="Flags.MoveToFBats">Move Temple of Fiends Bats</TriStateCheckBox>
+		<div class="checkbox-cell"></div>
+		
+		
 	</div>
 	<div class="col2">
 		<h4>Progression</h4>
@@ -55,16 +58,23 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="randomVampAttackCheckBox" @bind-Value="Flags.RandomVampAttack">Vampire Attacks Random Town</TriStateCheckBox>
 		<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="randomVampAttackIncludesConeriaCheckBox" IsEnabled="@(Flags.RandomVampAttack != false)" @bind-Value="Flags.RandomVampAttackIncludesConeria">Include Coneria</TriStateCheckBox>
 		<div class="checkbox-cell"></div>
-		<h4>Shuffle Shop Locations</h4>
-		<p>Local keeps shops in town. Global shares shops and buildings among all Global towns, so each town can gain or lose shops. Random picks No Shuffle, Local Shuffle, or Global Shuffle independently for each town.</p>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleConeriaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleConeriaShops">Coneria</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shufflePravokaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShufflePravokaShops">Pravoka</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleElflandShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleElflandShops">Elfland</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleMelmondShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleMelmondShops">Melmond</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleCrescentLakeShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleCrescentLakeShops">Crescent Lake</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleGaiaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleGaiaShops">Gaia</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleOnracShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleOnracShops">Onrac</EnumDropDown>
-		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleLefeinShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleLefeinShops">Lefein</EnumDropDown>
+
+		<h5>Procedurally Generated Dungeons</h5>
+		<div class="checkbox-cell"></div>
+		<TriStateCheckBox UpdateAction="@UpdateAction" Id="procGenEarth" @bind-Value="Flags.ProcgenEarth">Generated Earth Cave</TriStateCheckBox>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="procGenSkyBridge" TItem="ProcgenSkyBridgeMode" @bind-Value="Flags.ProcgenSkyBridge">Generated Sky 5F Mode</EnumDropDown>
+		<div class="checkbox-cell"></div>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="procGenWaterfall" TItem="ProcgenWaterfall" @bind-Value="Flags.ProcgenWaterfall">Generated Waterfall</EnumDropDown>
+		<CheckBox UpdateAction="@UpdateAction" Indent Id="procGenWaterfallSpoiler" IsEnabled="@(Flags.ProcgenWaterfall != ProcgenWaterfall.Off)" @bind-Value="Flags.ProcgenWaterfallSpoiler">Generate Spoiler</CheckBox>
+		@if (Flags.ProcgenWaterfall == ProcgenWaterfall.Custom)
+		{
+			<EnumDropDown UpdateAction="@UpdateAction" Indent Id="procGenWaterfallMode" TItem="ProcgenWaterfallMode" @bind-Value="Flags.ProcgenWaterfallMode">Map Layout</EnumDropDown>
+			<EnumDropDown UpdateAction="@UpdateAction" Indent Id="procGenWaterfallDensity" TItem="ProcgenWaterfallDensity" @bind-Value="Flags.ProcgenWaterfallDensity">Path Density</EnumDropDown>
+			<EnumDropDown UpdateAction="@UpdateAction" Indent Id="procGenWaterfallEntrance" TItem="ProcgenWaterfallEntrance" @bind-Value="Flags.ProcgenWaterfallEntrance">Entrance Placement</EnumDropDown>
+			<EnumDropDown UpdateAction="@UpdateAction" Indent Id="procGenWaterfallHallway" TItem="ProcgenWaterfallHallwayLength" @bind-Value="Flags.ProcgenWaterfallHallwayLength">Long Hallway Length</EnumDropDown>
+			<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="procGenWaterfallNoLoops" @bind-Value="Flags.ProcgenWaterfallNoLoops">Avoid Loops</TriStateCheckBox>
+		}
+		
 	</div>
 		<div class="clear-it"></div>
 		}
