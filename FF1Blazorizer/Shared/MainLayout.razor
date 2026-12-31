@@ -15,8 +15,8 @@
 	</div>
 
         <div class="@(modalActive ? "page-dimmed" : "page-normal")">
-
-	<div id="wrapper">
+	<CascadingValue Value="@SetUncenteredSite" Name="SetUncenteredSite">
+	<div id="wrapper" style="@(uncenteredSite? "margin:5px": "")">
 		<div id="banner-holder"></div>
 
 		<div id="nav-holder"></div>
@@ -51,16 +51,18 @@
 		</footer>
 	</div>
 
+
 	<div id="header">
 		<div id="banner">
 			<NavBanner />
 
-			<div id="header-contents">
+			<div id="header-contents" style="@(uncenteredSite? "margin:5px": "")">
 				<NavMenu ChaosTriggered="@TriggerChaos" />
 				<UpdateNotification />
 			</div>
 		</div>
 	</div>
+	</CascadingValue> <!-- Uncentered Site -->
 	</div>
 </div>
 @code
@@ -71,6 +73,7 @@
 	string modalContent { get; set; } = "";
 	bool cancelled { get; set; } = false;
 	bool blandSite { get; set; } = true;
+	bool uncenteredSite { get; set; } = false;
 
 	public delegate void ShowModalT(bool active);
 	public delegate void SetContentT(string content);
@@ -83,12 +86,15 @@
 
 	ShowModalT SetBlandSite { get; set; }
 
+	ShowModalT SetUncenteredSite { get; set; }
+
 	protected override void OnInitialized() {
 		ShowModal = this._showModal;
 		SetGenerating = this._setGenerating;
 		SetModalContent = this._setModalContent;
 		GetCancelled = this._getCancelled;
 		SetBlandSite = this._setBlandSite;
+		SetUncenteredSite = this._setUncenteredSite;
 	}
 
 	private void TriggerChaos(bool chaostriggered)
@@ -97,23 +103,29 @@
 		StateHasChanged();
 	}
 
-        private void _showModal(bool active) {
+	private void _showModal(bool active) {
 		modalActive = active;
 		StateHasChanged();
 	}
 
-        private void _setGenerating(bool active) {
+	private void _setGenerating(bool active) {
 		generating = active;
 		StateHasChanged();
 	}
 
-        private void _setModalContent(string content) {
+	private void _setModalContent(string content) {
 		modalContent = content;
 		StateHasChanged();
 	}
 
 	private void _setBlandSite(bool isbland) {
 		blandSite = isbland;
+		StateHasChanged();
+	}
+
+	private void _setUncenteredSite(bool isUncentered)
+	{
+		uncenteredSite = isUncentered;
 		StateHasChanged();
 	}
 

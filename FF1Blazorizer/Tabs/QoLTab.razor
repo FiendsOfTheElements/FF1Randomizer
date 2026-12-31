@@ -37,6 +37,9 @@
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceSpeedHackMessages" @bind-Value="Preferences.OptOutSpeedHackMessages">Slow Battle Messages</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceSpeedHackDash" @bind-Value="Preferences.OptOutSpeedHackDash">Slow Map Move</CheckBox>
 	<div class="checkbox-cell"></div>
+	<h5>Site Layout</h5>
+	<CheckBox UpdateAction="@UpdateAction" Id="setUncenteredSiteCheckbox" Value="Preferences.UncenteredSite" ValueChanged="@_setUncenteredSite">Left-aligned Site</CheckBox>
+	<div class="checkbox-cell"></div>
 
 	<a class="styled-button" @onclick="@SavePreferences">Save Preferences</a>
 </div>
@@ -47,7 +50,13 @@
 	[Parameter] public Action<string, MouseEventArgs> UpdateToolTipID { get; set; }
 	[Parameter]	public Action<string, string> UpdateAction { get; set; }
 	[Parameter] public Action<string> SetStatusMessage { get; set; }
+	[CascadingParameter(Name="SetUncenteredSite")] public MainLayout.ShowModalT SetUncenteredSite { get; set; }
 
+	private void _setUncenteredSite(bool uncenteredSite)
+	{
+		Preferences.UncenteredSite = uncenteredSite;
+		SetUncenteredSite(uncenteredSite);
+	}
 	async Task SavePreferences()
 	{
 		// For forwards compatability, load the existing preferences, then copy the new preferences on top.
