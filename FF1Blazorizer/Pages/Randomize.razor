@@ -162,6 +162,7 @@
 
 	[CascadingParameter] public bool showChaos { get; set; }
 	[CascadingParameter(Name="SetBlandSite")] public MainLayout.ShowModalT SetBlandSite { get; set; }
+	[CascadingParameter(Name="SetUncenteredSite")] public MainLayout.ShowModalT SetUncenteredSite { get; set; }
 
 	private Flags Flags { get; set; } = new Flags();
 	private Preferences Preferences { get; set; } = new Preferences();
@@ -194,7 +195,9 @@
 		Preferences = new Preferences();
 		await LoadPreferences();
 		SetBlandSite(Preferences.BlandSite);
+		SetUncenteredSite(Preferences.UncenteredSite);
 		UpdateFlagstring();
+		
 		StateHasChanged();
 	}
 

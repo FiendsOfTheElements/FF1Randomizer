@@ -399,6 +399,11 @@
 		"description": "Removes the website background and only shows black. (A refresh will be required for changes to take effect.)"
 	},
 	{
+		"Id": "setUncenteredSiteCheckbox",
+		"title": "Left-aligned Site",
+		"description": "Moves the site content from the center of the browser window to the left of the browser window."
+	},
+	{
 		"Id": "spriteSheetToolTipBox",
 		"title": "Custom Player Sprites",
 		"screenshot": "customHeroSprites.png",
