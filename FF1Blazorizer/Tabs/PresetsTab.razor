@@ -16,35 +16,35 @@
 
 		<a class="preset-button styled-button @((selectedPresetId == "Beginner") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Beginner"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="beginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Beginner</strong></ToolTipBox>
+		<PresetToolTipBox id="beginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Beginner</strong></PresetToolTipBox>
 		Introduction to the randomizer, and the basis for most of the other presets.</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Advanced_Beginner") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Advanced_Beginner"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="advancedBeginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Advanced Beginner</strong></ToolTipBox>
+		<PresetToolTipBox id="advancedBeginnerPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Advanced Beginner</strong></PresetToolTipBox>
 		A beginner preset with a bit of difficulty added across the board.</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Oops_All_Loose") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Oops_All_Loose"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="oopsAllLooseToolTipBox" UpdateAction="@UpdateAction"><strong>Oops, All Loose!</strong></ToolTipBox>
+		<PresetToolTipBox id="oopsAllLooseToolTipBox" UpdateAction="@UpdateAction"><strong>Oops, All Loose!</strong></PresetToolTipBox>
 		All key items are loose, which means they can be found in any chest.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Shard_Hunt") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Shard_Hunt"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="shardHuntPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Shard Hunt</strong></ToolTipBox>
+		<PresetToolTipBox id="shardHuntPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Shard Hunt</strong></PresetToolTipBox>
 		Instead of lighting 4 Orbs, you must find 28 Shards to unlock the Temple of Fiends.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Procgen_Overworld") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Procgen_Overworld"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="procgenOWPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Procedurally Generated Overworld</strong></ToolTipBox>
+		<PresetToolTipBox id="procgenOWPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Procedurally Generated Overworld</strong></PresetToolTipBox>
 		Explore a completely new, randomly generated overworld.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Basic") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Basic"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="archipelagoBasicPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Archipelago Basic</strong></ToolTipBox>
+		<PresetToolTipBox id="archipelagoBasicPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Archipelago Basic</strong></PresetToolTipBox>
 		Basic preset for the Archipelago multiworld beginner.
 		</p>
 
@@ -54,26 +54,26 @@
 
 		<a class="preset-button styled-button @((selectedPresetId == "Improved_Vanilla") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Improved_Vanilla"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="improvedVanillaPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Improved Vanilla</strong></ToolTipBox>
+		<PresetToolTipBox id="improvedVanillaPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Improved Vanilla</strong></PresetToolTipBox>
 		Applies the bugfixes and quality-of-life improvements to the base game, but does not randomize anything.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Entrance_Floor_Shuffle") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Entrance_Floor_Shuffle"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="entranceFloorShufflePresetToolTipBox" UpdateAction="@UpdateAction"><strong>Entrance and Floor Shuffle</strong></ToolTipBox>
+		<PresetToolTipBox id="entranceFloorShufflePresetToolTipBox" UpdateAction="@UpdateAction"><strong>Entrance and Floor Shuffle</strong></PresetToolTipBox>
 		Overworld entrances (except for towns) are shuffled together, as are cave and dungeon floors.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Floaterless") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Floaterless"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="floaterlessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless</strong></ToolTipBox>
+		<PresetToolTipBox id="floaterlessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless</strong></PresetToolTipBox>
 		Removes the Floater from the game, so you can't get the airship, but adds new docks so you can get everywhere you need to go.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Floaterless_Shipless") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Floaterless_Shipless"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="floaterlessShiplessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless & Shipless</strong></ToolTipBox>
-		Removes the Floater from the game, and puts the Ship in drydock. Map edits allow you to talk or canoe to every overworld location.
+		<PresetToolTipBox id="floaterlessShiplessPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Floaterless & Shipless</strong></PresetToolTipBox>
+		Removes the Floater from the game, and puts the Ship in drydock. Map edits allow you to walk or canoe to every overworld location.
 		</p>
 
 		</div>
@@ -87,26 +87,26 @@
 
 		<a class="preset-button styled-button @((selectedPresetId == "Chaos_Rush") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Chaos_Rush"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="chaosRushToolTipBox" UpdateAction="@UpdateAction"><strong>Chaos Rush</strong></ToolTipBox>
+		<PresetToolTipBox id="chaosRushToolTipBox" UpdateAction="@UpdateAction"><strong>Chaos Rush</strong></PresetToolTipBox>
 		You can enter the final dungeon immediately at the start of the game.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Free_Enterprise") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Free_Enterprise"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="freeEnterpriseToolTipBox" UpdateAction="@UpdateAction"><strong>Free Enterprise</strong>
-		</ToolTipBox>
+		<PresetToolTipBox id="freeEnterpriseToolTipBox" UpdateAction="@UpdateAction"><strong>Free Enterprise</strong>
+		</PresetToolTipBox>
 		All bosses rush modeled after the open world gameplay style of <a href="http://ff4fe.com/">FF4: Free Enterprise</a>.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Hidden_Chaos") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Hidden_Chaos"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="hiddenChaosToolTipBox" UpdateAction="@UpdateAction"><strong>Hidden Chaos</strong></ToolTipBox>
+		<PresetToolTipBox id="hiddenChaosToolTipBox" UpdateAction="@UpdateAction"><strong>Hidden Chaos</strong></PresetToolTipBox>
 		Chaos is hidden in a random chest and must be found to be defeated.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "NOverworld") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("NOverworld"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="noverworldShufflePresetToolTipBox" UpdateAction="@UpdateAction"><strong>NOverworld</strong></ToolTipBox>
+		<PresetToolTipBox id="noverworldShufflePresetToolTipBox" UpdateAction="@UpdateAction"><strong>NOverworld</strong></PresetToolTipBox>
 		Removes the overworld from the game - towns and dungeons are connected directly by stairs and warps.
 		</p>
 
@@ -115,25 +115,25 @@
 
 		<a class="preset-button styled-button @((selectedPresetId == "Deep_Dungeon") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Deep_Dungeon"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="deepDungeonPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Deep Dungeon</strong></ToolTipBox>
+		<PresetToolTipBox id="deepDungeonPresetToolTipBox" UpdateAction="@UpdateAction"><strong>Deep Dungeon</strong></PresetToolTipBox>
 		Turn Coneria Castle into a 52-floor completely procedurally generated dungeon, leading to Chaos.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Over_Randomizer") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Over_Randomizer"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="overRandomizerToolTipBox" UpdateAction="@UpdateAction"><strong>Over Randomizer</strong></ToolTipBox>
+		<PresetToolTipBox id="overRandomizerToolTipBox" UpdateAction="@UpdateAction"><strong>Over Randomizer</strong></PresetToolTipBox>
 		The randomizer will give you entirely new weapons, armor, spells, enemies, and bosses.
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Lichs_Revenge") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Lichs_Revenge"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="lichRevengePresetCheckBox" UpdateAction="@UpdateAction"><strong>Lich's Revenge</strong></ToolTipBox>
+		<PresetToolTipBox id="lichRevengePresetCheckBox" UpdateAction="@UpdateAction"><strong>Lich's Revenge</strong></PresetToolTipBox>
 		Lich is having his revenge, unleashing his undead hordes upon the world!
 		</p>
 
 		<a class="preset-button styled-button @((selectedPresetId == "Archipelago_Advanced") ? "clicked" : "")" @onclick="@(() => LoadStandardPreset("Archipelago_Advanced"))">Select</a>
 		<p class="preset-paragraph">
-		<ToolTipBox id="archipelagoAdvancedPresetToolTipBox" UpdateAction="@UpdateAction"><strong>A More Advanced Archipelago Preset</strong></ToolTipBox>
+		<PresetToolTipBox id="archipelagoAdvancedPresetToolTipBox" UpdateAction="@UpdateAction"><strong>A More Advanced Archipelago Preset</strong></PresetToolTipBox>
 		A more challenging preset for the Archipelago multiworld experienced player.
 		</p>
 
