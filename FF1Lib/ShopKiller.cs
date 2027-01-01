@@ -203,6 +203,8 @@ namespace FF1Lib
 			//Caravan
 			if (shop.Index == 69) return;
 
+			shop.Removed = true;
+
 			var map = maps[shop.MapIndex];
 
 			if (map.Map.FindFirst(shop.TileId, out var x, out var y))

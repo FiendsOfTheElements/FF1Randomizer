@@ -24,7 +24,13 @@
     <CheckBox UpdateAction="@UpdateAction" Id="improveTurnOrderRandomizationCheckBox" @bind-Value="Flags.ImproveTurnOrderRandomization">Improve Turn Order Randomization</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="fixMissingBattleRngEntry" @bind-Value="Flags.FixMissingBattleRngEntry">Fix Missing Battle RNG Entry</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="SetRNG" @bind-Value="Flags.SetRNG">Set RNG</CheckBox>
-
+	<EnumDropDown UpdateAction="@UpdateAction" Id="AdvancedEncounterRNGDropDown" TItem="AdvancedEncounterRNG" @bind-Value="Flags.AdvancedEncounterRNG">Advanced Encounter RNG</EnumDropDown>
+	<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="EarlyEncounterCheckBox" IsEnabled="@(Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Curated || Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Random)" @bind-Value="Flags.EarlyEncounter">Early Encounter</TriStateCheckBox>
+	<TriStateCheckBox UpdateAction="@UpdateAction" Indent Id="EarlyLongRunCheckBox" IsEnabled="@(Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Curated || Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Random)" @bind-Value="Flags.EarlyLongRun">Early Long Run</TriStateCheckBox>
+	<IntSlider UpdateAction="@UpdateAction" Indent DisableToolTip Id="MaxEarlyStepsSlider" IsEnabled="@(Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Curated || Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Random)" @bind-Value="Flags.MaxEarlySteps" Min="4" Max="16" Step="1">Max Early Steps:</IntSlider>
+	<DoubleSlider DontShowPercent DisableTooltip  UpdateAction="@UpdateAction" Indent Id="EarlyLongRunDoubleSlider" IsEnabled="@(Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Curated || Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Random)" @bind-ValuesRange="(Flags.RunLengthLow,Flags.RunLengthHigh)" MinValue="32" MaxValue="128" Step="4">Run Steps:</DoubleSlider>
+	<EnumDropDown UpdateAction="@UpdateAction" Indent Id="EncounterSpacingDropDown" IsEnabled="@(Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Curated || Flags.AdvancedEncounterRNG == AdvancedEncounterRNG.Random)" TItem="EncounterSpacing" @bind-Value="Flags.EncounterSpacing">Encounter Spacing:</EnumDropDown>
+	
 	<div class="checkbox-cell"></div>
 	<h4>Saving</h4>
 	<CheckBox UpdateAction="@UpdateAction" Id="disableTentSaving" @bind-Value="Flags.DisableTentSaving">Disable Shelter Saving</CheckBox>
@@ -39,6 +45,10 @@
 
 <div class="col2">
 	<h4>Conveniences</h4>
+	<CheckBox UpdateAction="@UpdateAction" Id="trackerCheckBox" @bind-Value="Flags.Tracker">In-Game Tracker</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Id="showRemindersCheckBox" Indent IsEnabled="Flags.Tracker == true" @bind-Value="Flags.ShowReminders">Show Reminders</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Id="showGoModeCheckBox" Indent IsEnabled="Flags.Tracker == true" @bind-Value="Flags.ShowGoMode">Show Go Mode</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Id="noTristateSpoilersCheckBox" Indent IsEnabled="Flags.Tracker == true" @bind-Value="Flags.NoTristateSpoilers">No Tri-state Spoilers</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="noPartyShuffleCheckBox" @bind-Value="Flags.NoPartyShuffle">No Party Shuffle</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="speedHacksCheckBox" @bind-Value="Flags.SpeedHacks">Speed Hacks</CheckBox>
     <CheckBox UpdateAction="@UpdateAction" Id="dashCheckBox" @bind-Value="Flags.Dash">Faster Walking Speed</CheckBox>
@@ -52,7 +62,7 @@
 	<CheckBox UpdateAction="@UpdateAction" Id="npcSwatterCheckBox" @bind-Value="Flags.NPCSwatter">NPC Guillotine</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="inventoryAutosortCheckBox" @bind-Value="Flags.InventoryAutosort">Autosort Inventory</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="autoRetargetingCheckBox" @bind-Value="Flags.AutoRetargeting">Auto Retargeting</CheckBox>
-    <CheckBox UpdateAction="@UpdateAction" Id="repeatedHealPotionUseCheckBox" @bind-Value="Flags.RepeatedPotionUse">Repeated Heal Potion Use</CheckBox>
+    <CheckBox UpdateAction="@UpdateAction" Id="repeatedPotionUseCheckBox" @bind-Value="Flags.RepeatedPotionUse">Repeated Potion Use</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="shopInfoCheckBox" @bind-Value="Flags.ShopInfo">Shop Information</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="chestInfoCheckBox" Indent IsEnabled="@(Flags.ShopInfo && Flags.IdentifyTreasures)" @bind-Value="Flags.ChestInfo">Chest Information</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="magicMenuSpellReorderingCheckBox" Indent IsEnabled="@(Flags.ShopInfo)" @bind-Value="Flags.MagicMenuSpellReordering">Magic Menu Spell Reordering</CheckBox>
@@ -65,7 +75,7 @@
     <TriStateCheckBox UpdateAction="@UpdateAction" Id="increaseRegenerationCheckBox" @bind-Value="Flags.IncreaseRegeneration">Increase Enemy Regeneration</TriStateCheckBox>
     <CheckBox UpdateAction="@UpdateAction" Id="disableMinimap" @bind-Value="Flags.DisableMinimap">Disable Minimap</CheckBox>
 	<EnumDropDown UpdateAction="@UpdateAction" Id="poisonModeDropDown" TItem="PoisonModeOptions" @bind-Value="Flags.PoisonMode">In-Battle Poison Damage:</EnumDropDown>
-	<IntSlider Min="1" Max="500" UpdateAction="@UpdateAction" Id="poisonModeValueSlider" @bind-Value="Flags.PoisonSetDamageValue" IsEnabled="@Flags.PoisonConstantValueEnabled">Damage: </IntSlider>
+	<IntSlider Min="1" Max="500" UpdateAction="@UpdateAction" DisableTooltip Id="poisonModeValueSlider" @bind-Value="Flags.PoisonSetDamageValue" IsEnabled="@Flags.PoisonConstantValueEnabled">Damage: </IntSlider>
 </div>
 		<div class="clear-it"></div>
 	}

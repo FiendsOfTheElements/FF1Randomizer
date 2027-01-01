@@ -66,11 +66,62 @@ namespace FF1Lib
 		public TouchMode TouchMode { get; set; } = TouchMode.Standard;
 		public RibbonMode RibbonMode { get; set; } = RibbonMode.Vanilla;
 
+
+		#region Archipelago
 		public bool Archipelago { get; set; } = false;
-		public bool ArchipelagoGold { get; set; } = false;
-		public bool ArchipelagoConsumables { get; set; } = false;
-		public bool ArchipelagoShards { get; set; } = false;
-		public ArchipelagoEquipment ArchipelagoEquipment { get; set; } = ArchipelagoEquipment.None;
+		public bool ArchipelagoWeights { get; set; } = false;
+		public bool ArchipelagoCustom { get; set; } = false;
+		public bool? ArchipelagoGold { get; set; } = false;
+		public bool? ArchipelagoConsumables { get; set; } = false;
+		public bool? ArchipelagoShards { get; set; } = false;
+
+		public bool? ArchipelagoEquipment { get; set; } = false;
+		public bool? ArchipelagoCommonEquipment { get; set; } = false;
+		public bool? ArchipelagoRareEquipment { get; set; } = false;
+		public bool? ArchipelagoLegendaryEquipment { get; set; } = false;
+		public bool? ArchipelagoCasterEquipment { get; set; } = false;
+		public bool? ArchipelagoIncentiveEquipment { get; set; } = false;
+
+
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgression { get; set; } = 50;
+		public bool? ArchipelagoProgressionRandom { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomLow { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomMiddle { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomHigh { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomRange { get; set; } = false;
+
+
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionWeight { get; set; } = 50;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomLowWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomMiddleWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomHighWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeLow { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeHigh { get; set; } = 75;
+
+
+		public ArchipelagoAccessibilityDropdown ArchipelagoAccessibilityDropdown { get; set; } = ArchipelagoAccessibilityDropdown.Full;
+		public bool? ArchipelagoAccessibilityFull { get; set; } = false;
+		public bool? ArchipelagoAccessibilityMinimal { get; set; } = false;
+		public bool? ArchipelagoAccessibilityRandom { get; set; } = false;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoAccessibilityFullWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoAccessibilityMinimalWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoAccessibilityRandomWeight { get; set; } = 25;
+
+		#endregion
 
 		public ItemMagicMode ItemMagicMode { get; set; } = ItemMagicMode.Vanilla;
 		public ItemMagicPool ItemMagicPool { get; set; } = ItemMagicPool.All;
@@ -187,6 +238,7 @@ namespace FF1Lib
 		public bool TournamentSafe { get; set; } = false;
 		public bool BlindSeed { get; set; } = false;
 		public bool? Shops { get; set; } = false;
+		public bool? MixedShops { get; set; } = false;
 		public bool? Treasures { get; set; } = false;
 		public bool? ChestsKeyItems { get; set; } = false;
 		public bool? NPCItems { get; set; } = false;
@@ -210,6 +262,7 @@ namespace FF1Lib
 		public bool? ExitToFR { get; set; } = false;
 		public bool? ChaosFloorEncounters { get; set; } = false;
 		public bool? MagicShops { get; set; } = false;
+		public bool? MagicShopsPreserveCounts { get; set; } = false;
 		public bool? MagicShopLocs { get; set; } = false;
 		public bool? MagicShopLocationPairs { get; set; } = false;
 		public bool? MagicLevels { get; set; } = false;
@@ -299,7 +352,15 @@ namespace FF1Lib
 		public bool? ArmorResistsDamageTileDamage { get; set; } = false;
 
 		public bool? MoveGaiaItemShop { get; set; } = false;
-		public bool? ShufflePravokaShops { get; set; } = false;
+		public bool? MoveGaiaClinic { get; set; } = false;
+		public TownShopShuffleMode ShuffleConeriaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShufflePravokaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleElflandShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleMelmondShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleCrescentLakeShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleGaiaShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleOnracShops { get; set; } = TownShopShuffleMode.None;
+		public TownShopShuffleMode ShuffleLefeinShops { get; set; } = TownShopShuffleMode.None;
 		public bool? FlipDungeons { get; set; } = false;
 		public bool? VerticallyFlipDungeons { get; set; } = false;
 		public bool SpookyFlag { get; set; } = false;
@@ -434,6 +495,10 @@ namespace FF1Lib
 		public bool NPCSwatter { get; set; } = false;
 		public bool BattleMagicMenuWrapAround { get; set; } = false;
 		public bool MagicMenuSpellReordering { get; set; } = true;
+		public bool Tracker { get; set; } = true;
+		public bool NoTristateSpoilers { get; set; } = false;
+		public bool ShowReminders { get; set; } = true;
+		public bool ShowGoMode { get; set; } = true;
 		public bool InventoryAutosort { get; set; } = true;
 		public bool RepeatedPotionUse { get; set; } = true;
 		public bool AutoRetargeting { get; set; } = true;
@@ -503,42 +568,6 @@ namespace FF1Lib
 
 		[IntegerFlag(0, 255, 1)]
 		public int PlayerSleepScaleHigh { get; set; } = 80;
-
-		private bool? startHit = true;
-		public bool? StartOfHits
-		{
-			get
-			{
-				return startHit;
-			}
-			set
-			{
-				startHit = value;
-
-    		    if (value is null)
-    		        afterHit = null;
-    		    else
-    		        afterHit = !value.Value;
-			}
-		}
-
-		private bool? afterHit = false;
-		public bool? AfterHits
-		{
-			get
-			{
-				return afterHit;
-			}
-			set
-			{
-				afterHit = value;
-
-    		    if (value is null)
-    		        startHit = null;
-    		    else
-    		        startHit = !value.Value;
-			}
-		}
 
 		public SleepMode SleepModeDropDown { get; set; } = SleepMode.Fixed;
 
@@ -683,6 +712,7 @@ namespace FF1Lib
 		public bool AllSpellLevelsForKnightNinja { get; set; } = false;
 		public bool BuffHealingSpells { get; set; } = false;
 		public bool IntAffectsSpells { get; set; } = false;
+		public bool ShowBossScriptCounter { get; set; } = false;
 		public bool? AddDamageTiles { get; set; } = false;
 		public bool? DamageTilesCastles { get; set; } = false;
 		public bool? DamageTilesDungeons { get; set; } = false;
@@ -807,7 +837,7 @@ namespace FF1Lib
 		public bool? TouchIncludeBosses { get; set; } = false;
 
 		public bool? Lockpicking { get; set; } = false;
-		// Done
+		public bool? LockpickingInToFR { get; set; } = true;
 		public bool? ReducedLuck { get; set; } = false;
 
 		[IntegerFlag(1, 50)]
@@ -826,6 +856,7 @@ namespace FF1Lib
 		public bool? ProcgenWaterfallNoLoops { get; set; } = true;
 		public bool ProcgenWaterfallSpoiler { get; set; } = false;
 		public bool? ObfuscateItemNames { get; set; } = false;
-
+		public ThrowMode Throw { get; set; } = ThrowMode.Off;
+		public bool Dragoon { get; set; } = false;
 	}
 }

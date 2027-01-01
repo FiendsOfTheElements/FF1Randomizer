@@ -11,6 +11,8 @@
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@Flags.Shops" Id="randomWaresCheckBox" @bind-Value="Flags.RandomWares">Random Weapons and Armor</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@((Flags.Shops ?? true) && (Flags.RandomWares ?? true))" Id="randomWaresIncludesCheckBox" @bind-Value="Flags.RandomWaresIncludesSpecialGear">Include Caster &amp; Elite Gear</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="magicShopsCheckBox" @bind-Value="Flags.MagicShops">Magic Shops</TriStateCheckBox>
+			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@Flags.MagicShops" Id="magicShopsPreserveCountsCheckBox" @bind-Value="Flags.MagicShopsPreserveCounts">Preserve Spell Counts</TriStateCheckBox>
+			<TriStateCheckBox UpdateAction="@UpdateAction" Id="mixedShopsCheckBox" IsEnabled="@Flags.MixedShopsEnabled" @bind-Value="Flags.MixedShops">Chaos Shops</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="magicShopLocsCheckBox" @bind-Value="Flags.MagicShopLocs">Magic Shop Locations</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Indent IsEnabled="@Flags.MagicShopLocs" Id="magicShopLocationPairsCheckBox" @bind-Value="Flags.MagicShopLocationPairs">Paired Shuffle</TriStateCheckBox>
 
@@ -38,6 +40,19 @@
 			<CheckBox UpdateAction="@UpdateAction" Indent DisableTooltip Id="exlegendaryItemShopCheckBox" IsEnabled="Flags.LegendaryItemShop" @bind-Value="Flags.ExclusiveLegendaryItemShop">Exclusive</CheckBox>
 
 	    <div class="checkbox-cell"></div>
+
+		<h4>Shuffle Shop Locations</h4>
+		<p>Local keeps shops in town. Global shares shops and buildings among all Global towns, so each town can gain or lose shops. Random picks No Shuffle, Local Shuffle, or Global Shuffle independently for each town.</p>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleConeriaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleConeriaShops">Coneria &emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shufflePravokaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShufflePravokaShops">Pravoka &emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleElflandShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleElflandShops">Elfland &emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleMelmondShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleMelmondShops">Melmond &emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleCrescentLakeShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleCrescentLakeShops">Crescent Lake</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleGaiaShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleGaiaShops">Gaia &emsp;&emsp;&emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleOnracShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleOnracShops">Onrac&emsp;&emsp;&emsp;&emsp;&emsp;</EnumDropDown>
+		<EnumDropDown UpdateAction="@UpdateAction" Id="shuffleLefeinShopsDropDown" TItem="TownShopShuffleMode" @bind-Value="Flags.ShuffleLefeinShops">Lefein &emsp;&emsp;&emsp;&emsp;</EnumDropDown>
+
+		<div class="checkbox-cell"></div>
     </div>
 		<div class="col2">
 			<h4>Magic</h4>
@@ -68,11 +83,9 @@
 				<DoubleSlider DoubleCol DisableTooltip Id="sleepDoubleSlider" UpdateAction="@UpdateAction" MinValue="0" MaxValue="255" Step="1" @bind-ValuesRange="(Flags.PlayerSleepScaleLow,Flags.PlayerSleepScaleHigh)">Player Wake HP RNG Range:</DoubleSlider>
 				<DoubleSlider DoubleCol DisableTooltip Id="sleepDoubleSlider" UpdateAction="@UpdateAction" MinValue="0" MaxValue="255" Step="1" @bind-ValuesRange="(Flags.EnemySleepScaleLow,Flags.EnemySleepScaleHigh)">Enemy Wake HP RNG Range:</DoubleSlider>
 			} *@
-			else if (Flags.SleepModeDropDown == SleepMode.WakeOnHit)
-			{
-				<TriStateCheckBox DisableTooltip UpdateAction="@UpdateAction" Id="startOfHits" @bind-Value="Flags.StartOfHits">Sleep Removed Before Each Hit</TriStateCheckBox>
-				<TriStateCheckBox DisableTooltip UpdateAction="@UpdateAction" Id="afterAllHits" @bind-Value="Flags.AfterHits">Sleep Removed After All Hits</TriStateCheckBox>
-			}
+			@* else if (Flags.SleepModeDropDown == SleepMode.WakeOnHit)
+			 {
+			 } *@
 			@* else if (Flags.SleepModeDropDown == SleepMode.HPRange)
 			{
 			}

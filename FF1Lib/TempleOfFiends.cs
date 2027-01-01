@@ -46,6 +46,7 @@ namespace FF1Lib
 	}
 	public partial class FF1Rom : NesRom
 	{
+		MapIndex ToFRLockedFloor;
 		private void UpdateToFR(StandardMaps maps, Teleporters teleporters, TileSetsData tilesets, Flags flags, MT19337 rng)
 		{
 			// Collapse Flags
@@ -57,6 +58,7 @@ namespace FF1Lib
 			{
 				if (mode == ToFRMode.Short)
 				{
+					ToFRLockedFloor = MapIndex.TempleOfFiendsRevisitedChaos;
 					UpdateDeepDungeonToFR(maps, flags, teleporters, tilesets, shorttofrfiendsrefights, (bool)flags.ChaosFloorEncounters, rng);
 					return;
 				}
@@ -82,11 +84,17 @@ namespace FF1Lib
 			// Update ToFR Maps
 			if (mode == ToFRMode.Mid)
 			{
+				ToFRLockedFloor = MapIndex.TempleOfFiendsRevisited1F;
 				MidToFR(maps);
 			}
 			else if (mode == ToFRMode.Short)
 			{
+				ToFRLockedFloor = MapIndex.TempleOfFiendsRevisitedChaos;
 				ShortenToFR(maps, flags, teleporters, shorttofrfiendsrefights, true, false, rng);
+			}
+			else // mode == ToFRMode.Long
+			{
+				ToFRLockedFloor = MapIndex.TempleOfFiendsRevisited2F;
 			}
 
 			// Update Fiends Refights
@@ -114,9 +122,11 @@ namespace FF1Lib
 				EnableChaosFloorEncounters(maps);
 			}
 
+			// Console.WriteLine($"Unlocked ToFR: {(bool)flags.ChaosRush}");
 			// Unlock ToFR
 			if ((bool)flags.ChaosRush)
 			{
+				
 				EnableChaosRush(tilesets);
 			}
 		}

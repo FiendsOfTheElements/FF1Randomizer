@@ -26,6 +26,8 @@
 		public string Name { get; private set; }
 
 		public List<Item> Entries { get; set; }
+		
+		public bool Removed { get; set; }
 
 		public ushort Price { get; set; }
 
@@ -51,6 +53,13 @@
 			Name = name;
 
 			Price = price;
+		}
+
+		internal void MoveToTown(MapLocation town)
+		{
+			Name = Name.Replace(Location.ToString(), town.ToString());
+			Location = town;
+			MapIndex = ItemLocations.MapLocationToMapIndex[town];
 		}
 
 		public Shop CloneEmpty()

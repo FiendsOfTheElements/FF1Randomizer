@@ -2,16 +2,17 @@ using System.ComponentModel;
 
 namespace FF1Lib
 {
-	public enum SpoilerBatHints {
-	[Description("Vanilla")]
-	Vanilla = 0,
-	[Description("Hints")]
-	Hints,
-	[Description("Stars")]
-	Stars,
-	[Description("Full Stats")]
-	FullStats,
-    };
+	public enum SpoilerBatHints
+	{
+		[Description("Vanilla")]
+		Vanilla = 0,
+		[Description("Hints")]
+		Hints,
+		[Description("Stars")]
+		Stars,
+		[Description("Full Stats")]
+		FullStats,
+	};
 
 	public class LocationHints
 	{
@@ -104,7 +105,7 @@ namespace FF1Lib
 			var nextarea = a.ChildAreas.Distinct().ToList();
 
 			if (depth < 10)
-			{ 
+			{
 				foreach (var a2 in nextarea)
 				{
 					CrawlAreaNoOW(overworld, a2, depth + 1, "");
@@ -119,7 +120,7 @@ namespace FF1Lib
 			{
 				string cardinalstext = split;
 
-				if (a.ChildAreas.Count > 1 && a.Map.MapIndex != MapIndex.CastleOrdeals2F)	
+				if (a.ChildAreas.Count > 1 && a.Map.MapIndex != MapIndex.CastleOrdeals2F)
 				{
 					List<string> cardinals = new();
 
@@ -164,7 +165,7 @@ namespace FF1Lib
 		public OverworldTeleportIndex overworldlocation { get; }
 		public MapIndex map { get; }
 		public Sanity.SCPointOfInterestType type { get; }
-		public int floor { get;  }
+		public int floor { get; }
 		public string splitPosition { get; }
 		public int id { get; }
 		public Item item { get; }
@@ -390,41 +391,47 @@ namespace FF1Lib
 			{ObjectId.Sarda, "Sarda the Sage"},
 			{ObjectId.Smith, "the Blacksmith"},
 		};
-		string FormatText(string st, int width=25, int maxlines=6) {
-		// Word wrap text
-		string wrapped = "";
-		int start = 0;
-		int end = 0;
-		int lineno = 0;
-		while (end < st.Length) {
-		    lineno++;
-		    if (lineno > maxlines) {
-			break;
-		    }
+		string FormatText(string st, int width = 25, int maxlines = 6)
+		{
+			// Word wrap text
+			string wrapped = "";
+			int start = 0;
+			int end = 0;
+			int lineno = 0;
+			while (end < st.Length)
+			{
+				lineno++;
+				if (lineno > maxlines)
+				{
+					break;
+				}
 
-		    start = end;
-		    while (st[start] == ' ') {
-			start++;
-		    }
+				start = end;
+				while (st[start] == ' ')
+				{
+					start++;
+				}
 
-		    end = Math.Min(end+width, st.Length);
-		    while (end != st.Length && st[end] != ' ') {
-			end--;
-		    }
+				end = Math.Min(end + width, st.Length);
+				while (end != st.Length && st[end] != ' ')
+				{
+					end--;
+				}
 
-		    if (start > 0) {
-			wrapped += "\n";
-		    }
-		    wrapped += st.Substring(start, end-start);
-		}
+				if (start > 0)
+				{
+					wrapped += "\n";
+				}
+				wrapped += st.Substring(start, end - start);
+			}
 
-		wrapped = wrapped.Substring(0, 1).ToUpper() + wrapped.Substring(1);
+			wrapped = wrapped.Substring(0, 1).ToUpper() + wrapped.Substring(1);
 
 			return wrapped;
-	    }
+		}
 		public void NPCHints(MT19337 rng, NpcObjectData npcdata, StandardMaps maps, DialogueData dialogues, Flags flags, PlacementContext incentivedata, SanityCheckerV2 sanitychecker, ItemPlacement itemPlacement, ShopData shopdata)
 		{
-			if (!(bool)flags.HintsVillage || flags.GameMode == GameModes.DeepDungeon || flags.Archipelago )
+			if (!(bool)flags.HintsVillage || flags.GameMode == GameModes.DeepDungeon || flags.Archipelago)
 			{
 				return;
 			}
@@ -465,14 +472,14 @@ namespace FF1Lib
 				if (itemlocation.Any())
 				{
 					foreach (var loc in itemlocation)
-					{ 
+					{
 						if (loc.type == Sanity.SCPointOfInterestType.Treasure)
 						{
 							if (incentivedata.IncentiveLocations.Where(x => x.GetType().Equals(typeof(TreasureChest)) && x.Address == loc.TreasureAddress()).Any())
 							{
 								incentivizedHintItems.Add(loc);
 							}
-							else if(loc.item <= Item.Oxyale)
+							else if (loc.item <= Item.Oxyale)
 							{
 								looseHintItems.Add(loc);
 							}
@@ -483,7 +490,7 @@ namespace FF1Lib
 							{
 								incentivizedHintItems.Add(loc);
 							}
-							else if(loc.item <= Item.Oxyale)
+							else if (loc.item <= Item.Oxyale)
 							{
 								looseHintItems.Add(loc);
 							}
@@ -514,16 +521,16 @@ namespace FF1Lib
 			{
 				int itemid = 0;
 
-				while(hintsList.Count < npcSelected.Count)
+				while (hintsList.Count < npcSelected.Count)
 				{
 					var tempItem = hintedItems[itemid];
 					string tempHint;
 					string tempName;
 
-					if (tempItem.item == Item.Ship) tempName = FF1Text.BytesToText(Get(0x2B5D0, 4));
-					else if (tempItem.item == Item.Bridge) tempName = FF1Text.BytesToText(Get(0x2B5D0 + 16, 6));
-					else if (tempItem.item == Item.Canal) tempName = FF1Text.BytesToText(Get(0x2B5D0 + 24, 5));
-					else if (tempItem.item == Item.Canoe) tempName = FF1Text.BytesToText(Get(0x2B5D0 + 36, 5));
+					if (tempItem.item == Item.Ship) tempName = FF1Text.BytesToText(ReadUntil(0x2B5D0, 0x00));
+					else if (tempItem.item == Item.Bridge) tempName = FF1Text.BytesToText(ReadUntil(0x2B5D0 + 16, 0x00));
+					else if (tempItem.item == Item.Canal) tempName = FF1Text.BytesToText(ReadUntil(0x2B5D0 + 24, 0x00));
+					else if (tempItem.item == Item.Canoe) tempName = FF1Text.BytesToText(ReadUntil(0x2B5D0 + 36, 0x00));
 					else tempName = ItemsText[(int)tempItem.item].Replace(" ", "");
 
 					if (tempItem.type == Sanity.SCPointOfInterestType.Treasure)
@@ -581,32 +588,38 @@ namespace FF1Lib
 					if (e == new Exception("Dialogs maximum length exceeded."))
 						continue;
 				}
-				if(attempts > 1) Console.WriteLine($"NPC Hints generated in {attempts} attempts.");
+				if (attempts > 1) Console.WriteLine($"NPC Hints generated in {attempts} attempts.");
 				return;
 			}
 			throw new Exception("Couldn't generate hints in 50 tries.");
 		}
 
-	    int ThreatRating(List<int> ranges, int value) {
-		int i = 0;
-		for (; i < ranges.Count; i++) {
-		    if (value < ranges[i]) {
-			return i > 0 ? i-1 : 0;
-		    }
+		int ThreatRating(List<int> ranges, int value)
+		{
+			int i = 0;
+			for (; i < ranges.Count; i++)
+			{
+				if (value < ranges[i])
+				{
+					return i > 0 ? i - 1 : 0;
+				}
+			}
+			return i > 0 ? i - 1 : 0;
 		}
-		return i > 0 ? i-1 : 0;
-	    }
 
-	    string ChooseDescription(List<int> ranges, List<string> descriptions, int value) {
-		var tr = ThreatRating(ranges, value);
-		if (tr >= descriptions.Count) {
-		    tr = descriptions.Count-1;
-		    Console.WriteLine($"WARNING value {value} doesn't have a corresponding description, using {descriptions[tr]}");
+		string ChooseDescription(List<int> ranges, List<string> descriptions, int value)
+		{
+			var tr = ThreatRating(ranges, value);
+			if (tr >= descriptions.Count)
+			{
+				tr = descriptions.Count - 1;
+				Console.WriteLine($"WARNING value {value} doesn't have a corresponding description, using {descriptions[tr]}");
+			}
+			return descriptions[tr];
 		}
-		return descriptions[tr];
-	    }
 
-	    public void SkyWarriorSpoilerBats(MT19337 rng, Flags flags, NpcObjectData npcdata, DialogueData dialogues, EnemyScripts enemyScripts) {
+		public void SkyWarriorSpoilerBats(MT19337 rng, Flags flags, NpcObjectData npcdata, DialogueData dialogues, EnemyScripts enemyScripts)
+		{
 			if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.Vanilla)
 			{
 				return;
@@ -615,22 +628,22 @@ namespace FF1Lib
 			{
 				return;
 			}
-		List<MagicSpell> spellList = GetSpells();
-		var enemies = GetAllEnemyStats();
+			List<MagicSpell> spellList = GetSpells();
+			var enemies = GetAllEnemyStats();
 
-		//var enemyText = ReadEnemyText();
-		var bosses = new[] { new { index = Enemy.Lich2, dialog=0x4D },
-				     new { index = Enemy.Kary2, dialog=0x4E },
-				     new { index = Enemy.Kraken2, dialog=0x4F },
-				     new { index = Enemy.Tiamat2, dialog=0xDB },
-				     new { index = Enemy.Chaos, dialog=0x51 },
+			//var enemyText = ReadEnemyText();
+			var bosses = new[] { new { index = Enemy.Lich2, dialog=0x4D },
+					 new { index = Enemy.Kary2, dialog=0x4E },
+					 new { index = Enemy.Kraken2, dialog=0x4F },
+					 new { index = Enemy.Tiamat2, dialog=0xDB },
+					 new { index = Enemy.Chaos, dialog=0x51 },
 		};
 
-		var skillNames = ReadText(EnemySkillTextPointerOffset, EnemySkillTextPointerBase, EnemySkillCount);
+			var skillNames = ReadText(EnemySkillTextPointerOffset, EnemySkillTextPointerBase, EnemySkillCount);
 
-		var hpRanges = new List<int> {0, 600, 900, 1200, 1500, 2000, 2500, 3000, 3500, 4000};
-		var hpDescriptions = new List<string> {
-		    "is a speed bump",           // 0-599
+			var hpRanges = new List<int> { 0, 600, 900, 1200, 1500, 2000, 2500, 3000, 3500, 4000 };
+			var hpDescriptions = new List<string> {
+			"is a speed bump",           // 0-599
 		    "is not very tough",     // 600-899
 		    "",                   // 900-1199
 		    "is pretty tough",       // 1200-1499
@@ -641,9 +654,9 @@ namespace FF1Lib
 		    "is insanely tough",     // 3500-3999
 		    "is like a brick wall",  // 4000+
 		};
-		var dmgRanges = new List<int> {0, 50, 75, 100, 125, 150, 175, 200, 250};
-		var dmgDescriptions = new List<string> {
-		    "has a pathetic attack",     // 0-49
+			var dmgRanges = new List<int> { 0, 50, 75, 100, 125, 150, 175, 200, 250 };
+			var dmgDescriptions = new List<string> {
+			"has a pathetic attack",     // 0-49
 		    "has a weak attack",     // 50-74
 		    "",                      // 75-99
 		    "has a pretty powerful attack",   // 100-124
@@ -653,17 +666,17 @@ namespace FF1Lib
 		    "has a insanely powerful attack",           // 200-249
 		    "can destroy you with one finger", // 250+
 		};
-		var hitCountRanges = new List<int> {0, 6, 7, 10, 15};
-		var hitCountDescriptions = new List<string> {
-		    "", // 1-5
+			var hitCountRanges = new List<int> { 0, 6, 7, 10, 15 };
+			var hitCountDescriptions = new List<string> {
+			"", // 1-5
 		    "can hit you half a dozen times", // 6
 		    "can hit you an incredible number of times", // 7-9
 		    "can hit you an insane number of times", // 10-14
 		    "will punch you until you are dead, then punch you some more", // 15+
 		};
-		var evadeRanges = new List<int> {0, 50, 75, 125, 150, 175, 200, 220, 240};
-		var evadeDescriptions = new List<string> {
-		    "is a sitting duck",         // 0-49
+			var evadeRanges = new List<int> { 0, 50, 75, 125, 150, 175, 200, 220, 240 };
+			var evadeDescriptions = new List<string> {
+			"is a sitting duck",         // 0-49
 		    "is easy to hit",            // 50-74
 		    "",                          // 75-124,
 		    "is somewhat hard to hit",   // 125-149
@@ -673,9 +686,9 @@ namespace FF1Lib
 		    "is insanely hard to hit",   // 220-239
 		    "is nearly impossible to hit", // 240+
 		};
-		var defRanges = new List<int> {0, 40, 70, 100, 125, 150, 175, 200, 225};
-		var defDescriptions = new List<string> {
-		    "has pathetic armor",           // 0-39
+			var defRanges = new List<int> { 0, 40, 70, 100, 125, 150, 175, 200, 225 };
+			var defDescriptions = new List<string> {
+			"has pathetic armor",           // 0-39
 		    "has weak armor",               // 40-69
 		    "",                             // 70-99
 		    "has somewhat thick armor",     // 100-124
@@ -686,199 +699,240 @@ namespace FF1Lib
 		    "can't be hurt with your puny weapons", // 225+
 		};
 
-		var intros = new List<string> {
-		    "Legend has it that",
-		    "The Sages say that",
-		    "The inscriptions say that",
-		    "Uncle Caleb says that",
-		    "The ancient scrolls say that",
-		    "Analyzing the ROM, I discovered that",
-		    "Kee.. Kee..",
-		    "In Sky Warrior school, I learned that",
-		    "Time 4 Lern!",
-		    "Listen up!",
-		    "Dude,",
-		    "I overhead Garland saying that",
-		    "Captain, sensors indicate that",
-		    "Hear this, Light Warrior!",
-		    "Tetron wants you to know that",
-		    "Good news, everyone!"
+			var intros = new List<string> {
+			"Legend has it that",
+			"The Sages say that",
+			"The inscriptions say that",
+			"Uncle Caleb says that",
+			"The ancient scrolls say that",
+			"Analyzing the ROM, I discovered that",
+			"Kee.. Kee..",
+			"In Sky Warrior school, I learned that",
+			"Time 4 Lern!",
+			"Listen up!",
+			"Dude,",
+			"I overhead Garland saying that",
+			"Captain, sensors indicate that",
+			"Hear this, Light Warrior!",
+			"Tetron wants you to know that",
+			"Good news, everyone!"
 		};
 
 
 
-		foreach (var b in bosses) {
-		    int hp = (int)BitConverter.ToUInt16(enemies[b.index], EnemyStat.HP);
-		    var enemy = enemies[b.index];
-		    var scriptIndex = enemy[EnemyStat.Scripts];
-		    var spells = enemyScripts[scriptIndex].spell_list.Where(s => s != 0xFF).ToList();
-		    var skills = enemyScripts[scriptIndex].skill_list.Where(s => s != 0xFF).ToList();
-		    string enemyName;
-		    if (b.index == Enemy.Chaos) {
-			enemyName = EnemyText[b.index].PadRight(8, '_');
-		    } else {
-			// alt fiends puts the name in the fiend1 spot
-			// but does not duplicate it in the fiend2
-			// spot.
-			enemyName = EnemyText[b.index-1].PadRight(8, '_'); ;
-		    }
+			foreach (var b in bosses)
+			{
+				int hp = (int)BitConverter.ToUInt16(enemies[b.index], EnemyStat.HP);
+				var enemy = enemies[b.index];
+				var scriptIndex = enemy[EnemyStat.Scripts];
+				var spells = enemyScripts[scriptIndex].spell_list.Where(s => s != 0xFF).ToList();
+				var skills = enemyScripts[scriptIndex].skill_list.Where(s => s != 0xFF).ToList();
+				string enemyName;
+				if (b.index == Enemy.Chaos)
+				{
+					enemyName = EnemyText[b.index].PadRight(8, '_');
+				}
+				else
+				{
+					// alt fiends puts the name in the fiend1 spot
+					// but does not duplicate it in the fiend2
+					// spot.
+					enemyName = EnemyText[b.index - 1].PadRight(8, '_'); ;
+				}
 
-		    var bossStats = new[] {
+				var bossStats = new[] {
 			new { name="HP", ranges=hpRanges, descriptions=hpDescriptions, bossvalue=hp },
 			new { name="Attack", ranges=dmgRanges, descriptions=dmgDescriptions, bossvalue=(int)enemy[EnemyStat.Strength] },
 			new { name="Hits", ranges=hitCountRanges, descriptions=hitCountDescriptions, bossvalue=(int)enemy[EnemyStat.Hits] },
 			new { name="Evade",ranges=evadeRanges, descriptions=evadeDescriptions, bossvalue=(int)enemy[EnemyStat.Evade] },
 			new { name="Defense",ranges=defRanges, descriptions=defDescriptions, bossvalue=(int)enemy[EnemyStat.Defense] },
-		    };
+			};
 
-		    bool hasEarlyNukeOrNuclear = false;
-		    bool hasCUR4 = false;
-		    bool hasCRACK = false;
-		    for (int i = 0; i < spells.Count; i++) {
-			var s = spells[i];
-			var spellname = spellList[s].Name;
-			if (spellname == "NUKE" && i<4) {
-			    hasEarlyNukeOrNuclear = true;
-			}
-			if (spellname == "CUR4") {
-			    hasCUR4 = true;
-			}
-		    }
-		    for (int i = 0; i < skills.Count; i++) {
-			var s = skills[i];
-			if (skillNames[s] == "NUCLEAR" && i<2) {
-			    hasEarlyNukeOrNuclear = true;
-			}
-			if (skillNames[s] == "CRACK") {
-			    hasCRACK = true;
-			}
-		    }
-
-		    string dialogtext = "";
-		    if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.FullStats) {
-			string spellscript = "";
-			foreach (var s in spells) {
-			    var spellname = spellList[s].Name;
-			    if (spellscript != "") {
-				if (spellscript.Length+spellname.Length > 23 && spellscript.IndexOf("\n") == -1) {
-				    spellscript += "\n";
+				bool hasEarlyNukeOrNuclear = false;
+				bool hasCUR4 = false;
+				bool hasCRACK = false;
+				for (int i = 0; i < spells.Count; i++)
+				{
+					var s = spells[i];
+					var spellname = spellList[s].Name;
+					if (spellname == "NUKE" && i < 4)
+					{
+						hasEarlyNukeOrNuclear = true;
+					}
+					if (spellname == "CUR4")
+					{
+						hasCUR4 = true;
+					}
 				}
-				spellscript += "-";
-			    }
-			    spellscript += spellname;
-			}
-			string skillscript = "";
-			foreach (var s in skills) {
-			    if (skillscript != "") {
-				if (skillscript.Length+skillNames[s].Length > 23 && skillscript.IndexOf("\n") == -1) {
-				    skillscript += "\n";
+				for (int i = 0; i < skills.Count; i++)
+				{
+					var s = skills[i];
+					if (skillNames[s] == "NUCLEAR" && i < 2)
+					{
+						hasEarlyNukeOrNuclear = true;
+					}
+					if (skillNames[s] == "CRACK")
+					{
+						hasCRACK = true;
+					}
 				}
-				skillscript += "-";
-			    }
-			    skillscript += skillNames[s];
-			}
-			dialogtext = $"{enemyName} {hp,4} HP\n"+
-			    $"Attack  {enemy[EnemyStat.HitPercent],3}% +{enemy[EnemyStat.Strength],3} x{enemy[EnemyStat.Hits],2}\n"+
-			    $"Defense {enemy[EnemyStat.Evade],3     }% -{enemy[EnemyStat.Defense],3}\n"+
-			    $"{spellscript}\n"+
-			    $"{skillscript}";
-		    }
-		    else if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.Hints) {
 
-			var chooseIntro = rng.Between(0, intros.Count-1);
-
-			var lines = new List<string>();
-
-			for (int i = 0; i < bossStats.Length; i++) {
-			    var bs = bossStats[i];
-			    string desc;
-			    if (i == 0 && b.index == Enemy.Chaos) {
-				// Chaos has a lot more HP than the
-				// other fiends adjust it down a bit
-				// so the hints make more sense.
-				desc = ChooseDescription(bs.ranges, bs.descriptions, bs.bossvalue-1000);
-			    }
-			    else {
-				desc = ChooseDescription(bs.ranges, bs.descriptions, bs.bossvalue);
-			    }
-			    if (desc != "") {
-				lines.Add(desc);
-			    }
-			}
-
-			if (hasEarlyNukeOrNuclear) {
-			    lines.Add("will probably nuke you");
-			}
-			if (hasCRACK) {
-			    lines.Add("can crack you like an egg");
-			}
-			if (hasCUR4) {
-			    lines.Add("can heal");
-			}
-			if (spells.Count == 0 && skills.Count == 0) {
-			    lines.Add("doesn't like to use magic");
-			}
-
-			int countlines = 0;
-			do {
-			    if (countlines > 0) {
-				// Hints don't fit in the dialog
-				// box, delete a hint at random.
-				dialogtext = "";
-				lines.RemoveAt(rng.Between(0, lines.Count-1));
-			    }
-
-			    if (lines.Count == 0) {
-				dialogtext = "pretty boring";
-			    } else if (lines.Count == 1) {
-				dialogtext = lines[0];
-			    } else {
-				for (int n = 0; n < lines.Count-1; n++) {
-				    dialogtext += $"{lines[n]}, ";
+				string dialogtext = "";
+				if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.FullStats)
+				{
+					string spellscript = "";
+					foreach (var s in spells)
+					{
+						var spellname = spellList[s].Name;
+						if (spellscript != "")
+						{
+							if (spellscript.Length + spellname.Length > 23 && spellscript.IndexOf("\n") == -1)
+							{
+								spellscript += "\n";
+							}
+							spellscript += "-";
+						}
+						spellscript += spellname;
+					}
+					string skillscript = "";
+					foreach (var s in skills)
+					{
+						if (skillscript != "")
+						{
+							if (skillscript.Length + skillNames[s].Length > 23 && skillscript.IndexOf("\n") == -1)
+							{
+								skillscript += "\n";
+							}
+							skillscript += "-";
+						}
+						skillscript += skillNames[s];
+					}
+					dialogtext = $"{enemyName} {hp,4} HP\n" +
+						$"Attack  {enemy[EnemyStat.HitPercent],3}% +{enemy[EnemyStat.Strength],3} x{enemy[EnemyStat.Hits],2}\n" +
+						$"Defense {enemy[EnemyStat.Evade],3}% -{enemy[EnemyStat.Defense],3}\n" +
+						$"{spellscript}\n" +
+						$"{skillscript}";
 				}
-				dialogtext += $"and {lines[lines.Count-1]}";
-			    }
-			    dialogtext = $"{intros[chooseIntro]} {enemyName} {dialogtext}.";
-			    dialogtext = FormatText(dialogtext, 24, 99);
-			    countlines = dialogtext.Count(f => f == '\n');
-			} while(countlines > 6);
+				else if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.Hints)
+				{
 
-			intros.RemoveAt(chooseIntro); // so each bat will get a different intro.
-		    }
-		    else if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.Stars) {
-			dialogtext = $"Scouting report, {enemyName}";
-			for (int i = 0; i < bossStats.Length; i++) {
-			    var bs = bossStats[i];
-			    int threat;
-			    if (i == 0 && b.index == Enemy.Chaos) {
-				// Chaos has a lot more HP than the
-				// other fiends adjust it down a bit
-				// so the hints make more sense.
-				threat = ThreatRating(bs.ranges, bs.bossvalue-1000);
-			    }
-			    else {
-				threat = ThreatRating(bs.ranges, bs.bossvalue);
-			    }
-			    var normalized = (float)(threat+1)/(float)bs.ranges.Count;
-			    string stars = new String('+', (int)Math.Max(Math.Round(normalized*10), 1));
-			    dialogtext += $"\n{bs.name,7} {stars}";
-			}
+					var chooseIntro = rng.Between(0, intros.Count - 1);
 
-			dialogtext += $"\nMagic";
-			if (hasEarlyNukeOrNuclear) {
-			    dialogtext += " NUKE";
-			}
-			if (hasCRACK) {
-			    dialogtext += " CRACK";
-			}
-			if (hasCUR4) {
-			    dialogtext += " CUR4";
-			}
-		    }
+					var lines = new List<string>();
 
-			dialogtext = dialogtext.Replace("_", String.Empty);
-			dialogues[b.dialog] = dialogtext;
-		}
+					for (int i = 0; i < bossStats.Length; i++)
+					{
+						var bs = bossStats[i];
+						string desc;
+						if (i == 0 && b.index == Enemy.Chaos)
+						{
+							// Chaos has a lot more HP than the
+							// other fiends adjust it down a bit
+							// so the hints make more sense.
+							desc = ChooseDescription(bs.ranges, bs.descriptions, bs.bossvalue - 1000);
+						}
+						else
+						{
+							desc = ChooseDescription(bs.ranges, bs.descriptions, bs.bossvalue);
+						}
+						if (desc != "")
+						{
+							lines.Add(desc);
+						}
+					}
+
+					if (hasEarlyNukeOrNuclear)
+					{
+						lines.Add("will probably nuke you");
+					}
+					if (hasCRACK)
+					{
+						lines.Add("can crack you like an egg");
+					}
+					if (hasCUR4)
+					{
+						lines.Add("can heal");
+					}
+					if (spells.Count == 0 && skills.Count == 0)
+					{
+						lines.Add("doesn't like to use magic");
+					}
+
+					int countlines = 0;
+					do
+					{
+						if (countlines > 0)
+						{
+							// Hints don't fit in the dialog
+							// box, delete a hint at random.
+							dialogtext = "";
+							lines.RemoveAt(rng.Between(0, lines.Count - 1));
+						}
+
+						if (lines.Count == 0)
+						{
+							dialogtext = "pretty boring";
+						}
+						else if (lines.Count == 1)
+						{
+							dialogtext = lines[0];
+						}
+						else
+						{
+							for (int n = 0; n < lines.Count - 1; n++)
+							{
+								dialogtext += $"{lines[n]}, ";
+							}
+							dialogtext += $"and {lines[lines.Count - 1]}";
+						}
+						dialogtext = $"{intros[chooseIntro]} {enemyName} {dialogtext}.";
+						dialogtext = FormatText(dialogtext, 24, 99);
+						countlines = dialogtext.Count(f => f == '\n');
+					} while (countlines > 6);
+
+					intros.RemoveAt(chooseIntro); // so each bat will get a different intro.
+				}
+				else if (flags.SkyWarriorSpoilerBats == SpoilerBatHints.Stars)
+				{
+					dialogtext = $"Scouting report, {enemyName}";
+					for (int i = 0; i < bossStats.Length; i++)
+					{
+						var bs = bossStats[i];
+						int threat;
+						if (i == 0 && b.index == Enemy.Chaos)
+						{
+							// Chaos has a lot more HP than the
+							// other fiends adjust it down a bit
+							// so the hints make more sense.
+							threat = ThreatRating(bs.ranges, bs.bossvalue - 1000);
+						}
+						else
+						{
+							threat = ThreatRating(bs.ranges, bs.bossvalue);
+						}
+						var normalized = (float)(threat + 1) / (float)bs.ranges.Count;
+						string stars = new String('+', (int)Math.Max(Math.Round(normalized * 10), 1));
+						dialogtext += $"\n{bs.name,7} {stars}";
+					}
+
+					dialogtext += $"\nMagic";
+					if (hasEarlyNukeOrNuclear)
+					{
+						dialogtext += " NUKE";
+					}
+					if (hasCRACK)
+					{
+						dialogtext += " CRACK";
+					}
+					if (hasCUR4)
+					{
+						dialogtext += " CUR4";
+					}
+				}
+
+				dialogtext = dialogtext.Replace("_", String.Empty);
+				dialogues[b.dialog] = dialogtext;
+			}
 
 			if ((bool)flags.SpoilerBatsDontCheckOrbs)
 			{
@@ -889,6 +943,6 @@ namespace FF1Lib
 				npcdata[ObjectId.SkyWarrior4].Script = TalkScripts.Talk_norm;
 				npcdata[ObjectId.SkyWarrior5].Script = TalkScripts.Talk_norm;
 			}
-	    }
+		}
 	}
 }

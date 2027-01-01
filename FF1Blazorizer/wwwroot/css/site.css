@@ -257,7 +257,7 @@ body { */
     overflow-x: hidden;
     vertical-align: top;
     margin: 3px 6px 5px 0;
-    text-align: justify;
+    text-align: left;
 }
 
 .dropdown-cell {

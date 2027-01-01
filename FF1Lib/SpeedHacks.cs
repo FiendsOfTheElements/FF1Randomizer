@@ -82,8 +82,8 @@ namespace FF1Lib
 			maps[MapIndex.ConeriaTown].MapObjects.MoveNpc(7, 0x1E, 0x0B, inRoom: false, stationary: true); // East Coneria Guy
 			maps[MapIndex.Elfland].MapObjects.MoveNpc(0, 0x24, 0x19, inRoom: false, stationary: true); // Efland Entrance Elf
 			maps[MapIndex.Onrac].MapObjects.MoveNpc(13, 0x29, 0x1B, inRoom: false, stationary: true); // Onrac Guy
-			maps[MapIndex.Lefein].MapObjects.MoveNpc(3, 0x21, 0x07, inRoom: false, stationary: true); // Lefein Guy
-																				   //MoveNpc(MapIndex.Waterfall, 1, 0x0C, 0x34, inRoom: false, stationary: false); // OoB Bat!
+			maps[MapIndex.Lefein].MapObjects.MoveNpc(3, 0x21, 0x0A, inRoom: false, stationary: true); // Lefein Guy
+																									  //MoveNpc(MapIndex.Waterfall, 1, 0x0C, 0x34, inRoom: false, stationary: false); // OoB Bat!
 			if (moveEarthBats)
 			{
 				maps[MapIndex.EarthCaveB3].MapObjects.MoveNpc(10, 0x32, 0x0C, inRoom: false, stationary: false); // Earth Cave Bat B3

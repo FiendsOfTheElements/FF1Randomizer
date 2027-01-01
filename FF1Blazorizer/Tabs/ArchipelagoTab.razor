@@ -1,0 +1,146 @@
+@using FF1Lib;
+
+<div id="Archipelago" class="tabcontent framed-content clearfix @(noTabLayout ? "no-tab" : "") @(IsOpen ? "" : "collapsed")">
+	<h3 class="@(IsOpen ? "" : "h3-collapsed")"><a class="@(noTabLayout ? "collapsible-header" : "")" @onclick="(() => IsOpen = (!noTabLayout || !IsOpen))">Archipelago Settings</a></h3>
+	@if (IsOpen)
+	{
+		<div class="col1">
+			<h5><CheckBox UpdateAction="@UpdateAction" Id="enableArchipelago" IsEnabled="true" @bind-Value="Flags.Archipelago">Enable Archipelago</CheckBox></h5>
+				<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="Flags.Archipelago" Id="enableArchipelagoCustom" @bind-Value="Flags.ArchipelagoCustom">Custom Settings</CheckBox>
+				<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="Flags.Archipelago" Id="enableArchipelagoWeights" @bind-Value="Flags.ArchipelagoWeights">Show Weights</CheckBox>
+		</div>
+		<div class="col2">
+				<h4>Player Name:</h4><br />
+				<input type="text" style="width: calc(100% - 80px);" class="nes-input" id="seedInput" maxlength="16" @onchange="@OnPlayerNameChanged" value="@(Preferences.PlayerName)" />
+			<div class="row-seperator"></div>
+			<div class="row-seperator"></div>
+		</div>
+
+		<div class="col1">
+			<div class="row-seperator"></div>
+			<h4>Game Options</h4>
+			<div class="row-seperator"></div>
+			<h6><ToolTipBox UpdateAction="@UpdateAction" Id="enableArchipelagoAccessibilty" >Accessibility</ToolTipBox></h6>
+			@if (Flags.ArchipelagoCustom == false)
+			{
+				<EnumDropDown DisableTooltip UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoAccessibilityEnum" @bind-Value="Flags.ArchipelagoAccessibilityDropdown"></EnumDropDown>
+				<div class="row-seperator"></div>
+			}
+			@if (Flags.ArchipelagoCustom == true)
+			{
+				<TriStateCheckBox Indent DisableTooltip UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoAccessibilityFull" @bind-Value="Flags.ArchipelagoAccessibilityFull">Full: @Flags.ArchipelagoAccessibilityFullWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoAccessibilityFullWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+				<TriStateCheckBox Indent DisableTooltip UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoAccessibilityMinimal" @bind-Value="Flags.ArchipelagoAccessibilityMinimal">Minimal: @Flags.ArchipelagoAccessibilityMinimalWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoAccessibilityMinimalWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+				<TriStateCheckBox Indent DisableTooltip UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoAccessibilityRandom" @bind-Value="Flags.ArchipelagoAccessibilityRandom">Random: @Flags.ArchipelagoAccessibilityRandomWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoAccessibilityRandomWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+			}
+			<div class="row-seperator"></div>
+			<div class="row-seperator"></div>
+			<h6><ToolTipBox UpdateAction="@UpdateAction" Id="enableArchipelagoProgressionCheckbox" >Progression Balancing</ToolTipBox></h6>
+			&emsp;&emsp; "@Flags.ArchipelagoProgression": @Flags.ArchipelagoProgressionWeight
+			<div class="row-seperator"></div>
+			<div class="slider-container">
+				<IntSlider BareMode UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgression" Min="0" Max="99" Step="1"></IntSlider>
+			</div>
+
+
+			@if (Flags.ArchipelagoWeights == true)
+			{
+				<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionWeight" Min="0" Max="99" Step="1"></IntSlider>
+			}
+			<div class="row-seperator"></div>
+			@if (Flags.ArchipelagoCustom == true)
+			{
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoProgressionRandom" @bind-Value="Flags.ArchipelagoProgressionRandom">random: @Flags.ArchipelagoProgressionRandomWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoProgressionRandomLow" @bind-Value="Flags.ArchipelagoProgressionRandomLow">random-low: @Flags.ArchipelagoProgressionRandomLowWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomLowWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoProgressionRandomMiddle" @bind-Value="Flags.ArchipelagoProgressionRandomMiddle">random-middle: @Flags.ArchipelagoProgressionRandomMiddleWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomMiddleWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoProgressionRandomHigh" @bind-Value="Flags.ArchipelagoProgressionRandomHigh">random-high: @Flags.ArchipelagoProgressionRandomHighWeight</TriStateCheckBox>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomHighWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled=@Flags.Archipelago Id="enableArchipelagoProgressionRandomRange" @bind-Value="Flags.ArchipelagoProgressionRandomRange">random-range-@Flags.ArchipelagoProgressionRandomRangeLow-@Flags.ArchipelagoProgressionRandomRangeHigh: @Flags.ArchipelagoProgressionRandomRangeWeight</TriStateCheckBox>
+				<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomRangeLow" Min="0" Max="99" Step="1"></IntSlider>
+				<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomRangeHigh" Min="0" Max="99" Step="1"></IntSlider>
+				@if (Flags.ArchipelagoWeights == true)
+				{
+					<IntSlider BareMode DisableTooltip UpdateAction="@UpdateAction" @bind-Value="Flags.ArchipelagoProgressionRandomRangeWeight" Min="0" Max="99" Step="1"></IntSlider>
+					<div class="row-seperator"></div>
+				}
+
+			}
+		</div>
+		<div class="row-seperator"></div>
+		<div class="row-seperator"></div>
+		<div class="row-seperator"></div>
+		<div class="col2">
+			<h4>Items</h4>
+				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoShards" Value="Flags.ArchipelagoShards" ValueChanged="@OnArchipelagoShardsChanged">Shards</TriStateCheckBox>
+				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoGold" @bind-Value="Flags.ArchipelagoGold">Gold</TriStateCheckBox>
+				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoConsumables" @bind-Value="Flags.ArchipelagoConsumables">Consumables</TriStateCheckBox>
+
+				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoEquipment" @bind-Value="Flags.ArchipelagoEquipment">Equipment</TriStateCheckBox>
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoCommonEquipment" @bind-Value="Flags.ArchipelagoCommonEquipment">Common Equipment</TriStateCheckBox>
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoRareEquipment" @bind-Value="Flags.ArchipelagoRareEquipment">Rare Equipment</TriStateCheckBox>
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoLegendaryEquipment" @bind-Value="Flags.ArchipelagoLegendaryEquipment">Legendary Equipment</TriStateCheckBox>
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoCasterEquipment" @bind-Value="Flags.ArchipelagoCasterEquipment">Caster Equipment</TriStateCheckBox>
+				<TriStateCheckBox Indent UpdateAction="@UpdateAction" IsEnabled="@((Flags.Archipelago == true) && (Flags.ArchipelagoEquipment ?? true))" Id="enableArchipelagoIncentiveEquipment" @bind-Value="Flags.ArchipelagoIncentiveEquipment">Incentive Equipment</TriStateCheckBox>
+		</div>
+
+		<div class="clear-it"></div>
+	}
+</div>
+
+@code {
+	[Parameter] public FF1Lib.Flags Flags { get; set; }
+	[Parameter] public FF1Lib.Preferences Preferences { get; set; }
+	[Parameter]	public Action<string, string> UpdateAction { get; set; }
+	[Parameter] public bool noTabLayout { get; set; }
+	[Parameter] public bool IsOpen { get; set; } = true;
+
+	void OnPlayerNameChanged(ChangeEventArgs e)
+	{
+		string playername = (e.Value as string);
+		Preferences.PlayerName = playername.Length > 16 ? playername.Substring(0, 16) : playername;
+		UpdateAction?.Invoke("UpdateFlagstring","");
+	}
+
+	void OnArchipelagoShardsChanged(bool? value)
+	{
+		Flags.ArchipelagoShards = value;
+		Flags.ShardHunt = value != false;
+	}
+}

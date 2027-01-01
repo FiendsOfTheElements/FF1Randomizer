@@ -38,6 +38,7 @@
 		{
 			<PresetsTab Flags="@Flags" UpdateAction="@UpdateAction" SetStatusMessage="@SetStatusMessage" loadDefault="@loadDefault" SetDefaultLoaded="@SetDefaultLoaded" noTabLayout="@noTabLayout" presetName="@presetName" SetPresetName="@SetPresetName" />
 			<GoalTab Flags="@Flags" UpdateAction="@UpdateAction" Preferences="@Preferences" noTabLayout="@noTabLayout" />
+			<ArchipelagoTab Flags="@Flags" UpdateAction="@UpdateAction" Preferences="@Preferences" noTabLayout="@noTabLayout" />
 			<ScaleTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 			<IncentivesTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 			<OverworldTab Flags="@Flags" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
@@ -67,6 +68,12 @@
 							<BSTabLabel>Goal</BSTabLabel>
 							<BSTabContent>
 								<GoalTab Flags="@Flags" Preferences="@Preferences" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
+							</BSTabContent>
+						</BSTab>
+						<BSTab>
+							<BSTabLabel>Archipelago</BSTabLabel>
+							<BSTabContent>
+								<ArchipelagoTab Flags="@Flags" Preferences="@Preferences" UpdateAction="@UpdateAction" noTabLayout="@noTabLayout" />
 							</BSTabContent>
 						</BSTab>
 						<BSTab>
@@ -155,6 +162,7 @@
 
 	[CascadingParameter] public bool showChaos { get; set; }
 	[CascadingParameter(Name="SetBlandSite")] public MainLayout.ShowModalT SetBlandSite { get; set; }
+	[CascadingParameter(Name="SetUncenteredSite")] public MainLayout.ShowModalT SetUncenteredSite { get; set; }
 
 	private Flags Flags { get; set; } = new Flags();
 	private Preferences Preferences { get; set; } = new Preferences();
@@ -187,7 +195,9 @@
 		Preferences = new Preferences();
 		await LoadPreferences();
 		SetBlandSite(Preferences.BlandSite);
+		SetUncenteredSite(Preferences.UncenteredSite);
 		UpdateFlagstring();
+		
 		StateHasChanged();
 	}
 

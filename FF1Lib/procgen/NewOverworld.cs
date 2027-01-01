@@ -568,6 +568,7 @@ namespace FF1Lib.Procgen
                 }
             }
 
+
             return await this.NextStep();
         }
 
@@ -664,6 +665,7 @@ namespace FF1Lib.Procgen
                 }
             }
 
+
             return await this.NextStep();
         }
 
@@ -671,6 +673,7 @@ namespace FF1Lib.Procgen
         public Task<OwResult> ApplyFilter(PgTileFilter filter, bool repeat) {
             this.OwnTilemap();
             this.Tilemap = filter.ApplyFilter(this.Tilemap, repeat);
+
             return this.NextStep();
         }
 
@@ -805,16 +808,19 @@ namespace FF1Lib.Procgen
 
         public Task<OwResult> FlowMountainRivers(int count) {
             this.FlowRivers(this.mountain_elevation + (this.heightmax-this.mountain_elevation)*.5, this.heightmax, count, 256);
+
             return this.NextStep();
         }
 
         public Task<OwResult> FlowMountainRiversLostWoods(int count) {
             this.FlowRivers(mountain_elevation + (heightmax - mountain_elevation) / 18, this.heightmax, count, 350);
+
             return this.NextStep();
         }
 
         public Task<OwResult> FlowPlainsRivers(int count) {
             this.FlowRivers(this.sea_elevation + (this.mountain_elevation-this.sea_elevation)*.5, this.mountain_elevation, count, 256);
+
             return this.NextStep();
         }
 
@@ -833,6 +839,7 @@ namespace FF1Lib.Procgen
         public Task<OwResult> UpdateRegions() {
             this.UpdateBiomeRegions();
             this.UpdateTraversableRegions();
+
             return this.NextStep();
         }
 

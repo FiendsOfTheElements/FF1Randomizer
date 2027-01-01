@@ -11,6 +11,8 @@ namespace FF1Lib
 {
 	public partial class GameClasses
 	{
+		internal Dictionary<Classes, (string[] Bonuses, string[] Maluses)> Blursings { get; } = [];
+
 		public List<string> DoRandomizeClassNormalMode(MT19337 rng, List<string> olditemnames, ItemNames itemnames, Flags flags, FF1Rom rom)
 		{
 			// Hardcoded spell lists and MP Growth lists for trickier blessings
@@ -71,7 +73,7 @@ namespace FF1Lib
 				if ((bool)flags.RandomizeClassKeyItems)
 				{
 					maxbonuses = (maxbonuses > 0) ? maxbonuses + 1 : 0;
-					
+
 					foreach (var gameclass in validClasses)
 					{
 						assignedBlessings[gameclass].Add(startWithKiBlurses[(int)gameclass]);
@@ -164,11 +166,10 @@ namespace FF1Lib
 
 			foreach (var gameclass in validClasses)
 			{
-
-				var blessingsString = string.Join("\n\n", assignedBlessings[gameclass].Select(b => b.Description).ToList());
-				var malusesString = string.Join("\n\n", assignedMaluses[gameclass].Select(b => b.Description).ToList());
-
-				descriptionList.Add(blessingsString + "\n\n\nMALUS\n\n" + malusesString);
+				var bonuses = assignedBlessings[gameclass].Select(b => b.Description).ToArray();
+				var malusesText = assignedMaluses[gameclass].Select(b => b.Description).ToArray();
+				Blursings[gameclass] = (bonuses, malusesText);
+				descriptionList.Add(string.Join("\n\n", bonuses) + "\n\n\nMALUS\n\n" + string.Join("\n\n", malusesText));
 			}
 
 			// Apply bonuses and maluses to stats
@@ -448,12 +449,21 @@ namespace FF1Lib
 							_classes[i].RibbonCurse = (byte)bonusmalus.StatMod;
 							_classes[i + 6].RibbonCurse = (byte)bonusmalus.StatMod;
 							break;
+						case BonusMalusAction.Throw:
+							_classes[i].ToggleBlursings.Add(BonusMalusAction.Throw);
+							_classes[i + 6].ToggleBlursings.Add(BonusMalusAction.Throw);
+							break;
+						case BonusMalusAction.Dragoon:
+							_classes[i].ToggleBlursings.Add(BonusMalusAction.Dragoon);
+							_classes[i + 6].ToggleBlursings.Add(BonusMalusAction.Dragoon);
+							break;
 					}
 				}
 			}
 
 			return descriptionList;
 		}
+
 		private List<BonusMalus> StartWithKeyItems(Flags flags, MT19337 rng, List<string> olditemnames)
 		{
 			List<BonusMalus> kiBlursings = new()

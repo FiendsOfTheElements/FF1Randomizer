@@ -45,6 +45,18 @@ namespace FF1R.Commands
 	        [FileExists]
 		public string Json { get; }
 
+		[Option("--encounter-counter", Description = "Show walking encounters and steps below mapman")]
+		public bool ShowEncounterCounter { get; }
+
+		[Option("--boss-script-counter", Description = "Show round:spell index:skill index above bosses")]
+		public bool ShowBossScriptCounter { get; }
+
+		[Option("--keep-encounters-on-hard-reset", Description = "Keep the walking encounter count on hard reset")]
+		public bool KeepEncountersOnHardReset { get; }
+
+		[Option("--clear-encounters-on-soft-reset", Description = "Clear the walking encounter count on soft reset")]
+		public bool ClearEncountersOnSoftReset { get; }
+
 		[Option(Description = "Enable verbose output",
 			ShortName = "v")]
 		public bool Verbose { get; }
@@ -107,9 +119,18 @@ namespace FF1R.Commands
 				}
 			}
 
+			if (ShowBossScriptCounter) settings.Flags.ShowBossScriptCounter = true;
+
 			var outFile = String.IsNullOrEmpty(OutFile)
 				? GenerateDefaultFilename(RomPath, settings)
 				: OutFile;
+
+			if (ShowEncounterCounter)
+			{
+				settings.Preferences.ShowEncounterCounter = true;
+				settings.Preferences.ResetEncounterCountOnHardReset = !KeepEncountersOnHardReset;
+				settings.Preferences.ResetEncounterCountOnSoftReset = ClearEncountersOnSoftReset;
+			}
 
 			var rom = new FF1Rom(RomPath);
 			await rom.Randomize(settings.Seed, settings.Flags, settings.Preferences);

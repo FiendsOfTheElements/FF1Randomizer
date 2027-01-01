@@ -38,6 +38,11 @@ namespace FF1Lib
 					bool newvalue = ConvertTriState((bool?)property.GetValue(newflags), rng);
 					property.SetValue(newflags, newvalue);
 				}
+				else if (property.PropertyType == typeof(TownShopShuffleMode) && property.GetValue(newflags) is TownShopShuffleMode.Random)
+				{
+					var mode = (TownShopShuffleMode)rng.Between((int)TownShopShuffleMode.None, (int)TownShopShuffleMode.Global);
+					property.SetValue(newflags, mode);
+				}
 			}
 
 			if (flags.ItemMagicMode == ItemMagicMode.Random) newflags.ItemMagicMode = (ItemMagicMode)rng.Between(0, 2);

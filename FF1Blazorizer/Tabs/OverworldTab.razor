@@ -30,14 +30,14 @@
 							  @bind-Value="Flags.MapOpenProgression">Early Open Progression</TriStateCheckBox>
 
 					<TriStateCheckBox UpdateAction="@UpdateAction" Id="mapOpenProgressionDwavesNWCheckBox"
-							  IsEnabled="@(Flags.MapOpenProgression == true && Flags.OwMapExchange == OwMapExchanges.None)" Indent @bind-Value="Flags.MapOpenProgressionExtended">Extended Open Progression</TriStateCheckBox>
+							  IsEnabled="@(Flags.MapOpenProgression ?? true && Flags.OwMapExchange == OwMapExchanges.None)" Indent @bind-Value="Flags.MapOpenProgressionExtended">Extended Open Progression</TriStateCheckBox>
 
 					<TriStateCheckBox UpdateAction="@UpdateAction" Id="mapOpenProgressionDocksCheckBox"
 							  IsEnabled="@(Flags.OwMapExchange == OwMapExchanges.None)"
 							  @bind-Value="Flags.MapOpenProgressionDocks">Northern Docks</TriStateCheckBox>
 
 					<TriStateCheckBox UpdateAction="@UpdateAction" Id="mapOpenProgressionFloaterDockCheckBox"
-							  IsEnabled="@(Flags.MapOpenProgression == true && Flags.OwMapExchange == OwMapExchanges.None)" @bind-Value="Flags.MapAirshipDock">Ryukahn Desert Dock</TriStateCheckBox>
+							  IsEnabled="@(Flags.OwMapExchange == OwMapExchanges.None)" @bind-Value="Flags.MapAirshipDock">Ryukahn Desert Dock</TriStateCheckBox>
 
 					<TriStateCheckBox UpdateAction="@UpdateAction" Id="bahamutCardiaDockCheckBox"
 							  IsEnabled="@(Flags.OwMapExchange == OwMapExchanges.None)"

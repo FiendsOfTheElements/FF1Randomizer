@@ -174,13 +174,14 @@ namespace FF1Lib
 				}
 			}
 
-			SetIncentiveChestItemsFanfare();
 			SetChestsOrder(treasurePool, rng);
 
 			PlacedItems = placedItems;
 		}
 		public void Write()
 		{
+			SetIncentiveChestItemsFanfare();
+
 			// Output the results to the ROM
 			foreach (var item in PlacedItems.Where(x => !x.IsUnused && (x is not StaticItemLocation))) //&& x.Address < 0x80000 && (x is TreasureChest)))
 			{
@@ -195,10 +196,18 @@ namespace FF1Lib
 				return;
 			}
 
+			//Filter out non-local items from AP seeds
+			if (flags.Archipelago)
+			{
+				var jingleChestAddresses = jingleChests.Select(x => x.Address).ToList();
+				jingleChests = PlacedItems.Where(c => jingleChestAddresses.Contains(c.Address) && c.Item != Item.FireOrb).ToList();
+			}
+
 			foreach (var placedItem in jingleChests)
 			{
 				rom.Put(placedItem.Address - TreasureOffset + TreasureJingleOffset, new byte[] { (byte)placedItem.Item });
 			}
+
 		}
 		private void SetChestsOrder(List<Item> chestOrderPool, MT19337 rng)
 		{

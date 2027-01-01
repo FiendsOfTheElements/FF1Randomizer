@@ -1,6 +1,7 @@
 ﻿@using FF1Lib;
 @using Newtonsoft.Json;
 @using System.Reflection;
+@using Microsoft.AspNetCore.Components.Web
 @inject Blazored.LocalStorage.ILocalStorageService LocalStorage
 @inject IJSRuntime JSRuntime
 
@@ -16,20 +17,28 @@
 	<CheckBox UpdateAction="@UpdateAction" Id="uninterruptedMusicCheckBox" @bind-Value="Preferences.UninterruptedMusic">Uninterrupted Music</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="lockRespondRateCheckBox" @bind-Value="Preferences.LockRespondRate">Lock Respond Rate</CheckBox>
 	<IntSlider UpdateAction="@UpdateAction" Indent Min="1" Max="8" Step="1" DisableTooltip IsEnabled="Preferences.LockRespondRate" Id="respondRate" @bind-Value="@Preferences.RespondRate">Respond Rate:</IntSlider>
+	<CheckBox UpdateAction="@UpdateAction" Id="orbLetterOverlaysCheckBox" @bind-Value="Preferences.OrbLetterOverlays">Overlay Orb Letters</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="accessibleSpellNamesCheckBox" @bind-Value="Preferences.AccessibleSpellNames">Accessible Spell Names</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="cleanBlursedEquipmentNamesCheckBox" @bind-Value="Preferences.CleanBlursedEquipmentNames">Cleaner Blursed Names</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="shopInfoIconsCheckBox" @bind-Value="Preferences.ShopInfoIcons">Shop Information Icons</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="magicShopMenuCheckBox" @bind-Value="Preferences.MagicShopMenuChange">Magic Shop Menus Match Equipment Shops Menus</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="cropScreen" @bind-Value="Preferences.CropScreen">Crop Friendly</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Id="showEncounterCounter" @bind-Value="Preferences.ShowEncounterCounter">Show Walking Encounters and Steps Below Mapman</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Indent IsEnabled="Preferences.ShowEncounterCounter" Id="resetEncounterCountHard" @bind-Value="Preferences.ResetEncounterCountOnHardReset">Clear Encounter Count on Hard Reset</CheckBox>
+	<CheckBox UpdateAction="@UpdateAction" Indent IsEnabled="Preferences.ShowEncounterCounter" Id="resetEncounterCountSoft" @bind-Value="Preferences.ResetEncounterCountOnSoftReset">Clear Encounter Count on Soft Reset</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="quickJoy2Reset" @bind-Value="Preferences.QuickJoy2Reset">Quick Controller 2 Reset</CheckBox>
     <div class="checkbox-cell"></div>
     <h5>Remove Unwanted Features:</h5>
+	<CheckBox UpdateAction="@UpdateAction" Id="legacyShardDisplayCheckBox" @bind-Value="Preferences.LegacyShardDisplay">Legacy Shard Display</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceAutosortCheckBox" @bind-Value="Preferences.RenounceAutosort">Renounce Autosort</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceChestInfoCheckBox" @bind-Value="Preferences.RenounceChestInfo">Renounce Chest Info</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceCantHoldRed" @bind-Value="Preferences.RenounceCantHoldRed">Renounce Can't Hold Red</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceSpeedHackWipes" @bind-Value="Preferences.OptOutSpeedHackWipes">Slow Screen Wipes</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceSpeedHackMessages" @bind-Value="Preferences.OptOutSpeedHackMessages">Slow Battle Messages</CheckBox>
 	<CheckBox UpdateAction="@UpdateAction" Id="renounceSpeedHackDash" @bind-Value="Preferences.OptOutSpeedHackDash">Slow Map Move</CheckBox>
+	<div class="checkbox-cell"></div>
+	<h5>Site Layout</h5>
+	<CheckBox UpdateAction="@UpdateAction" Id="setUncenteredSiteCheckbox" Value="Preferences.UncenteredSite" ValueChanged="@_setUncenteredSite">Left-aligned Site</CheckBox>
 	<div class="checkbox-cell"></div>
 
 	<a class="styled-button" @onclick="@SavePreferences">Save Preferences</a>
@@ -41,7 +50,13 @@
 	[Parameter] public Action<string, MouseEventArgs> UpdateToolTipID { get; set; }
 	[Parameter]	public Action<string, string> UpdateAction { get; set; }
 	[Parameter] public Action<string> SetStatusMessage { get; set; }
+	[CascadingParameter(Name="SetUncenteredSite")] public MainLayout.ShowModalT SetUncenteredSite { get; set; }
 
+	private void _setUncenteredSite(bool uncenteredSite)
+	{
+		Preferences.UncenteredSite = uncenteredSite;
+		SetUncenteredSite(uncenteredSite);
+	}
 	async Task SavePreferences()
 	{
 		// For forwards compatability, load the existing preferences, then copy the new preferences on top.

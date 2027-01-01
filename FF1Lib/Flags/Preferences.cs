@@ -33,10 +33,12 @@ namespace FF1Lib
 		public bool randomShardNames { get; set; } = false;
 		public Fate HurrayDwarfFate { get; set; } = Fate.Spare;
 		public bool FunFountainText { get; set; } = false;
+		public bool LegacyShardDisplay { get; set; } = false;
 		public bool RenounceAutosort { get; set; } = false;
 		public bool RenounceChestInfo { get; set; } = false;
 		public bool RenounceCantHoldRed { get; set; } = false;
 		public bool AccessibleSpellNames { get; set; } = false;
+		public bool OrbLetterOverlays { get; set; } = false;
 		public bool CleanBlursedEquipmentNames { get; set; } = false;
 		public bool ShopInfoIcons { get; set; } = false;
 		public bool MagicShopMenuChange { get; set; } = false;
@@ -46,13 +48,23 @@ namespace FF1Lib
 		public bool OptOutSpeedHackWipes { get; set; } = false;
 		public bool OptOutSpeedHackMessages { get; set; } = false;
 		public bool OptOutSpeedHackDash { get; set; } = false;
+		public bool ShowEncounterCounter { get; set; }
+		public bool ResetEncounterCountOnHardReset { get; set; } = true;
+		public bool ResetEncounterCountOnSoftReset { get; set; }
 		public bool QuickJoy2Reset { get; set; } = false;
 
 		public string PlayerName { get; set; } = "Player 01";
 		public bool BlandSite { get; set; } = false;
+		public bool UncenteredSite { get; set; } = false;
 		public bool NewMusic { get; set; } = false;
 		public bool NewMusicStreamSafe { get; set; } = false;
 		public bool NegativeHarmony { get; set; } = false;
 		public bool MapDerp { get; set; } = false;
+	}
+
+	public class ResourcePackSettings
+	{
+		
+		public bool OrbGraphics{ get; set; } = false;
 	}
 }

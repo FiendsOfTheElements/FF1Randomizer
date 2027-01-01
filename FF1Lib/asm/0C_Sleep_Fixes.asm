@@ -17,12 +17,13 @@ Basic Sleep can be from 0-256 now
 [$B1E1 :: 0x331E1]
   LDA #$00                          ; Starting value for RNG
   LDX #$50                          ; Ending value for RNG
- 
+
 [$B1E9 :: 0x331E9]
-  LDA #$00                          ; Index for math buffer 
+  LDA #$00                          ; Index for math buffer
   JSR MathBuf_Sub                   ; mathbuf -= random
-                                    ; Removed unneeded load
-  BEQ @EnemySleep                   ; Changed branch to check zero flag set by MathBuf_Sub
+  JSR MathBuf_NZ                    ; checks if MathBuf_Sub result was 0
+
+  BEQ @EnemySleep                   ; Changed branch to check zero flag set by MathBuf_NZ
                                     ; Branches to sleep if zero flag is set
   LDA #~AIL_SLEEP
   JSR ApplyEnemyAilmentMask
@@ -30,9 +31,6 @@ Basic Sleep can be from 0-256 now
   BNE @PrintAndEnd
 @EnemySleep
   LDA #ALTBTLMSG_SLEEPING
-  NOP
-  NOP
-  NOP
 @PrintAndEnd:
   JMP ShowAltBattleMessage_ClearAllBoxes
 
@@ -76,10 +74,7 @@ Basic Sleep can be from 0-256 now
   NOP                               ;
   NOP                               ;
   NOP                               ;
-  NOP                               ;
-  NOP                               ;
-  NOP                               ;
-  NOP                               ; Removed unneeded clipping and extra comparison
+  NOP                               ; Removed unneeded clipping
   NOP                               ;
   NOP                               ;
   NOP                               ;
@@ -90,7 +85,8 @@ Basic Sleep can be from 0-256 now
   NOP                               ;
   NOP                               ;
   NOP                               ;
-  BNE @PlayerWake                   ; Checks zero flag set by MathBuf_Sub
+  JSR MathBuf_NZ                    ; Checks if MathBuf_Sub output a zero value
+  BNE @PlayerWake                   ; Checks zero flag set by MathBuf_NZ
                                     ; Branches to wake if zero flag is not set
   LDA #BTLMSG_SLEEPING
   JMP DrawBtlMsg_ClearCombatBoxes
@@ -202,10 +198,10 @@ Sleep Removed At Start Of Hit
   LDA battle_hitsconnected                  ; hits connected
   BEQ @NextHitIteration                     ; start next hit if missed (bugged, but not taken due to prior fix)
   LDA #$64                                  ;
-  STA math_ailmentchance                    ; load and store base ailment chance 
+  STA math_ailmentchance                    ; load and store base ailment chance
   LDA btl_defender_elemresist               ; load defender elemental resist
   AND btl_attacker_element                  ; compare resist to attacker element
-  BEQ $A887
+  BEQ $A883
   LDA #$00                                  ; if resisted set ailment chance to 0
   STA math_ailmentchance
   LDA #MATHBUF_AILMENTCHANCE
@@ -227,82 +223,3 @@ Sleep Removed At Start Of Hit
   NOP
   NOP
   LDA math_ailmentchance
-
-
-
-Sleep Removed After All Hits
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;
-;;  DoPhysicalAttack  [$A67B :: 0x3268B]
-;;
-;;  Removed unneeded code
-;;  Corrected hit loop to only apply touch effects on hit
-;;  Added Remove sleep on hit
-;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-[$A874 :: 0x32874]
-  NOP
-  NOP
-  NOP                                       ; remove useless store and load
-  NOP
-  NOP
-  NOP
-
-[$A889 :: 0x32889]
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP                                       ; remove all the excess 0 capping
-  NOP                                       ; in ailment chance calculation
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP
-  NOP
-  LDA math_ailmentchance
- 
-[$A7F2 :: 0x327F2]
-  JMP @NextHitIteration                     ; Update NextHitIteration in HitLoop
-
-[$A85D :: 0x3285D]
-  BEQ @NextHitIteration                     ; Update NextHitIteration in miss block
-
-[$A862 :: 0x32862]
-  BEQ @NextHitIteration                     ; Update NextHitIteration in miss block
-
-[$A867 :: 0x32867]
-  BEQ @NextHitIteration                     ; Update NextHitIteration in miss block
-
-[$A892 :: 0x32892]
-  LDA math_ailmentchance                    ;
-  BNE $A89A                                 ;
-  INC math_ailmentchance                    ;
-  LDA #$00                                  ;
-  LDX #$C8                                  ;
-  JSR RandAX                                ;
-  STA battle_ailmentrandchance              ;
-  CMP #$C8                                  ;
-  BEQ @NextHitIteration                     ;
-  LDA math_ailmentchance                    ;
-  CMP battle_ailmentrandchance              ; Moved up 8 bytes to accomadate sleep removal
-  BCC @NextHitIteration                     ;
-  LDA btl_defender_ailments                 ;
-  EOR #$FF                                  ;
-  AND btl_attacker_attackailment            ;
-  JSR PrintPlayerAilmentMessageFromAttack   ;
-  LDA btl_defender_ailments                 ;
-  ORA btl_attacker_attackailment            ;
-  STA btl_defender_ailments                 ;
-@NextHitIteration:
-  DEC math_numhits                          ;
-  BEQ $A8CC                                 ;
-  JMP @HitLoop                              ;
-  LDA #~AIL_SLEEP                           ; load sleep ailment
-  AND btl_defender_ailments                 ; compare ailment to player ailments
-  STA btl_defender_ailments                 ; remove sleep

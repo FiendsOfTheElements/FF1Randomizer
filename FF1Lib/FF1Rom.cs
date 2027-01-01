@@ -25,7 +25,7 @@ public partial class FF1Rom : NesRom
 	{
 		//Debug.Assert(index <= 0x4000 * 0x0E + 0x9F48 - 0x8000 && (index + data.Length) > 0x4000 * 0x0E + 0x9F48 - 0x8000);
 		base.Put(index, data);
-		
+
 		/*
 		// This is tracking code to register all the Puts to the rom, for debugging only
 		// Get the stack calling the put
@@ -122,7 +122,7 @@ public partial class FF1Rom : NesRom
 	//overlaod for putting a ushort in a bank; converts the ushort to a little-endian pair of bytes
 	public void PutInBank(int bank, int address, ushort usdata)
 	{
-		var data = Blob.FromUShorts(new ushort[] {usdata});
+		var data = Blob.FromUShorts(new ushort[] { usdata });
 		if (bank == 0x1F)
 		{
 			if ((address - 0xC000) + data.Length > 0x4000)
@@ -164,6 +164,30 @@ public partial class FF1Rom : NesRom
 			}
 			int offset = (bank * 0x4000) + (address - 0x8000);
 			return this.Get(offset, length);
+		}
+	}
+
+	public byte GetByteFromBank(int bank, int address, bool extended = true)
+	{
+		int lastbank = extended ? 0x1F : 0x0F;
+
+		if (bank == lastbank)
+		{
+			if ((address - 0xC000) >= 0x4000)
+			{
+				throw new Exception("Data is too large to fit within one bank.");
+			}
+			int offset = (bank * 0x4000) + (address - 0xC000);
+			return this.Data[offset];
+		}
+		else
+		{
+			if ((address - 0x8000) >= 0x4000)
+			{
+				throw new Exception("Data is too large to fit within one bank.");
+			}
+			int offset = (bank * 0x4000) + (address - 0x8000);
+			return this.Data[offset];
 		}
 	}
 
@@ -364,9 +388,29 @@ public partial class FF1Rom : NesRom
 			hash));
 
 		// Write Flagstring + Version for reference
-		var urlpart = (FFRVersion.Branch == "master") ? FFRVersion.Version.Replace('.','-') : "beta-" + FFRVersion.Sha.PadRight(7).Substring(0, 7);
+		var urlpart = (FFRVersion.Branch == "master") ? FFRVersion.Version.Replace('.', '-') : "beta-" + FFRVersion.Sha.PadRight(7).Substring(0, 7);
 		PutInBank(0x1E, 0xBE00, Encoding.ASCII.GetBytes($"FFRInfo|Seed: {seed}|OW Seed: {owseed}|Res. Pack Hash: {((resourcepackhash == "00") ? "none" : resourcepackhash)}|Flags: {Flags.EncodeFlagsText(umodifiedflags)}|Version: {urlpart}"));
+
+		// Write mode identifier byte
+		if (flags.ShardHunt == true)
+		{
+			PutInBank(0x1E, 0xBDFE, 0x53); // S for Shard Hunt
+		}
 	}
+
+	internal static string ExpandEquipmentIcons(string text) => text
+		.Replace("@S", "Sword")
+		.Replace("@H", "Hammer")
+		.Replace("@K", "Knife")
+		.Replace("@X", "Axe")
+		.Replace("@F", "Staff")
+		.Replace("@N", "Nunchuks")
+		.Replace("@A", "Armor")
+		.Replace("@s", "Shield")
+		.Replace("@h", "Helmet")
+		.Replace("@G", "Gauntlet")
+		.Replace("@B", "Bracelet")
+		.Replace("@T", "Shirt");
 
 	public string SpoilBlursings()
 	{
@@ -375,7 +419,7 @@ public partial class FF1Rom : NesRom
 		for (int i = 0; i < 6; i++)
 		{
 			var pointer = GetFromBank(0x1E, 0x8950 + (i * 2), 2).ToUShorts();
-			var endpointer = GetFromBank(0x1E, 0x8950 + ((i+1) * 2), 2).ToUShorts();
+			var endpointer = GetFromBank(0x1E, 0x8950 + ((i + 1) * 2), 2).ToUShorts();
 
 			var temptext = FF1Text.BytesToText(GetFromBank(0x1E, pointer[0], endpointer[0] - pointer[0])).Split("\n").ToList();
 
@@ -384,18 +428,7 @@ public partial class FF1Rom : NesRom
 			for (int j = 0; j < temptext.Count; j++)
 			{
 				temptext[j] = temptext[j].Replace("\n", "");
-				temptext[j] = temptext[j].Replace("@S", "Sword");
-				temptext[j] = temptext[j].Replace("@H", "Hammer");
-				temptext[j] = temptext[j].Replace("@K", "Knife");
-				temptext[j] = temptext[j].Replace("@X", "Axe");
-				temptext[j] = temptext[j].Replace("@F", "Staff");
-				temptext[j] = temptext[j].Replace("@N", "Nunchuks");
-				temptext[j] = temptext[j].Replace("@A", "Armor");
-				temptext[j] = temptext[j].Replace("@s", "Shield");
-				temptext[j] = temptext[j].Replace("@h", "Helmet");
-				temptext[j] = temptext[j].Replace("@G", "Gauntlet");
-				temptext[j] = temptext[j].Replace("@B", "Bracelet");
-				temptext[j] = temptext[j].Replace("@T", "Shirt");
+				temptext[j] = ExpandEquipmentIcons(temptext[j]);
 			}
 
 			blursetext += classlist[i] + "\n" + "BONUS" + "\n" + String.Join("\n", temptext.ToArray()) + "\n\n";

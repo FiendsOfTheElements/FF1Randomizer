@@ -30,7 +30,8 @@ namespace FF1Lib
 				FF1Text.MenuString.UseChime,
 				FF1Text.MenuString.UseTail,
 				FF1Text.MenuString.UseCube,
-				FF1Text.MenuString.UseOxyale];
+				FF1Text.MenuString.UseOxyale,
+				FF1Text.MenuString.UseCanoe];
 
 			List<string> newDescriptions = [
 				"Looks confusing",
@@ -93,6 +94,10 @@ namespace FF1Lib
 				Item.Lute, Item.Crown, Item.Crystal, Item.Herb, Item.Key, Item.Tnt, Item.Adamant,
 				Item.Slab, Item.Ruby, Item.Rod, Item.Floater, Item.Chime, Item.Tail, Item.Cube,
 				Item.Bottle, Item.Oxyale };
+			if (flags.NoOverworld == true)
+			{
+				keyItems.Add(Item.EarthOrb);
+			}
 
 			foreach (Item item in keyItems)
 			{
@@ -103,11 +108,18 @@ namespace FF1Lib
 			List<string> keyItemNames = new List<string>() {
 				"LUTE", "CROWN", "CRYSTAL", "HERB", "KEY", "TNT", "ADAMANT", "SLAB", "RUBY",
 				"ROD", "FLOATER", "CHIME", "TAIL", "CUBE", "BOTTLE", "OXYALE" };
+
+			if (flags.NoOverworld == true)
+			{
+				keyItemNames.Add("MARK");
+				keyItemNames.Add("SIGIL");
+				Put(0x2B5F4, FF1Text.TextToBytes("ITEM?", useDTE: false));
+			}
 			foreach (string item in keyItemNames)
 			{
 				dialogsUpdate = SubstituteKeyItemInExtraNPCDialogues(item, "ITEM", dialogueData);
+				dialogueData.InsertDialogues(dialogsUpdate);
 			}
-			dialogueData.InsertDialogues(dialogsUpdate);
 		}
 	}
 }

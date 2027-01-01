@@ -15,6 +15,7 @@
 			<CheckBox UpdateAction="@UpdateAction" Id="WhiteMageHarmEveryoneCheckBox" @bind-Value="Flags.WhiteMageHarmEveryone">Improved HARM for White Mage</CheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="Lockpicking" @bind-Value="Flags.Lockpicking">Thief Lockpicking</TriStateCheckBox>
 			<IntSlider Indent Min="1" Max="50" Step="1" DisableTooltip UpdateAction="@UpdateAction" IsEnabled="Flags.Lockpicking" Id="LockpickingLevelRequirement" @bind-Value="@Flags.LockpickingLevelRequirement">Lockpicking Level Requirement:</IntSlider>
+			<TriStateCheckBox Indent IsEnabled="@(Flags.Lockpicking != false)" UpdateAction="@UpdateAction" Id="LockpickingInToFR" @bind-Value="Flags.LockpickingInToFR">Lockpicking Allowed in ToFR</TriStateCheckBox>
 			<TriStateCheckBox UpdateAction="@UpdateAction" Id="ReducedLuckCheckBox" @bind-Value="Flags.ReducedLuck">Reduced Luck</TriStateCheckBox>
 
 			<div class="checkbox-cell"></div>
