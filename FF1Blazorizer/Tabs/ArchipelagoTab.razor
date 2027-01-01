@@ -7,7 +7,7 @@
 		<div class="col1">
 			<h5><CheckBox UpdateAction="@UpdateAction" Id="enableArchipelago" IsEnabled="true" @bind-Value="Flags.Archipelago">Enable Archipelago</CheckBox></h5>
 				<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="Flags.Archipelago" Id="enableArchipelagoCustom" @bind-Value="Flags.ArchipelagoCustom">Custom Settings</CheckBox>
-				<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="Flags.ArchipelagoCustom" Id="enableArchipelagoWeights" @bind-Value="Flags.ArchipelagoWeights">Show Weights</CheckBox>
+				<CheckBox Indent UpdateAction="@UpdateAction" IsEnabled="Flags.Archipelago" Id="enableArchipelagoWeights" @bind-Value="Flags.ArchipelagoWeights">Show Weights</CheckBox>
 		</div>
 		<div class="col2">
 				<h4>Player Name:</h4><br />
@@ -20,7 +20,7 @@
 			<div class="row-seperator"></div>
 			<h4>Game Options</h4>
 			<div class="row-seperator"></div>
-			<h6><CheckBox UpdateAction="@UpdateAction" Id="enableArchipelagoAccessibilty" IsEnabled="false" Value=true>Accessibility</CheckBox></h6>
+			<h6><ToolTipBox UpdateAction="@UpdateAction" Id="enableArchipelagoAccessibilty" >Accessibility</ToolTipBox></h6>
 			@if (Flags.ArchipelagoCustom == false)
 			{
 				<EnumDropDown DisableTooltip UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoAccessibilityEnum" @bind-Value="Flags.ArchipelagoAccessibilityDropdown"></EnumDropDown>
@@ -48,11 +48,8 @@
 				}
 			}
 			<div class="row-seperator"></div>
-		</div>
-
-		<div class="col2 full">
 			<div class="row-seperator"></div>
-			<h6><CheckBox UpdateAction="@UpdateAction" Id="enableArchipelagoProgressionCheckbox" IsEnabled="false" Value=true>Progression Balancing</CheckBox></h6>
+			<h6><ToolTipBox UpdateAction="@UpdateAction" Id="enableArchipelagoProgressionCheckbox" >Progression Balancing</ToolTipBox></h6>
 			&emsp;&emsp; "@Flags.ArchipelagoProgression": @Flags.ArchipelagoProgressionWeight
 			<div class="row-seperator"></div>
 			<div class="slider-container">
@@ -109,7 +106,7 @@
 		<div class="row-seperator"></div>
 		<div class="row-seperator"></div>
 		<div class="row-seperator"></div>
-		<div class="col1 full">
+		<div class="col2">
 			<h4>Items</h4>
 				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoShards" Value="Flags.ArchipelagoShards" ValueChanged="@OnArchipelagoShardsChanged">Shards</TriStateCheckBox>
 				<TriStateCheckBox UpdateAction="@UpdateAction" IsEnabled="@Flags.Archipelago" Id="enableArchipelagoGold" @bind-Value="Flags.ArchipelagoGold">Gold</TriStateCheckBox>
